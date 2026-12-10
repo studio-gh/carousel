@@ -11,9 +11,9 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
   :root{
-    --bg:#2C2C2C; --surface:#363636; --surface-hover:#404040;
-    --ink:#FFFCF4; --muted:rgba(255,252,244,.55); --line:rgba(255,252,244,.16); --line-strong:rgba(255,252,244,.3);
-    --panel:#2C2C2C; --app-bg:#2C2C2C;
+    --bg:#FFFCF4; --surface:#FFFFFF; --surface-hover:#F1EDE3;
+    --ink:#2C2C2C; --muted:rgba(44,44,44,.55); --line:rgba(44,44,44,.14); --line-strong:rgba(44,44,44,.28);
+    --panel:#FFFCF4; --app-bg:#FFFCF4;
     --accent-ui:#FFAD2A; --accent-ui-soft:rgba(255,173,42,.16); --danger:#FF6B5B;
     --accent-ui-ink:#2C2C2C;
   }
@@ -77,31 +77,31 @@
   .workspace{flex:1; display:flex; min-height:0;}
   .sidebar{
     width:330px; flex-shrink:0; background:var(--panel);
-    overflow-y:auto; padding:18px 16px 40px;
+    overflow-y:auto; padding:14px 14px 32px;
   }
   .sidebar-left{ border-right:1px solid var(--line); }
   .sidebar-right{ border-left:1px solid var(--line); }
   .sidebar .section-label:first-child{ margin-top:0; }
-  .section-group{ border-bottom:1px solid var(--line); margin-bottom:4px; }
+  .section-group{ border-bottom:1px solid var(--line); margin-bottom:2px; }
   .section-group:last-child{ border-bottom:none; }
   .section-toggle{
     width:100%; display:flex; align-items:center; justify-content:space-between;
-    background:none; border:none; padding:11px 2px; cursor:pointer;
-    font-family:"Inter",sans-serif; font-size:12.5px; font-weight:700; color:var(--ink);
+    background:none; border:none; padding:8px 2px; cursor:pointer;
+    font-family:"Inter",sans-serif; font-size:12px; font-weight:700; color:var(--ink);
     letter-spacing:.01em; text-align:left;
   }
-  .section-toggle .chev{ font-size:18px; line-height:1; color:var(--muted); transition:transform .15s ease; flex-shrink:0; }
+  .section-toggle .chev{ font-size:15px; line-height:1; color:var(--muted); transition:transform .15s ease; flex-shrink:0; }
   .section-toggle[aria-expanded="true"] .chev{ transform:rotate(180deg); }
   .section-toggle:hover .chev{ color:var(--accent-ui); }
   .section-toggle .sec-title{ display:flex; align-items:center; gap:8px; }
-  .section-toggle .sec-icon{ font-size:15px; line-height:1; flex-shrink:0; display:inline-flex; align-items:center; }
-  .section-toggle .sec-icon svg{ width:15px; height:15px; }
+  .section-toggle .sec-icon{ font-size:13px; line-height:1; flex-shrink:0; display:inline-flex; align-items:center; }
+  .section-toggle .sec-icon svg{ width:13px; height:13px; }
   .section-toggle .sec-dot{
     width:7px; height:7px; border-radius:50%; background:var(--accent-ui); flex-shrink:0;
     box-shadow:0 0 0 2px var(--accent-ui-soft);
   }
-  .section-body{ padding-bottom:14px; }
-  .section-body.nested{ border-top:1px dashed var(--line); margin-top:10px; padding-top:12px; }
+  .section-body{ padding-bottom:10px; }
+  .section-body.nested{ border-top:1px dashed var(--line); margin-top:8px; padding-top:10px; }
   .stage-wrap{flex:1; display:flex; flex-direction:column; min-width:0;}
   .stage{
     flex:1; display:flex; align-items:center; justify-content:center; padding:30px; min-height:0;
@@ -111,15 +111,15 @@
   .stage.drag-over::after{
     content:"Drop 1 photo for this slide, or several to fill the whole carousel"; position:absolute; inset:14px; border:2px dashed var(--accent-ui);
     border-radius:12px; display:flex; align-items:center; justify-content:center; color:var(--accent-ui);
-    font-size:14px; font-weight:600; pointer-events:none; background:rgba(44,44,44,.55);
+    font-size:14px; font-weight:600; pointer-events:none; background:rgba(255,252,244,.85);
   }
   .section-label{
     font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
-    color:var(--muted); margin:22px 0 10px;
+    color:var(--muted); margin:16px 0 8px;
   }
   .section-label:first-child{margin-top:0;}
-  .field{margin-bottom:12px;}
-  .field label{display:block; font-size:12.5px; font-weight:600; color:var(--ink); margin-bottom:6px;}
+  .field{margin-bottom:9px;}
+  .field label{display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:5px;}
   select, .stepper input, input[type=text]{
     width:100%; font-family:"Inter",sans-serif; font-size:13px; padding:8px 10px;
     border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink);
@@ -139,6 +139,28 @@
   }
   .segmented button:last-child{border-right:none;}
   .segmented button.active{background:var(--accent-ui); color:var(--accent-ui-ink);}
+  .sidebar-tabs{ margin-bottom:10px; }
+  .sidebar-tabs button{ padding:8px 4px; font-size:12px; }
+  /* Deckbar: deck-level controls (format, slide count, text size) in a slim toolbar
+     above the stage, so the sidebar only holds the selected slide's controls. */
+  .deckbar{
+    display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+    background:var(--panel); border-bottom:1px solid var(--line);
+    padding:8px 16px; flex-shrink:0;
+  }
+  .deckbar-group{ display:flex; align-items:center; gap:8px; }
+  .deckbar-group > label{ font-size:12px; font-weight:600; color:var(--muted); margin:0; }
+  .deckbar select{ width:auto; min-width:150px; padding:6px 8px; font-size:12.5px; }
+  .deckbar .segmented{ min-width:110px; }
+  .deckbar .segmented button{ padding:6px 10px; }
+  .deckbar .stepper button{ width:26px; height:26px; font-size:13px; }
+  /* Shortcuts popover (the "?" button in the topbar). */
+  .shortcuts-menu{ min-width:290px; padding:8px 10px; }
+  .shortcuts-menu .hint{ padding:6px 4px 4px; }
+  .shortcut-group{ font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:8px 4px 4px; }
+  .shortcut-group:first-of-type{ padding-top:2px; }
+  .shortcut-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:4px; font-size:12px; color:var(--ink); }
+  .shortcut-row kbd{ font-family:"IBM Plex Mono",monospace; font-size:11px; background:var(--surface); border:1px solid var(--line); border-radius:5px; padding:2px 6px; white-space:nowrap; flex-shrink:0; }
   .colorfield{display:flex; align-items:center; gap:8px; border:1px solid var(--line); border-radius:8px; padding:5px 8px;}
   .colorfield input[type=color]{width:26px; height:26px; border:none; padding:0; background:none; cursor:pointer; flex-shrink:0;}
   .colorfield input.hexinput{
@@ -154,7 +176,7 @@
   .switch{position:relative; width:36px; height:20px; flex-shrink:0;}
   .switch input{opacity:0; width:0; height:0;}
   .slider-tg{position:absolute; inset:0; background:var(--surface-hover); border-radius:20px; cursor:pointer; transition:.15s;}
-  .slider-tg:before{content:""; position:absolute; width:16px; height:16px; left:2px; top:2px; background:#fff; border-radius:50%; transition:.15s;}
+  .slider-tg:before{content:""; position:absolute; width:16px; height:16px; left:2px; top:2px; background:#fff; border-radius:50%; transition:.15s; box-shadow:0 1px 3px rgba(44,44,44,.3);}
   input:checked + .slider-tg{background:var(--accent-ui);}
   input:checked + .slider-tg:before{transform:translateX(16px);}
   .empty-hint{font-size:11.5px; color:var(--muted); line-height:1.5; background:var(--surface); border-radius:8px; padding:9px 11px; margin-top:4px;}
@@ -279,7 +301,7 @@
   .slide-swipe-hint .ssh-arrow{font-size:1.3em; line-height:1;}
   .logo-pos-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; width:132px;}
   .logo-pos-opt{
-    aspect-ratio:1; border:1px solid var(--line); border-radius:6px; background:rgba(255,252,244,.04);
+    aspect-ratio:1; border:1px solid var(--line); border-radius:6px; background:rgba(44,44,44,.04);
     cursor:pointer; display:flex; align-items:center; justify-content:center;
   }
   .logo-pos-opt.empty{ border:none; background:none; cursor:default; }
@@ -337,7 +359,7 @@
   .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
   .field label .tip{
     display:inline-flex; align-items:center; justify-content:center; width:15px; height:15px; border-radius:50%;
-    background:rgba(255,252,244,.16); color:var(--muted); font-size:10px; font-weight:700; margin-left:5px; cursor:help;
+    background:rgba(44,44,44,.14); color:var(--muted); font-size:10px; font-weight:700; margin-left:5px; cursor:help;
   }
   .btn-short{display:none;}
   .mobile-menu-btn{
@@ -403,7 +425,7 @@
   }
   .credit{
     font-family:"Inter",sans-serif; font-weight:400; font-size:11.5px;
-    color:rgba(255,252,244,.42); pointer-events:none; user-select:none; letter-spacing:.01em;
+    color:rgba(44,44,44,.42); pointer-events:none; user-select:none; letter-spacing:.01em;
   }
   .coffee-btn{
     display:inline-flex; align-items:center; gap:6px; font-family:"Inter",sans-serif; font-weight:600; font-size:12px;
@@ -536,13 +558,28 @@
 <div class="topbar">
   <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open editing panel">&#9776;</button>
   <div class="brand"><span class="dot"></span>Carousel Studio</div>
-  <div class="mode-toggle" id="modeToggle" role="tablist" aria-label="Editing mode">
-    <button type="button" data-mode="fast" role="tab" title="Quick, guided setup with just the essentials">&#9889; <span class="mode-label-full">Fast</span></button>
-    <button type="button" data-mode="slow" role="tab" title="Full manual control: drag photos, filters, texture layers, and more">&#127859; <span class="mode-label-full">Slow Cook</span></button>
+  <div class="mode-toggle" id="modeToggle" role="tablist" aria-label="Modo de edição">
+    <button type="button" data-mode="fast" role="tab" title="Configuração rápida e guiada, só o essencial">&#9889; <span class="mode-label-full">Simples</span></button>
+    <button type="button" data-mode="slow" role="tab" title="Controle manual completo: arrastar fotos, filtros, camadas de textura e mais">&#127859; <span class="mode-label-full">Avançado</span></button>
   </div>
   <div class="topbar-actions">
     <button class="btn small" id="undoBtn" onclick="undo()" title="Undo (Ctrl/Cmd+Z)" aria-label="Undo" disabled>&#8630;</button>
     <button class="btn small" id="redoBtn" onclick="redo()" title="Redo (Ctrl/Cmd+Shift+Z)" aria-label="Redo" disabled>&#8631;</button>
+    <div class="dropdown" id="shortcutsDropdown">
+      <button class="btn small" onclick="toggleDropdown('shortcutsDropdown')" title="Atalhos de teclado" aria-label="Atalhos de teclado">?</button>
+      <div class="dropdown-menu shortcuts-menu">
+        <div class="hint">Atalhos de teclado</div>
+        <div class="shortcut-group">No editor</div>
+        <div class="shortcut-row"><span>Desfazer</span><kbd>Ctrl/Cmd + Z</kbd></div>
+        <div class="shortcut-row"><span>Refazer</span><kbd>Ctrl/Cmd + Shift + Z</kbd></div>
+        <div class="shortcut-row"><span>Mover caixa de texto (1 px; Shift = 10 px)</span><kbd>← ↑ ↓ →</kbd></div>
+        <div class="shortcut-row"><span>Colar imagem no slide</span><kbd>Ctrl/Cmd + V</kbd></div>
+        <div class="shortcut-row"><span>Desselecionar camada / fechar janela</span><kbd>Esc</kbd></div>
+        <div class="shortcut-group">Na pré-visualização</div>
+        <div class="shortcut-row"><span>Trocar de slide</span><kbd>← →</kbd></div>
+        <div class="shortcut-row"><span>Fechar pré-visualização</span><kbd>Esc</kbd></div>
+      </div>
+    </div>
     <button class="btn small" id="storyPreviewBtn" title="Preview as a Story (auto-advancing)" aria-label="Story preview">&#9654; <span class="btn-full">Preview</span></button>
     <div class="dropdown" id="projectDropdown">
       <button class="btn" onclick="toggleDropdown('projectDropdown')">&#128190; <span class="btn-full">Project</span><span class="btn-short">Proj</span> &#9662;</button>
@@ -578,6 +615,8 @@
     </div>
   </div>
 </div>
+
+<div class="deckbar" id="deckbar" aria-label="Controles do deck"></div>
 
 <div class="workspace">
   <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
@@ -642,7 +681,7 @@
     <div id="urlImportResults" style="display:none;">
       <div class="field" style="margin-top:10px;">
         <label>Texto extraído <span style="font-weight:400;color:var(--muted)">(edite/resuma antes de usar, se quiser)</span></label>
-        <textarea id="urlImportTextarea" rows="9" style="width:100%;font-family:'Inter',sans-serif;font-size:12.5px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:rgba(255,252,244,.05);color:var(--ink);resize:vertical;"></textarea>
+        <textarea id="urlImportTextarea" rows="9" style="width:100%;font-family:'Inter',sans-serif;font-size:12.5px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:rgba(44,44,44,.05);color:var(--ink);resize:vertical;"></textarea>
       </div>
       <div class="field">
         <label>Imagens encontradas <span style="font-weight:400;color:var(--muted)">(clique pra selecionar; nem todo site permite baixar automaticamente)</span></label>
@@ -906,27 +945,61 @@ const state = {
   slides: defaultSlides(), active: 0,
 };
 
-/* ============================= EDITING MODE (Fast vs Slow Cook) ============================= */
+/* ============================= EDITING MODE (Simples vs Avançado) ============================= */
 /* Deliberately kept OUTSIDE `state`: this is a view/UI preference (which sidebar controls are
    shown), not part of the deck's content, so it must never enter snapshotState()/undo history
    or get saved into/loaded from a project .json \u2014 opening someone else's saved project
    shouldn't silently flip your own editing mode. Persisted separately in localStorage purely
    as a "remember how I like to work" convenience.
-   Fast = guided, few knobs (upload + zoom, basic layout/text, templates) \u2014 matches the
-   "paste a link, get a carousel" simplicity of tools built for non-designers. Slow Cook = every
+   Simples = guided, few knobs (upload + zoom, basic layout/text, templates) \u2014 matches the
+   "paste a link, get a carousel" simplicity of tools built for non-designers. Avançado = every
    control this app has: drag-to-reposition, photo filter, texture layer, logo, signature, fine
    sizing. Sections not in FAST_MODE_SECTIONS are simply skipped when building the sidebar HTML
-   in Fast mode; nothing about the underlying slide data changes when switching modes, so
-   toggling back and forth never loses work someone already did in Slow Cook. */
+   in Simples mode; nothing about the underlying slide data changes when switching modes, so
+   toggling back and forth never loses work someone already did in Avançado. */
 const UI_MODE_KEY = "carousel-studio-uimode";
 let uiMode = "fast";
 try{ const saved = localStorage.getItem(UI_MODE_KEY); if(saved==="fast"||saved==="slow") uiMode = saved; }catch(e){}
-const FAST_MODE_SECTIONS = new Set(["deck","templates","layout","content","image","safezones"]);
+const FAST_MODE_SECTIONS = new Set(["templates","scriptgen","layout","content","image","safezones","colors"]);
 function setUIMode(m){
   if(m!=="fast" && m!=="slow") return;
   uiMode = m;
   try{ localStorage.setItem(UI_MODE_KEY, m); }catch(e){}
   document.querySelectorAll("#modeToggle button").forEach(b=>b.classList.toggle("active", b.dataset.mode===m));
+  renderSidebar();
+}
+
+/* ============================= SIDEBAR TABS (Criar / Estilo / Efeitos) ============================= */
+/* Same "outside `state`" reasoning as uiMode: which sidebar tab is showing is a view/UI
+   preference, not deck content — it must never enter snapshotState()/undo history or get
+   saved into/loaded from a project .json. Persisted separately in localStorage purely as a
+   "remember how I like to work" convenience. The Simples/Avançado filter in sec() still applies
+   inside each tab, so in Simples mode a tab only shows its Simples sections. In Simples mode
+   the Efeitos tab is hidden entirely (see the tab bar in renderSidebar). */
+const SIDEBAR_TAB_KEY = "carousel-studio-sidebartab";
+const SIDEBAR_TABS = [
+  { id:"criar", label:"Criar" },
+  { id:"estilo", label:"Estilo" },
+  { id:"efeitos", label:"Efeitos" },
+];
+const SECTION_TABS = {
+  scriptgen:"criar", content:"criar", extratext:"criar", image:"criar",
+  templates:"estilo", colors:"estilo", layout:"estilo", badge:"estilo", layers:"estilo",
+  overlay:"efeitos", texture:"efeitos", cutout:"efeitos", logo:"efeitos", signature:"efeitos", safezones:"efeitos",
+};
+/* Sections that only make sense for certain slides are hidden entirely when they don't
+   apply, instead of showing a disabled control or an "upload a photo first" hint. */
+const SECTION_REQUIRES = {
+  overlay: s => !!(s && s.image && s.layout === "full"),
+  texture: s => !!(s && s.image),
+  cutout: s => !!(s && s.image),
+};
+let sidebarTab = "criar";
+try{ const savedTab = localStorage.getItem(SIDEBAR_TAB_KEY); if(SIDEBAR_TABS.some(t=>t.id===savedTab)) sidebarTab = savedTab; }catch(e){}
+function setSidebarTab(t){
+  if(!SIDEBAR_TABS.some(x=>x.id===t)) return;
+  sidebarTab = t;
+  try{ localStorage.setItem(SIDEBAR_TAB_KEY, t); }catch(e){}
   renderSidebar();
 }
 
@@ -1313,7 +1386,7 @@ function segmented(id, options){
   return `<div class="segmented" id="${id}">${options.map(o=>`<button data-k="${o.k}" class="${o.active?"active":""}">${o.label}</button>`).join("")}</div>`;
 }
 /* Shared inline style for the headline/body textareas in the Text section. */
-const TA_STYLE = "width:100%;font-family:'Inter',sans-serif;font-size:13px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:rgba(255,252,244,.05);color:var(--ink);resize:vertical;";
+const TA_STYLE = "width:100%;font-family:'Inter',sans-serif;font-size:13px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:rgba(44,44,44,.05);color:var(--ink);resize:vertical;";
 /* Wire a colorFieldHTML() pair together: picking a color updates the hex text, and typing a
    valid hex code (with or without '#') updates the swatch. onChange fires with the new value
    on every valid update; onCommit fires once editing settles (for undo history / thumb refresh). */
@@ -1485,6 +1558,121 @@ function applyImportedScript(rawText){
   closeImportModal();
   renderAll();
   showToast(`Imported ${newSlides.length} slide${newSlides.length===1?"":"s"}`);
+}
+/* ====================== GERAR A PARTIR DE ROTEIRO ======================
+   Script-to-slides: paste a script, pick a style + aspect, and the deck is built
+   into the existing editor state — same slide objects the manual editor uses, so
+   everything (edit text, move/resize, export PNG/SVG) works exactly as usual.
+   Format: one slide per block separated by a line with only `---`; the block's first
+   line is the title (heading), the rest is the supporting text (body). The first
+   block becomes the cover. The [SLIDE N] format from "Importar texto" is also
+   accepted as a fallback. The script text lives OUTSIDE `state` (same reasoning as
+   uiMode): it's a drafting aid, not deck content, so it never enters undo history
+   or a saved project file — but it survives sidebar re-renders via this module
+   variable, which the textarea writes back to on every keystroke. */
+const SCRIPT_GEN_EXAMPLE = `Beba mais água ao longo do dia
+Seu corpo precisa de água para funcionar. A maioria das pessoas bebe menos do que deveria.
+---
+1 — Comece o dia com um copo
+Antes do café, beba um copo d'água. Você passou a noite dormindo e precisa repor o líquido.
+---
+2 — Deixe a garrafa por perto
+Tenha uma garrafa na mesa de trabalho. Quando ela está à vista, beber vira hábito.
+---
+3 — Água antes das refeições
+Um copo 30 minutos antes de comer ajuda na digestão e evita confundir sede com fome.
+---
+Salve este carrossel para lembrar
+Pequenos goles ao longo do dia valem mais do que litros de uma vez. Compartilhe com quem precisa.`;
+let scriptGenText = SCRIPT_GEN_EXAMPLE;
+let scriptGenTemplateId = "keep";
+/* Brand colors for "Gerar a partir de roteiro": Fundo / Texto / Destaque, editable
+   in the sidebar and applied to generated slides when useBrandColors is on. Persisted
+   in localStorage (same try/catch pattern as UI_MODE_KEY), restored on load. */
+const BRAND_COLORS_KEY = "carousel-studio-brand-colors-v1";
+const BRAND_PRESETS = {
+  studiogh: { bg:"#FFFCF4", text:"#2C2C2C", accent:"#F99A16" },
+  boaha: { bg:"#F6EEE1", text:"#69011A", accent:"#C9A227" },
+};
+let brandColors = { ...BRAND_PRESETS.studiogh };
+let useBrandColors = true;
+function saveBrandColors(){
+  try{ localStorage.setItem(BRAND_COLORS_KEY, JSON.stringify({ bg:brandColors.bg, text:brandColors.text, accent:brandColors.accent, use:useBrandColors })); }catch(e){}
+}
+function loadBrandColors(){
+  try{
+    const raw = localStorage.getItem(BRAND_COLORS_KEY);
+    if(!raw) return;
+    const saved = JSON.parse(raw);
+    if(saved && HEX_RE.test(saved.bg||"")) brandColors.bg = saved.bg;
+    if(saved && HEX_RE.test(saved.text||"")) brandColors.text = saved.text;
+    if(saved && HEX_RE.test(saved.accent||"")) brandColors.accent = saved.accent;
+    if(saved && typeof saved.use === "boolean") useBrandColors = saved.use;
+  }catch(e){}
+}
+loadBrandColors();
+function parseScriptBlocks(raw){
+  const text = (raw||"").replace(/\r\n?/g, "\n");
+  if(/\[SLIDE\s*\d+\]/i.test(text)){
+    return parseCarouselImportBlock(text).map(p=>({ heading:p.heading, body:p.body, kicker:p.kicker||"" }));
+  }
+  const blocks = text.split(/^\s*---\s*$/m).map(b=>b.trim()).filter(Boolean);
+  const slides = [];
+  for(const b of blocks){
+    const lines = b.split("\n");
+    const heading = (lines[0]||"").trim();
+    const body = lines.slice(1).join("\n").trim();
+    if(heading || body) slides.push({ heading, body, kicker:"" });
+  }
+  return slides;
+}
+function generateSlidesFromScript(){
+  const parsed = parseScriptBlocks(scriptGenText);
+  if(!parsed.length){
+    showToast("Nenhum slide encontrado no roteiro — separe os slides com uma linha ---");
+    return;
+  }
+  const blocks = parsed.slice(0, 12);
+  if(parsed.length > 12) showToast("O carrossel tem no máximo 12 slides — usei os 12 primeiros");
+  // Colors: a chosen template sets the deck fonts and supplies the palette;
+  // "keep" reuses the current slides' colors, exactly like Importar texto does.
+  let palette = null;
+  if(scriptGenTemplateId && scriptGenTemplateId !== "keep"){
+    const tpl = findTemplate(scriptGenTemplateId);
+    if(tpl){
+      state.headFont = tpl.headFont; state.headCategory = findFont(tpl.headFont).category; state.headWeight = tpl.headWeight;
+      state.bodyFont = tpl.bodyFont; state.bodyCategory = findFont(tpl.bodyFont).category; state.bodyWeight = tpl.bodyWeight;
+      state.activeTemplate = tpl.id;
+      palette = tpl.palette;
+    }
+  }
+  if(!palette){
+    const src = state.slides.length ? state.slides : defaultSlides();
+    palette = src.map(s=>({ bg:s.bgColor, text:s.textColor }));
+  }
+  // Brand colors override the palette (and the deck accent) for the generated
+  // slides when the checkbox is on; with it off, template behavior is unchanged.
+  if(useBrandColors){
+    palette = [{ bg: brandColors.bg, text: brandColors.text }];
+    state.accent = brandColors.accent;
+  }
+  const n = blocks.length;
+  state.slides = blocks.map((p,i)=>{
+    const c = palette[i % palette.length];
+    const isCover = i===0, isLast = i===n-1;
+    const slide = {
+      ...blankSlideDefaults(),
+      kicker: p.kicker||"", heading: p.heading, body: p.body,
+      bgColor: c.bg, textColor: c.text,
+      position: (isCover||isLast) ? "center" : "bottom",
+      align: isLast ? "center" : "left",
+    };
+    if(useBrandColors) slide.headAccentColor = brandColors.accent;
+    return slide;
+  });
+  state.active = 0;
+  renderAll();
+  showToast(`Gerados ${n} slides — ajuste no editor e exporte normalmente`);
 }
 /* ====================== STORY MODE (auto-advancing preview) ======================
    Plays the deck like an Instagram Story: one segmented progress bar per slide across
@@ -2415,7 +2603,7 @@ function textSizes(W, s){
 /* ============================= SIDEBAR ============================= */
 function layoutIcon(kind){
   const box=(l)=>`<svg viewBox="0 0 100 60" preserveAspectRatio="none">${l}</svg>`;
-  const IMG='rgba(255,252,244,.22)', LINE='#FFAD2A';
+  const IMG='rgba(44,44,44,.22)', LINE='#FFAD2A';
   if(kind==="full") return box(`<rect width="100" height="60" fill="${IMG}"/><rect x="8" y="34" width="60" height="6" fill="${LINE}"/><rect x="8" y="44" width="40" height="5" fill="${LINE}" opacity=".55"/>`);
   if(kind==="left") return box(`<rect width="50" height="60" fill="${IMG}"/><rect x="58" y="24" width="34" height="6" fill="${LINE}"/><rect x="58" y="34" width="24" height="5" fill="${LINE}" opacity=".55"/>`);
   if(kind==="right") return box(`<rect x="50" width="50" height="60" fill="${IMG}"/><rect x="8" y="24" width="34" height="6" fill="${LINE}"/><rect x="8" y="34" width="24" height="5" fill="${LINE}" opacity=".55"/>`);
@@ -2441,13 +2629,12 @@ function overlayIcon(kind){
   return box(`<rect width="100" height="50" fill="${PHOTO}"/>`);
 }
 
-// Which collapsible sections start open. Persists for the session (not per-slide).
-// Overlay and Texture default OPEN \u2014 these were previously buried/collapsed and hard to
-// find; per Gui's priority they need to be immediately visible rather than discovered by
-// scrolling into a nested sub-section.
+// Which collapsible section starts open. Persists for the session (not per-slide).
+// Single-open accordion: at most one section is open at a time (see wireSectionToggles),
+// so only one default is true — the generator, the usual entry point.
 const sidebarOpenState = {
-  deck:true, templates:true, badge:false, safezones:true,
-  layout:true, content:true, extratext:true, image:true, overlay:true, texture:true, cutout:false, logo:false, signature:false, colors:false, layers:false,
+  templates:false, scriptgen:true, badge:false, safezones:false,
+  layout:false, content:false, extratext:false, image:false, overlay:false, texture:false, cutout:false, logo:false, signature:false, colors:false, layers:false,
 };
 // icon: small emoji shown before the title, purely for at-a-glance scanning (mirrors the
 // "pick your starting point" clarity from reference sites \u2014 no need to read every label).
@@ -2456,6 +2643,9 @@ const sidebarOpenState = {
 // for THIS slide without having to open every section to check.
 function sec(id, title, innerHtml, icon, active){
   if(uiMode==="fast" && !FAST_MODE_SECTIONS.has(id)) return "";
+  if(SECTION_TABS[id] && SECTION_TABS[id] !== sidebarTab) return "";
+  const s = state.slides[state.active];
+  if(SECTION_REQUIRES[id] && !SECTION_REQUIRES[id](s)) return "";
   const open = !!sidebarOpenState[id];
   return `<div class="section-group">
     <button type="button" class="section-toggle" data-sec="${id}" aria-expanded="${open}">
@@ -2464,19 +2654,26 @@ function sec(id, title, innerHtml, icon, active){
     <div class="section-body" id="secbody-${id}" style="${open?"":"display:none;"}">${innerHtml}</div>
   </div>`;
 }
-/* Wraps a chunk of advanced markup so it only appears in Slow Cook \u2014 used INSIDE sections
+/* Wraps a chunk of advanced markup so it only appears in Avançado \u2014 used INSIDE sections
    that stay visible in both modes (Photo, Text) but whose fine-tuning controls (corner
    rounding, per-slide px overrides, animation, emphasis styling...) would just be noise for
-   someone who wants the guided Fast path. */
+   someone who wants the guided Simples path. */
 function slowOnly(html){ return uiMode==="slow" ? html : ""; }
 function wireSectionToggles(){
   document.querySelectorAll(".section-toggle").forEach(btn=>{
     btn.onclick = ()=>{
       const id = btn.dataset.sec;
-      sidebarOpenState[id] = !sidebarOpenState[id];
-      const body = document.getElementById("secbody-"+id);
-      if(body) body.style.display = sidebarOpenState[id] ? "" : "none";
-      btn.setAttribute("aria-expanded", sidebarOpenState[id]);
+      // Single-open accordion: opening one section closes all the others.
+      const willOpen = !sidebarOpenState[id];
+      Object.keys(sidebarOpenState).forEach(k=>{ sidebarOpenState[k] = false; });
+      sidebarOpenState[id] = willOpen;
+      document.querySelectorAll(".section-toggle").forEach(b=>{
+        const k = b.dataset.sec;
+        const open = !!sidebarOpenState[k];
+        const body = document.getElementById("secbody-"+k);
+        if(body) body.style.display = open ? "" : "none";
+        b.setAttribute("aria-expanded", open);
+      });
     };
   });
 }
@@ -2652,27 +2849,12 @@ document.addEventListener("click", e=>{
 });
 
 function renderSidebar(){
+  // In Simples mode the Efeitos tab is hidden; fall back to Criar if it was active.
+  if(uiMode==="fast" && sidebarTab==="efeitos"){ sidebarTab = "criar"; try{ localStorage.setItem(SIDEBAR_TAB_KEY, "criar"); }catch(e){} }
   const s = state.slides[state.active];
   const elLeft = document.getElementById("sidebarLeft");
   const elRight = document.getElementById("sidebarRight");
   const fullHTML = `
-    <div class="section-label">Deck settings</div>
-    ${sec("deck", "Canvas & text size", `
-    <div class="field">
-      <label>Aspect ratio</label>
-      <select id="selAspect">${Object.entries(ASPECTS).map(([k,v])=>`<option value="${k}" ${k===state.aspect?"selected":""}>${v.label}</option>`).join("")}</select>
-    </div>
-    <div class="row2">
-      <div class="field">
-        <label>Slides</label>
-        <div class="stepper"><button id="slideDec">\u2212</button><span>${state.slides.length}</span><button id="slideInc">+</button></div>
-      </div>
-      <div class="field">
-        <label>Text size</label>
-        ${segmented("segSize", ["S","M","L"].map(k=>({k, label:k, active:state.size===k})))}
-      </div>
-    </div>
-    `, "\u{1F5A5}\uFE0F")}
     ${sec("safezones", "Safe zones", `
     <div class="field toggle-row">
       <label style="margin:0;">Show safe zones on canvas</label>
@@ -2699,6 +2881,51 @@ function renderSidebar(){
         </div>`).join("")}
     </div>
     `, "\u{1F9E9}", !!state.activeTemplate)}
+    ${sec("scriptgen", "Gerar a partir de roteiro", `
+    <div class="empty-hint" style="margin-top:-2px;margin-bottom:8px;">Cole o roteiro e gere os slides de uma vez — depois ajuste cada um no editor e exporte como sempre. Substitui os slides atuais (desfaça com Ctrl+Z).</div>
+    <div class="field">
+      <label>Roteiro — um slide por bloco, separado por ---</label>
+      <textarea id="scriptGenText" rows="9" style="width:100%;font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.5;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:rgba(44,44,44,.05);color:var(--ink);resize:vertical;" placeholder="Título do slide&#10;Texto de apoio do slide...&#10;---&#10;Próximo título&#10;Texto de apoio...">${escapeXML(scriptGenText)}</textarea>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label>Estilo</label>
+        <select id="scriptGenTemplate"><option value="keep" ${scriptGenTemplateId==="keep"?"selected":""}>Manter as cores atuais</option>${TEMPLATES.map(t=>`<option value="${t.id}" ${scriptGenTemplateId===t.id?"selected":""}>${t.label}</option>`).join("")}</select>
+      </div>
+      <div class="field">
+        <label>Formato</label>
+        <select id="scriptGenAspect">${Object.entries(ASPECTS).map(([k,v])=>`<option value="${k}" ${k===state.aspect?"selected":""}>${v.label}</option>`).join("")}</select>
+      </div>
+    </div>
+    <div class="row2">
+      <button class="btn primary full" id="scriptGenBtn">✨ Gerar slides</button>
+      <button class="btn small" id="scriptGenExampleBtn" title="Restaurar o roteiro de exemplo">Exemplo</button>
+    </div>
+    <div class="field" style="margin-top:12px;">
+      <label>Cores da marca</label>
+      <div class="row2" style="margin-bottom:6px;">
+        <button class="btn small" id="brandPresetStudiogh" title="Preencher com a paleta Studio GH">Studio GH</button>
+        <button class="btn small" id="brandPresetBoaha" title="Preencher com a paleta boah.a">boah.a</button>
+      </div>
+      <div class="field">
+        <label>Fundo</label>
+        <div class="colorfield"><input type="color" id="brandBg" value="${brandColors.bg}"><input type="text" class="hexinput" id="brandBgHex" value="${brandColors.bg}" maxlength="7" spellcheck="false" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label>Texto</label>
+        <div class="colorfield"><input type="color" id="brandText" value="${brandColors.text}"><input type="text" class="hexinput" id="brandTextHex" value="${brandColors.text}" maxlength="7" spellcheck="false" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label>Destaque</label>
+        <div class="colorfield"><input type="color" id="brandAccent" value="${brandColors.accent}"><input type="text" class="hexinput" id="brandAccentHex" value="${brandColors.accent}" maxlength="7" spellcheck="false" autocomplete="off"></div>
+      </div>
+      <div class="field toggle-row">
+        <label style="margin:0;">Usar cores da marca ao gerar</label>
+        <label class="switch"><input type="checkbox" id="brandUseToggle" ${useBrandColors?"checked":""}><span class="slider-tg"></span></label>
+      </div>
+    </div>
+    <div class="empty-hint">Primeira linha do bloco = título; o resto = texto de apoio. O primeiro slide é a capa. Também aceita o formato [SLIDE N] do “Importar texto”.</div>
+    `, "✨")}
     ${sec("badge", "Page numbers & badge", `
     <div class="field toggle-row">
       <label style="margin:0;">Show page numbers</label>
@@ -2741,7 +2968,6 @@ function renderSidebar(){
     `:""}
     `, "\u{1F522}", !!(state.showPageNum || state.showSwipeHint))}
 
-    <div class="section-label">This slide</div>
     ${sec("layout", "Layout", `
     <div class="empty-hint" style="margin-top:-2px;margin-bottom:8px;">How your photo and text share the slide.</div>
     <div class="layout-grid">
@@ -2882,7 +3108,6 @@ function renderSidebar(){
     <button class="btn small full" id="addTextLayerBtn" style="margin-top:10px;">+ Add text</button>
     `)}
     @@SIDEBAR_SPLIT@@
-    <div class="section-label">Photo &amp; style</div>
     ${sec("image", "Photo", `
     <div class="field">
       <label>Add multiple photos</label>
@@ -3062,29 +3287,84 @@ function renderSidebar(){
     `, "\u{1F308}")}
     ${uiMode==="fast"?`
     <div class="mode-switch-hint">
-      <p>Want to drag your photo layers, add a filter or texture, place a logo, or fine-tune sizes? That's all in Slow Cook.</p>
-      <button class="btn small full" id="switchToSlowBtn">&#127859; Switch to Slow Cook</button>
+      <p>Quer arrastar as camadas da foto, aplicar filtro ou textura, colocar logo ou ajustar tamanhos? Isso tudo fica no Avançado.</p>
+      <button class="btn small full" id="switchToSlowBtn">&#127859; Mudar para Avançado</button>
     </div>
     `:``}
   `;
   const [leftHTML, rightHTML] = fullHTML.split("@@SIDEBAR_SPLIT@@");
-  elLeft.innerHTML = leftHTML;
-  elRight.innerHTML = rightHTML;
+  // Deckbar (top toolbar): the deck-level controls (aspect ratio, slide count, text size)
+  // live here now, not in the sidebar, so the sidebar only holds the selected slide's
+  // controls. Same control ids as the old deck section, so the wiring below attaches
+  // to them unchanged; rebuilt on every renderSidebar like the sidebar itself.
+  const deckbarEl = document.getElementById("deckbar");
+  if(deckbarEl){
+    deckbarEl.innerHTML = `
+    <div class="deckbar-group">
+      <label for="selAspect">Formato</label>
+      <select id="selAspect">${Object.entries(ASPECTS).map(([k,v])=>`<option value="${k}" ${k===state.aspect?"selected":""}>${v.label}</option>`).join("")}</select>
+    </div>
+    <div class="deckbar-group">
+      <label>Slides</label>
+      <div class="stepper"><button id="slideDec">&#8722;</button><span>${state.slides.length}</span><button id="slideInc">+</button></div>
+    </div>
+    <div class="deckbar-group">
+      <label>Tamanho do texto</label>
+      ${segmented("segSize", ["S","M","L"].map(k=>({k, label:k, active:state.size===k})))}
+    </div>`;
+  }
+  // Same tab bar on top of both sidebars (each panel opens on its own on mobile),
+  // so the user can switch tabs from whichever panel they have open.
+  // In Simples mode the Efeitos tab is hidden entirely.
+  const sidebarTabBarHTML = `
+  <div class="segmented sidebar-tabs" role="tablist" aria-label="Painel">
+    ${SIDEBAR_TABS.filter(t=>!(uiMode==="fast" && t.id==="efeitos")).map(t=>`<button type="button" role="tab" class="sidebar-tab ${sidebarTab===t.id?"active":""}" data-tab="${t.id}" aria-selected="${sidebarTab===t.id}">${t.label}</button>`).join("")}
+  </div>`;
+  elLeft.innerHTML = sidebarTabBarHTML + leftHTML;
+  elRight.innerHTML = sidebarTabBarHTML + rightHTML;
+
+  document.querySelectorAll(".sidebar-tab").forEach(b=>{ b.onclick = ()=>setSidebarTab(b.dataset.tab); });
 
   const switchToSlowBtn = document.getElementById("switchToSlowBtn");
   if(switchToSlowBtn) switchToSlowBtn.onclick = ()=>setUIMode("slow");
 
   wireSectionToggles();
   wireLayersPanel();
-  document.getElementById("selAspect").onchange = e=>{
+  const selAspectEl = document.getElementById("selAspect");
+  if(selAspectEl) selAspectEl.onchange = e=>{
     state.aspect=e.target.value;
     if(!availableSafeZonePresets().includes(safeZonePreset)) setSafeZonePreset("universal");
     renderAll();
   };
+  // ---- Gerar a partir de roteiro ----
+  const scriptGenTextEl = document.getElementById("scriptGenText");
+  if(scriptGenTextEl) scriptGenTextEl.oninput = e=>{ scriptGenText = e.target.value; };
+  const scriptGenTemplateEl = document.getElementById("scriptGenTemplate");
+  if(scriptGenTemplateEl) scriptGenTemplateEl.onchange = e=>{ scriptGenTemplateId = e.target.value; };
+  const scriptGenAspectEl = document.getElementById("scriptGenAspect");
+  if(scriptGenAspectEl) scriptGenAspectEl.onchange = e=>{
+    state.aspect = e.target.value;
+    if(!availableSafeZonePresets().includes(safeZonePreset)) setSafeZonePreset("universal");
+    renderAll();
+  };
+  const scriptGenBtn = document.getElementById("scriptGenBtn");
+  if(scriptGenBtn) scriptGenBtn.onclick = ()=>generateSlidesFromScript();
+  const scriptGenExampleBtn = document.getElementById("scriptGenExampleBtn");
+  if(scriptGenExampleBtn) scriptGenExampleBtn.onclick = ()=>{ scriptGenText = SCRIPT_GEN_EXAMPLE; renderSidebar(); };
+  // ---- Cores da marca (Gerar a partir de roteiro) ----
+  wireColorField("brandBg", v=>{ brandColors.bg = v; saveBrandColors(); });
+  wireColorField("brandText", v=>{ brandColors.text = v; saveBrandColors(); });
+  wireColorField("brandAccent", v=>{ brandColors.accent = v; saveBrandColors(); });
+  const brandPresetStudiogh = document.getElementById("brandPresetStudiogh");
+  if(brandPresetStudiogh) brandPresetStudiogh.onclick = ()=>{ brandColors = { ...BRAND_PRESETS.studiogh }; saveBrandColors(); renderSidebar(); };
+  const brandPresetBoaha = document.getElementById("brandPresetBoaha");
+  if(brandPresetBoaha) brandPresetBoaha.onclick = ()=>{ brandColors = { ...BRAND_PRESETS.boaha }; saveBrandColors(); renderSidebar(); };
+  const brandUseToggle = document.getElementById("brandUseToggle");
+  if(brandUseToggle) brandUseToggle.onchange = e=>{ useBrandColors = e.target.checked; saveBrandColors(); };
   const toggleSafeZones = document.getElementById("toggleSafeZones");
   if(toggleSafeZones) toggleSafeZones.onchange = e=>{ setSafeZones(e.target.checked); renderSidebar(); };
   document.querySelectorAll("#segSafeZonePreset button").forEach(b=>b.onclick=()=>{ setSafeZonePreset(b.dataset.k); renderSidebar(); });
-  if(uiMode==="slow"){
+  if(uiMode==="slow" && document.getElementById("selHeadCategory")){
   document.getElementById("selHeadCategory").onchange = e=>{
     state.headCategory=e.target.value;
     const opts = fontsInCategory(state.headCategory);
@@ -3133,8 +3413,10 @@ function renderSidebar(){
   bodyWeightRange.onchange = ()=>commitThumb(state.active);
   }
   wireColorField("badgeTextColor", v=>{ state.badgeTextColor=v; renderStage(); }, ()=>renderRail());
-  document.getElementById("slideDec").onclick = ()=>{ if(state.slides.length>1){ state.slides.splice(state.active,1); state.active=Math.max(0,state.active-1); renderAll(); } };
-  document.getElementById("slideInc").onclick = ()=>{ if(state.slides.length<12){ const clone=cloneSlide(state.slides[state.active]); clone.heading="New headline"; clone.body="Body text goes here."; state.slides.splice(state.active+1,0,clone); state.active++; renderAll(); } };
+  const slideDecBtn = document.getElementById("slideDec");
+  if(slideDecBtn) slideDecBtn.onclick = ()=>{ if(state.slides.length>1){ state.slides.splice(state.active,1); state.active=Math.max(0,state.active-1); renderAll(); } };
+  const slideIncBtn = document.getElementById("slideInc");
+  if(slideIncBtn) slideIncBtn.onclick = ()=>{ if(state.slides.length<12){ const clone=cloneSlide(state.slides[state.active]); clone.heading="New headline"; clone.body="Body text goes here."; state.slides.splice(state.active+1,0,clone); state.active++; renderAll(); } };
   document.querySelectorAll("#segSize button").forEach(b=>b.onclick=()=>{ state.size=b.dataset.k; renderAll(); });
 
   wireColorField("accentColor", v=>{ state.accent=v; renderStage(); }, ()=>renderRail());
@@ -3178,7 +3460,7 @@ function renderSidebar(){
     kickerInput.onchange = ()=>commitThumb(state.active);
   }
   const headingInput = document.getElementById("headingInput");
-  headingInput.oninput = e=>{ s.heading = e.target.value; renderStage(); scheduleThumbCommit(state.active); };
+  if(headingInput) headingInput.oninput = e=>{ s.heading = e.target.value; renderStage(); scheduleThumbCommit(state.active); };
   const applyHeadingMarkup = delim=>{
     if(!toggleHeadingMarkup(headingInput, delim)){ showToast("Select a word in the headline first"); return; }
     s.heading = headingInput.value; renderStage(); commitThumb(state.active);
@@ -3196,10 +3478,12 @@ function renderSidebar(){
     renderStage(); commitThumb(state.active);
   };
   wireColorField("headAccentColor", v=>{ s.headAccentColor=v; renderStage(); }, ()=>commitThumb(state.active));
-  headingInput.onchange = ()=>commitThumb(state.active);
+  if(headingInput) headingInput.onchange = ()=>commitThumb(state.active);
   const bodyInput = document.getElementById("bodyInput");
-  bodyInput.oninput = e=>{ s.body = e.target.value; renderStage(); scheduleThumbCommit(state.active); };
-  bodyInput.onchange = ()=>commitThumb(state.active);
+  if(bodyInput){
+    bodyInput.oninput = e=>{ s.body = e.target.value; renderStage(); scheduleThumbCommit(state.active); };
+    bodyInput.onchange = ()=>commitThumb(state.active);
+  }
 
   // ---- Extra text layers (freeform boxes independent from headline/body/kicker) ----
   const addTextLayerBtn = document.getElementById("addTextLayerBtn");
@@ -3309,11 +3593,15 @@ function renderSidebar(){
   const bulkUploadBtn = document.getElementById("bulkUploadBtn");
   if(bulkUploadBtn) bulkUploadBtn.onclick = ()=>openBulkPhotoModal();
 
-  document.getElementById("uploadBtn").onclick = ()=>document.getElementById("fileInput").click();
-  document.getElementById("fileInput").onchange = e=>{
-    const file = e.target.files[0]; if(!file) return;
-    applyImageFileToActiveSlide(file);
-  };
+  const uploadBtn = document.getElementById("uploadBtn");
+  const fileInput = document.getElementById("fileInput");
+  if(uploadBtn && fileInput){
+    uploadBtn.onclick = ()=>fileInput.click();
+    fileInput.onchange = e=>{
+      const file = e.target.files[0]; if(!file) return;
+      applyImageFileToActiveSlide(file);
+    };
+  }
   const rmBtn = document.getElementById("removeImgBtn");
   if(rmBtn) rmBtn.onclick = ()=>{ s.image=null; s.imageEl=null; renderAll(); };
 
