@@ -275,6 +275,56 @@
   .thumb-score-badge{ position:absolute; left:3px; bottom:3px; z-index:3; font-size:10.5px; font-weight:700; line-height:1; padding:3px 6px; border-radius:99px; background:rgba(255,252,244,.92); color:var(--ink); border:1px solid var(--line); pointer-events:none; }
   .thumb-score-badge.band-good{ color:#2E7D4F; } .thumb-score-badge.band-ok{ color:#5B8C3E; }
   .thumb-score-badge.band-mid{ color:#B07D1E; } .thumb-score-badge.band-low{ color:#C2452D; }
+  /* Brief: 6 candidatos + locks */
+  .brief-chips{ display:flex; flex-wrap:wrap; gap:6px; }
+  .brief-chip{ font-family:"Inter",sans-serif; font-size:12px; font-weight:500; padding:6px 10px; border-radius:99px; border:1px solid var(--line); background:var(--surface); color:var(--muted); cursor:pointer; }
+  .brief-chip:hover{ border-color:var(--line-strong); color:var(--ink); }
+  .brief-chip.active{ background:var(--accent-ui-soft); border-color:var(--accent-ui); color:var(--ink); font-weight:600; }
+  .brief-count{ display:flex; align-items:center; gap:8px; }
+  .brief-count input[type=number]{ width:72px; font-family:"Inter",sans-serif; font-size:13px; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); }
+  .cand-backdrop{ display:none; position:fixed; inset:0; background:rgba(44,44,44,.45); z-index:230; }
+  .cand-backdrop.open{ display:block; }
+  .cand-modal{ display:none; position:fixed; inset:0; z-index:231; overflow-y:auto; padding:22px 18px 34px; font-family:"Inter",sans-serif; color:var(--ink); }
+  .cand-modal.open{ display:block; }
+  .cand-sheet{ max-width:1120px; margin:0 auto; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px; box-shadow:0 18px 50px rgba(44,44,44,.22); }
+  .cand-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+  .cand-head h3{ margin:0; font-size:17px; font-weight:600; }
+  .cand-sub{ margin:4px 0 0; font-size:12.5px; color:var(--muted); line-height:1.5; max-width:640px; }
+  .cand-toolbar{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:14px 0 4px; padding:10px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .cand-toolbar .cand-locks-label{ font-size:12px; font-weight:600; color:var(--muted); margin-right:2px; }
+  .cand-lock{ font-family:"Inter",sans-serif; font-size:12px; font-weight:500; padding:7px 11px; border-radius:99px; border:1px solid var(--line); background:var(--surface); color:var(--muted); cursor:pointer; }
+  .cand-lock.active{ background:var(--ink); border-color:var(--ink); color:var(--panel); font-weight:600; }
+  .cand-toolbar .spacer{ flex:1; }
+  .cand-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:16px; }
+  .cand-card{ border:1px solid var(--line); border-radius:14px; background:var(--surface); padding:12px; display:flex; flex-direction:column; gap:10px; }
+  .cand-card.pinned{ border-color:var(--accent-ui); box-shadow:0 0 0 1px var(--accent-ui); }
+  .cand-card-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .cand-num{ font-size:12px; font-weight:700; color:var(--muted); }
+  .cand-score{ font-size:12px; font-weight:700; padding:3px 9px; border-radius:99px; border:1px solid var(--line); background:var(--panel); }
+  .cand-score.band-good{ color:#2E7D4F; } .cand-score.band-ok{ color:#5B8C3E; }
+  .cand-score.band-mid{ color:#B07D1E; } .cand-score.band-low{ color:#C2452D; }
+  .cand-cover{ display:flex; justify-content:center; }
+  .cand-cover .slide{ border-radius:8px; overflow:hidden; box-shadow:0 4px 18px rgba(44,44,44,.14); flex-shrink:0; }
+  .cand-strip{ display:flex; gap:6px; justify-content:center; }
+  .cand-strip .slide{ border-radius:4px; overflow:hidden; border:1px solid var(--line); flex-shrink:0; }
+  .cand-name{ font-size:13px; font-weight:600; line-height:1.35; }
+  .cand-meta{ font-size:11.5px; color:var(--muted); line-height:1.55; }
+  .cand-swatches{ display:flex; gap:4px; align-items:center; }
+  .cand-swatches i{ width:18px; height:18px; border-radius:5px; border:1px solid var(--line); display:block; }
+  .cand-seed{ font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--muted); background:none; border:none; padding:2px 0; cursor:pointer; text-align:left; }
+  .cand-seed:hover{ color:var(--ink); text-decoration:underline; }
+  .cand-actions{ display:flex; gap:6px; flex-wrap:wrap; margin-top:auto; }
+  .cand-actions .btn{ flex:1; justify-content:center; }
+  .cand-reroll{ display:flex; gap:6px; }
+  .cand-reroll .btn{ flex:1; justify-content:center; font-weight:500; }
+  .cand-reroll .btn:disabled{ opacity:.35; cursor:not-allowed; }
+  @media (max-width: 900px){ .cand-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width: 620px){
+    .cand-modal{ padding:10px 8px 24px; }
+    .cand-sheet{ padding:14px 12px; border-radius:14px; }
+    .cand-grid{ grid-template-columns:1fr; }
+    .cand-toolbar .btn{ flex:1; justify-content:center; }
+  }
   .thumb-frame .slide{box-shadow:none; border-radius:0;}
   .frame-image{position:absolute; overflow:hidden;}
   .frame-image.cutout-layer{ pointer-events:none; }
@@ -625,6 +675,7 @@
         <div class="shortcut-row"><span>Mover caixa de texto (1 px; Shift = 10 px)</span><kbd>← ↑ ↓ →</kbd></div>
         <div class="shortcut-row"><span>Colar imagem no slide</span><kbd>Ctrl/Cmd + V</kbd></div>
         <div class="shortcut-row"><span>Mostrar grade (Avançado)</span><kbd>G</kbd></div>
+        <div class="shortcut-row"><span>Aplicar candidato do brief</span><kbd>1 a 6</kbd></div>
         <div class="shortcut-row"><span>Desselecionar camada / fechar janela</span><kbd>Esc</kbd></div>
         <div class="shortcut-group">Na pré-visualização</div>
         <div class="shortcut-row"><span>Trocar de slide</span><kbd>← →</kbd></div>
@@ -755,6 +806,20 @@
     <div class="story-stage" id="storyStage"></div>
     <div class="story-tap-left" id="storyTapLeft" aria-label="Previous slide"></div>
     <div class="story-tap-right" id="storyTapRight" aria-label="Next slide"></div>
+  </div>
+  <div class="cand-backdrop" id="candBackdrop"></div>
+  <div class="cand-modal" id="candModal" role="dialog" aria-modal="true" aria-labelledby="candTitle">
+    <div class="cand-sheet">
+      <div class="cand-head">
+        <div>
+          <h3 id="candTitle">Brief: 6 candidatos</h3>
+          <p class="cand-sub" id="candSub">Seis sistemas com o seu texto real. Trave o que gostar, re-role o resto e aplique com um toque. Nada muda no deck até você aplicar.</p>
+        </div>
+        <button class="btn small" id="candCloseBtn" type="button">Fechar</button>
+      </div>
+      <div class="cand-toolbar" id="candToolbar"></div>
+      <div class="cand-grid" id="candGrid"></div>
+    </div>
   </div>
   <button class="sidebar-close-btn sidebar-close-btn-left" id="sidebarCloseBtn" aria-label="Close editing panel">&#10005;</button>
   <button class="sidebar-close-btn sidebar-close-btn-right" id="sidebarCloseBtnRight" aria-label="Close style panel">&#10005;</button>
@@ -1011,7 +1076,7 @@ const state = {
 const UI_MODE_KEY = "carousel-studio-uimode";
 let uiMode = "fast";
 try{ const saved = localStorage.getItem(UI_MODE_KEY); if(saved==="fast"||saved==="slow") uiMode = saved; }catch(e){}
-const FAST_MODE_SECTIONS = new Set(["templates","scriptgen","layout","content","image","safezones","colors"]);
+const FAST_MODE_SECTIONS = new Set(["templates","brief","scriptgen","layout","content","image","safezones","colors"]);
 function setUIMode(m){
   if(m!=="fast" && m!=="slow") return;
   uiMode = m;
@@ -1036,7 +1101,7 @@ const SIDEBAR_TABS = [
   { id:"efeitos", label:"Efeitos" },
 ];
 const SECTION_TABS = {
-  scriptgen:"criar", content:"criar", extratext:"criar", image:"criar",
+  brief:"criar", scriptgen:"criar", content:"criar", extratext:"criar", image:"criar",
   templates:"estilo", colors:"estilo", layout:"estilo", badge:"estilo", layers:"estilo", gridscore:"estilo",
   overlay:"efeitos", texture:"efeitos", cutout:"efeitos", logo:"efeitos", signature:"efeitos", safezones:"efeitos",
 };
@@ -2363,6 +2428,554 @@ function generateSlidesFromScript(){
   renderAll();
   showToast(`Gerados ${n} slides — ajuste no editor e exporte normalmente`);
 }
+/* ====================== BRIEF: 6 CANDIDATOS + LOCKS ======================
+   Brief-first candidate generation, inspired by Gridform's flow but local and
+   deterministic: hook + purpose + brand produce 6 distinct systems (colour x
+   type x layout) previewed with the user's real copy. Candidates live OUTSIDE
+   `state` until applied: previews and scores are computed by temporarily
+   swapping state fields synchronously and restoring them, so the deck,
+   autosave and undo history are untouched until "Aplicar" (one undo step).
+   Score reuses computeDeckScore(), the same rubric as Grid + Score. */
+const BRIEF_PURPOSES = [
+  { id:"educativo", label:"Educativo" },
+  { id:"produto", label:"Produto" },
+  { id:"editorial", label:"Editorial" },
+  { id:"anuncio", label:"Anúncio" },
+  { id:"bastidores", label:"Bastidores" },
+  { id:"venda", label:"Venda/CTA" },
+];
+const BRIEF_TYPES = [
+  { id:"editorial-serif", label:"Serif editorial", headFont:"Playfair Display", headWeight:800, bodyFont:"Inter", bodyWeight:400 },
+  { id:"suica", label:"Suíça limpa", headFont:"Space Grotesk", headWeight:700, bodyFont:"Inter", bodyWeight:400 },
+  { id:"display-forte", label:"Display forte", headFont:"Archivo Black", headWeight:400, bodyFont:"Manrope", bodyWeight:600 },
+  { id:"serif-suave", label:"Serif suave", headFont:"Fraunces", headWeight:600, bodyFont:"DM Sans", bodyWeight:400 },
+  { id:"contraste", label:"Contraste alto", headFont:"Unbounded", headWeight:800, bodyFont:"Work Sans", bodyWeight:400 },
+  { id:"manuscrita", label:"Manuscrita", headFont:"Caveat", headWeight:700, bodyFont:"Nunito Sans", bodyWeight:400 },
+  { id:"geometrica", label:"Geométrica", headFont:"Poppins", headWeight:700, bodyFont:"Inter", bodyWeight:400 },
+  { id:"mono", label:"Mono técnica", headFont:"Space Mono", headWeight:700, bodyFont:"Inter", bodyWeight:400 },
+  { id:"classica", label:"Clássica", headFont:"Libre Baskerville", headWeight:700, bodyFont:"Work Sans", bodyWeight:400 },
+  { id:"condensada", label:"Condensada", headFont:"Anton", headWeight:400, bodyFont:"Archivo", bodyWeight:500 },
+];
+const BRIEF_LAYOUTS = [
+  { id:"editorial-esquerda", label:"Editorial à esquerda", size:"M", cover:["center","left"], inner:["bottom","left"], last:["center","center"], swipe:true, badgePos:"bottom" },
+  { id:"central", label:"Central clássico", size:"M", cover:["center","center"], inner:["center","center"], last:["center","center"], swipe:false, badgePos:"bottom" },
+  { id:"base-forte", label:"Base forte", size:"M", cover:["bottom","left"], inner:["bottom","left"], last:["center","left"], swipe:true, badgePos:"top" },
+  { id:"topo-limpo", label:"Topo limpo", size:"M", cover:["top","left"], inner:["top","left"], last:["center","left"], swipe:false, badgePos:"bottom" },
+  { id:"ritmo", label:"Ritmo de capa", size:"L", cover:["center","center"], inner:["bottom","left"], last:["center","center"], swipe:true, badgePos:"bottom" },
+  { id:"compacto", label:"Compacto", size:"S", cover:["center","left"], inner:["center","left"], last:["center","center"], swipe:false, badgePos:"top" },
+  { id:"grande", label:"Tipo grande", size:"L", cover:["bottom","left"], inner:["center","left"], last:["center","left"], swipe:true, badgePos:"top" },
+  { id:"assimetrico", label:"Assimétrico", size:"M", cover:["top","left"], inner:["bottom","left"], last:["bottom","center"], swipe:true, badgePos:"bottom" },
+];
+const BRIEF_COLOR_SYSTEMS = [
+  { id:"clara", label:"Clara da marca" },
+  { id:"fecho", label:"Clara com fecho escuro" },
+  { id:"invertida", label:"Invertida" },
+  { id:"capa-destaque", label:"Capa em destaque" },
+  { id:"alternada", label:"Alternada suave" },
+  { id:"tint", label:"Tint da marca" },
+  { id:"escura-respiro", label:"Escura com respiro" },
+  { id:"destaque-fecho", label:"Destaque no fecho" },
+];
+const BRIEF_PURPOSE_PREFS = {
+  educativo: { types:["suica","editorial-serif","geometrica"], layouts:["editorial-esquerda","base-forte"] },
+  produto: { types:["display-forte","geometrica","suica"], layouts:["central","ritmo"] },
+  editorial: { types:["editorial-serif","classica","serif-suave"], layouts:["editorial-esquerda","assimetrico"] },
+  anuncio: { types:["condensada","display-forte","contraste"], layouts:["grande","central"] },
+  bastidores: { types:["manuscrita","serif-suave","geometrica"], layouts:["compacto","topo-limpo"] },
+  venda: { types:["display-forte","condensada","geometrica"], layouts:["ritmo","base-forte"] },
+};
+const briefState = { hook:null, support:"", purpose:"educativo", count:5, brand:"studiogh", source:"auto" };
+let briefCandidates = [];
+let briefLocks = { color:null, type:null, layout:null };
+let briefBatch = 0;
+let briefCopyBlocks = [];
+let briefSourceLabel = "";
+let briefModalOpen = false;
+
+function briefHash(str){
+  let h = 2166136261;
+  const s = String(str);
+  for(let i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function briefRng(seed){
+  let a = seed >>> 0;
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function briefSeedLabel(seed){ return "seed " + (seed >>> 0).toString(36); }
+function briefMixHex(a, b, t){
+  const ca = parseColorRGB(a), cb = parseColorRGB(b);
+  if(!ca || !cb) return a;
+  const ch = v=>Math.round(v).toString(16).padStart(2,"0");
+  return "#" + ch(ca.r+(cb.r-ca.r)*t) + ch(ca.g+(cb.g-ca.g)*t) + ch(ca.b+(cb.b-ca.b)*t);
+}
+function briefBestTextOn(bg, options){
+  const bgRGB = parseColorRGB(bg);
+  if(!bgRGB) return options[0];
+  let best = options[0], bestRatio = -1;
+  options.forEach(o=>{
+    const rgb = parseColorRGB(o);
+    if(!rgb) return;
+    const r = contrastRatio(rgb, bgRGB);
+    if(r > bestRatio){ bestRatio = r; best = o; }
+  });
+  return best;
+}
+function briefBaseColors(){
+  if(briefState.brand === "boaha") return { ...BRAND_PRESETS.boaha };
+  if(briefState.brand === "atuais") return { ...brandColors };
+  return { ...BRAND_PRESETS.studiogh };
+}
+function briefPaletteFor(colorId, base, n){
+  const light = { bg:base.bg, text:base.text };
+  const inv = { bg:base.text, text:base.bg };
+  const accentPair = { bg:base.accent, text:briefBestTextOn(base.accent, [base.bg, base.text]) };
+  const tintBg = briefMixHex(base.bg, base.accent, 0.18);
+  const tint = { bg:tintBg, text:briefBestTextOn(tintBg, [base.text, base.bg]) };
+  const softBg = briefMixHex(base.bg, base.text, 0.08);
+  const soft = { bg:softBg, text:briefBestTextOn(softBg, [base.text, base.bg]) };
+  const pal = [];
+  for(let i=0;i<n;i++){
+    const isCover = i===0, isLast = i===n-1 && n>1;
+    let c = light;
+    if(colorId === "fecho") c = isLast ? inv : light;
+    else if(colorId === "invertida") c = inv;
+    else if(colorId === "capa-destaque") c = isCover ? accentPair : (isLast ? inv : light);
+    else if(colorId === "alternada") c = isLast ? inv : (i%2 ? soft : light);
+    else if(colorId === "tint") c = isCover ? tint : (isLast ? accentPair : light);
+    else if(colorId === "escura-respiro") c = (isCover || isLast) ? inv : light;
+    else if(colorId === "destaque-fecho") c = isLast ? accentPair : light;
+    pal.push({ bg:c.bg, text:c.text });
+  }
+  return pal;
+}
+function briefTypeById(id){ return BRIEF_TYPES.find(t=>t.id===id) || BRIEF_TYPES[0]; }
+function briefLayoutById(id){ return BRIEF_LAYOUTS.find(l=>l.id===id) || BRIEF_LAYOUTS[0]; }
+function briefColorById(id){ return BRIEF_COLOR_SYSTEMS.find(c=>c.id===id) || BRIEF_COLOR_SYSTEMS[0]; }
+function briefPlainHeading(raw){
+  return headingPlainText(raw || "").replace(/\s*\n\s*/g, " ").trim();
+}
+function briefPurposeLabel(){
+  const p = BRIEF_PURPOSES.find(x=>x.id===briefState.purpose);
+  return p ? p.label : "Educativo";
+}
+function briefPlaceholderBlock(i, n){
+  if(i === n-1){
+    const cta = briefState.purpose === "venda"
+      ? "Estrutura pronta pra preencher. Feche com a oferta, o prazo ou o link na bio."
+      : "Estrutura pronta pra preencher. Peça pra salvar, seguir ou comentar.";
+    return { heading:"[Preencher: chamada final]", body:cta, kicker:"" };
+  }
+  return {
+    heading:"[Preencher: ponto " + i + "]",
+    body:"Estrutura pronta pra preencher. Escreva uma ideia curta neste slide.",
+    kicker:"",
+  };
+}
+function briefResolveCopy(){
+  const hook = (briefState.hook || "").trim();
+  const support = (briefState.support || "").trim();
+  const n = clamp(Math.round(briefState.count) || 5, 2, 12);
+  const roteiroTyped = scriptGenText.trim() && scriptGenText.trim() !== SCRIPT_GEN_EXAMPLE.trim();
+  const roteiroBlocks = roteiroTyped ? parseScriptBlocks(scriptGenText) : [];
+  const deckBlocks = state.slides.map(s=>({ heading:s.heading||"", body:s.body||"", kicker:s.kicker||"" }));
+  const deckCover = deckBlocks.length ? briefPlainHeading(deckBlocks[0].heading) : "";
+  let source = briefState.source;
+  if(source === "auto"){
+    if(roteiroBlocks.length) source = "roteiro";
+    else if(deckBlocks.length && hook && hook === deckCover) source = "deck";
+    else source = "brief";
+  }
+  let blocks = [];
+  if(source === "roteiro" && roteiroBlocks.length){
+    blocks = roteiroBlocks.map(b=>({ ...b }));
+    briefSourceLabel = "Texto do roteiro colado";
+  } else if(source === "deck" && deckBlocks.length){
+    blocks = deckBlocks.map(b=>({ ...b }));
+    briefSourceLabel = "Texto do deck atual, fotos preservadas";
+  } else {
+    source = "brief";
+    blocks = [{ heading:hook, body:support, kicker:"" }];
+    briefSourceLabel = "Só o brief: internos são estrutura pra preencher";
+  }
+  if(blocks.length > n) blocks = blocks.slice(0, n);
+  while(blocks.length < n) blocks.push(briefPlaceholderBlock(blocks.length, n));
+  if(hook) blocks[0].heading = hook;
+  if(support) blocks[0].body = support;
+  if(!blocks[0].kicker) blocks[0].kicker = briefPurposeLabel().toUpperCase();
+  briefCopyBlocks = blocks;
+  return blocks;
+}
+function briefCandidateSlides(cand){
+  const base = briefBaseColors();
+  const palette = briefPaletteFor(cand.colorId, base, briefCopyBlocks.length);
+  const layout = briefLayoutById(cand.layoutId);
+  return briefCopyBlocks.map((block, i)=>{
+    const src = state.slides[i];
+    const slide = src ? cloneSlide(src) : { ...blankSlideDefaults(), heading:"", body:"", bgColor:base.bg, textColor:base.text, position:"center", align:"left" };
+    const role = i===0 ? layout.cover : (i===briefCopyBlocks.length-1 ? layout.last : layout.inner);
+    slide.heading = block.heading;
+    slide.body = block.body;
+    slide.kicker = block.kicker || "";
+    slide.bgColor = palette[i].bg;
+    slide.textColor = palette[i].text;
+    slide.headAccentColor = base.accent;
+    slide.kickerColor = null;
+    slide.signatureColor = null;
+    slide.position = role[0];
+    slide.align = role[1];
+    slide.textOffsetX = 0; slide.textOffsetY = 0;
+    slide.bodyOffsetX = 0; slide.bodyOffsetY = 0;
+    slide.textBoxWRatio = null; slide.textBoxHRatio = null;
+    slide.bodyBoxWRatio = null; slide.bodyBoxHRatio = null;
+    slide.headSizePx = null; slide.bodySizePx = null;
+    slide.tscale = 1; slide.bodyTscale = 1; slide.bodyDetached = false;
+    return slide;
+  });
+}
+function briefWithCandidateState(cand, slides, fn){
+  const type = briefTypeById(cand.typeId);
+  const layout = briefLayoutById(cand.layoutId);
+  const base = briefBaseColors();
+  const saved = {
+    slides:state.slides, active:state.active,
+    headFont:state.headFont, headWeight:state.headWeight, headCategory:state.headCategory,
+    bodyFont:state.bodyFont, bodyWeight:state.bodyWeight, bodyCategory:state.bodyCategory,
+    accent:state.accent, size:state.size, showSwipeHint:state.showSwipeHint,
+    badgePos:state.badgePos, activeTemplate:state.activeTemplate,
+  };
+  state.slides = slides;
+  state.active = 0;
+  state.headFont = type.headFont; state.headWeight = type.headWeight;
+  state.headCategory = findFont(type.headFont).category;
+  state.bodyFont = type.bodyFont; state.bodyWeight = type.bodyWeight;
+  state.bodyCategory = findFont(type.bodyFont).category;
+  state.accent = base.accent;
+  state.size = layout.size;
+  state.showSwipeHint = layout.swipe;
+  state.badgePos = layout.badgePos;
+  state.activeTemplate = null;
+  try{ return fn(); }
+  finally{ Object.assign(state, saved); }
+}
+function briefScoreCandidate(cand){
+  const slides = briefCandidateSlides(cand);
+  const deck = briefWithCandidateState(cand, slides, ()=>computeDeckScore());
+  cand.score = deck.deckScore;
+  cand.band = deck.deckBand;
+  return cand.score;
+}
+function briefComboKey(c){ return c.colorId + "|" + c.typeId + "|" + c.layoutId; }
+function briefWeightedPool(ids, preferred){
+  const pool = ids.slice();
+  (preferred || []).forEach(id=>{ if(ids.includes(id)) pool.push(id, id); });
+  return pool;
+}
+function briefGenerateBatch(){
+  const prefs = BRIEF_PURPOSE_PREFS[briefState.purpose] || {};
+  const colorPool = BRIEF_COLOR_SYSTEMS.map(c=>c.id);
+  const typePool = briefWeightedPool(BRIEF_TYPES.map(t=>t.id), prefs.types);
+  const layoutPool = briefWeightedPool(BRIEF_LAYOUTS.map(l=>l.id), prefs.layouts);
+  const copyKey = briefCopyBlocks.map(b=>b.heading + "~" + b.body).join("|");
+  const batchSeed = briefHash([briefState.hook, briefState.support, briefState.purpose, briefState.brand,
+    briefState.source, briefCopyBlocks.length, briefBatch, copyKey].join("|"));
+  const rng = briefRng(batchSeed);
+  const pick = pool=>pool[Math.floor(rng() * pool.length)];
+  const kept = briefCandidates.filter(c=>c.pinned);
+  const used = new Set(kept.map(briefComboKey));
+  const next = [];
+  for(let slot=0; slot<6; slot++){
+    const pinned = briefCandidates[slot] && briefCandidates[slot].pinned ? briefCandidates[slot] : null;
+    if(pinned){ next.push(pinned); continue; }
+    let combo = null;
+    for(let attempt=0; attempt<240 && !combo; attempt++){
+      const c = {
+        colorId: briefLocks.color || pick(colorPool),
+        typeId: briefLocks.type || pick(typePool),
+        layoutId: briefLocks.layout || pick(layoutPool),
+      };
+      if(!used.has(briefComboKey(c))) combo = c;
+    }
+    if(!combo){
+      outer: for(const colorId of colorPool) for(const typeId of BRIEF_TYPES.map(t=>t.id)) for(const layoutId of BRIEF_LAYOUTS.map(l=>l.id)){
+        const c = { colorId:briefLocks.color||colorId, typeId:briefLocks.type||typeId, layoutId:briefLocks.layout||layoutId };
+        if(!used.has(briefComboKey(c))){ combo = c; break outer; }
+      }
+    }
+    used.add(briefComboKey(combo));
+    const cand = { ...combo, pinned:false, rerolls:0,
+      seed:briefHash(batchSeed + "|" + slot + "|" + briefComboKey(combo)) };
+    briefScoreCandidate(cand);
+    next.push(cand);
+  }
+  briefCandidates = next;
+}
+function briefRerollDimension(idx, dim){
+  const cand = briefCandidates[idx];
+  if(!cand || briefLocks[dim]) return;
+  const pools = { color:BRIEF_COLOR_SYSTEMS.map(c=>c.id), type:BRIEF_TYPES.map(t=>t.id), layout:BRIEF_LAYOUTS.map(l=>l.id) };
+  const keyOf = { color:"colorId", type:"typeId", layout:"layoutId" };
+  const pool = pools[dim].filter(id=>id !== cand[keyOf[dim]]);
+  const rng = briefRng(briefHash(cand.seed + "|" + dim + "|" + (cand.rerolls+1)));
+  const order = pool.slice();
+  for(let i=order.length-1;i>0;i--){ const j = Math.floor(rng()*(i+1)); [order[i],order[j]] = [order[j],order[i]]; }
+  const others = new Set(briefCandidates.filter((c,i)=>i!==idx).map(briefComboKey));
+  const chosen = order.find(id=>{
+    const test = { ...cand, [keyOf[dim]]:id };
+    return !others.has(briefComboKey(test));
+  }) || order[0];
+  cand[keyOf[dim]] = chosen;
+  cand.rerolls++;
+  cand.seed = briefHash(cand.seed + "|" + dim + "|" + chosen + "|" + cand.rerolls);
+  briefScoreCandidate(cand);
+  briefRenderCandidates();
+}
+function briefApplyCandidate(idx){
+  const cand = briefCandidates[idx];
+  if(!cand) return;
+  const type = briefTypeById(cand.typeId);
+  const layout = briefLayoutById(cand.layoutId);
+  const base = briefBaseColors();
+  state.slides = briefCandidateSlides(cand);
+  state.active = 0;
+  state.headFont = type.headFont; state.headWeight = type.headWeight;
+  state.headCategory = findFont(type.headFont).category;
+  state.bodyFont = type.bodyFont; state.bodyWeight = type.bodyWeight;
+  state.bodyCategory = findFont(type.bodyFont).category;
+  state.accent = base.accent;
+  state.size = layout.size;
+  state.showSwipeHint = layout.swipe;
+  state.badgePos = layout.badgePos;
+  state.activeTemplate = null;
+  briefCloseCandidates();
+  renderAll();
+  showToast("Candidato " + (idx+1) + " aplicado. Desfaça com Ctrl+Z se não gostar.");
+}
+function briefRenderCandidates(){
+  const modal = document.getElementById("candModal");
+  const toolbar = document.getElementById("candToolbar");
+  const grid = document.getElementById("candGrid");
+  const sub = document.getElementById("candSub");
+  if(!modal || !toolbar || !grid) return;
+  const scrollTop = modal.scrollTop;
+  if(sub) sub.textContent = briefSourceLabel + ". Seis sistemas com o seu texto. Trave o que gostar, re-role o resto, fixe favoritos e aplique com um toque ou teclas 1 a 6. Nada muda no deck até você aplicar.";
+  const lockBtn = (dim, label, valueLabel)=>`<button type="button" class="cand-lock ${briefLocks[dim]?"active":""}" data-lock="${dim}" aria-pressed="${!!briefLocks[dim]}">${briefLocks[dim] ? "🔒 " + label + ": " + escapeXML(valueLabel) : "Travar " + label.toLowerCase()}</button>`;
+  const firstPinned = briefCandidates.find(c=>c.pinned) || briefCandidates[0];
+  toolbar.innerHTML = `
+    <span class="cand-locks-label">Locks</span>
+    ${lockBtn("color", "Cor", firstPinned ? briefColorById(briefLocks.color || firstPinned.colorId).label : "")}
+    ${lockBtn("type", "Tipo", firstPinned ? briefTypeById(briefLocks.type || firstPinned.typeId).label : "")}
+    ${lockBtn("layout", "Layout", firstPinned ? briefLayoutById(briefLocks.layout || firstPinned.layoutId).label : "")}
+    <span class="spacer"></span>
+    <button type="button" class="btn small" id="candMoreBtn">Mais 6</button>
+    <button type="button" class="btn small" id="candCancelBtn">Cancelar</button>`;
+  toolbar.querySelectorAll("[data-lock]").forEach(btn=>{
+    btn.onclick = ()=>{
+      const dim = btn.dataset.lock;
+      if(briefLocks[dim]) briefLocks[dim] = null;
+      else{
+        const ref = briefCandidates.find(c=>c.pinned) || briefCandidates[0];
+        if(ref) briefLocks[dim] = dim==="color" ? ref.colorId : dim==="type" ? ref.typeId : ref.layoutId;
+      }
+      briefRenderCandidates();
+    };
+  });
+  const moreBtn = document.getElementById("candMoreBtn");
+  if(moreBtn) moreBtn.onclick = ()=>{ briefBatch++; briefGenerateBatch(); briefRenderCandidates(); };
+  const cancelBtn = document.getElementById("candCancelBtn");
+  if(cancelBtn) cancelBtn.onclick = briefCloseCandidates;
+
+  const coverW = Math.min(250, Math.max(200, window.innerWidth - 90));
+  grid.innerHTML = "";
+  briefCandidates.forEach((cand, idx)=>{
+    const type = briefTypeById(cand.typeId);
+    const layout = briefLayoutById(cand.layoutId);
+    const color = briefColorById(cand.colorId);
+    const base = briefBaseColors();
+    const palette = briefPaletteFor(cand.colorId, base, briefCopyBlocks.length);
+    const swatches = [...new Set(palette.map(p=>p.bg))].slice(0,4);
+    const card = document.createElement("div");
+    card.className = "cand-card" + (cand.pinned ? " pinned" : "");
+    card.innerHTML = `
+      <div class="cand-card-top">
+        <span class="cand-num">Candidato ${idx+1}${cand.pinned ? " · fixado" : ""}</span>
+        <span class="cand-score ${cand.band.cls}" title="Score do deck na régua do Grid + Score">Score ${cand.score}</span>
+      </div>
+      <div class="cand-cover"></div>
+      <div class="cand-strip"></div>
+      <div>
+        <div class="cand-name">${escapeXML(type.label)} · ${escapeXML(layout.label)}</div>
+        <div class="cand-meta">${escapeXML(color.label)} · ${escapeXML(type.headFont)} + ${escapeXML(type.bodyFont)}</div>
+      </div>
+      <div class="cand-swatches">${swatches.map(bg=>`<i style="background:${bg}" title="${bg}"></i>`).join("")}<i style="background:${base.accent}" title="Destaque ${base.accent}"></i></div>
+      <button type="button" class="cand-seed" data-act="seed" title="Copiar seed">${briefSeedLabel(cand.seed)} · copiar</button>
+      <div class="cand-reroll">
+        <button type="button" class="btn small" data-act="reroll-color" ${briefLocks.color?"disabled title=\"Cor travada\"":""}>↻ Cor</button>
+        <button type="button" class="btn small" data-act="reroll-type" ${briefLocks.type?"disabled title=\"Tipo travado\"":""}>↻ Tipo</button>
+        <button type="button" class="btn small" data-act="reroll-layout" ${briefLocks.layout?"disabled title=\"Layout travado\"":""}>↻ Layout</button>
+      </div>
+      <div class="cand-actions">
+        <button type="button" class="btn small" data-act="pin" aria-pressed="${cand.pinned}">${cand.pinned ? "📌 Fixado" : "Fixar"}</button>
+        <button type="button" class="btn primary" data-act="apply">Aplicar</button>
+      </div>`;
+    const slides = briefCandidateSlides(cand);
+    briefWithCandidateState(cand, slides, ()=>{
+      card.querySelector(".cand-cover").appendChild(buildSlideDOM(slides[0], 0, false, coverW));
+      const strip = card.querySelector(".cand-strip");
+      slides.slice(1).forEach((s,i)=>strip.appendChild(buildSlideDOM(s, i+1, false, 52)));
+    });
+    card.querySelector('[data-act="apply"]').onclick = ()=>briefApplyCandidate(idx);
+    card.querySelector('[data-act="pin"]').onclick = ()=>{ cand.pinned = !cand.pinned; briefRenderCandidates(); };
+    card.querySelector('[data-act="reroll-color"]').onclick = ()=>briefRerollDimension(idx, "color");
+    card.querySelector('[data-act="reroll-type"]').onclick = ()=>briefRerollDimension(idx, "type");
+    card.querySelector('[data-act="reroll-layout"]').onclick = ()=>briefRerollDimension(idx, "layout");
+    card.querySelector('[data-act="seed"]').onclick = ()=>{
+      const label = briefSeedLabel(cand.seed);
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(label).then(()=>showToast("Seed copiada: " + label)).catch(()=>showToast(label));
+      } else showToast(label);
+    };
+    grid.appendChild(card);
+  });
+  modal.scrollTop = scrollTop;
+}
+function briefOpenCandidates(){
+  const hook = (briefState.hook || "").trim();
+  if(!hook){
+    showToast("Escreva o hook do brief primeiro, é a capa do carrossel.");
+    const input = document.getElementById("briefHook");
+    if(input) input.focus();
+    return;
+  }
+  briefResolveCopy();
+  briefBatch = 0;
+  briefCandidates = [];
+  briefLocks = { color:null, type:null, layout:null };
+  briefGenerateBatch();
+  briefModalOpen = true;
+  document.getElementById("candBackdrop").classList.add("open");
+  document.getElementById("candModal").classList.add("open");
+  briefRenderCandidates();
+}
+function briefCloseCandidates(){
+  briefModalOpen = false;
+  const backdrop = document.getElementById("candBackdrop");
+  const modal = document.getElementById("candModal");
+  if(backdrop) backdrop.classList.remove("open");
+  if(modal) modal.classList.remove("open");
+}
+document.addEventListener("keydown", e=>{
+  if(!briefModalOpen) return;
+  const ae = document.activeElement, tag = ae ? ae.tagName : "";
+  if(ae && (ae.isContentEditable || tag==="INPUT" || tag==="TEXTAREA" || tag==="SELECT")) return;
+  if(e.key === "Escape"){ e.preventDefault(); briefCloseCandidates(); return; }
+  if(e.metaKey || e.ctrlKey || e.altKey) return;
+  const n = parseInt(e.key, 10);
+  if(n >= 1 && n <= 6 && briefCandidates[n-1]){
+    e.preventDefault();
+    briefApplyCandidate(n-1);
+  }
+});
+function briefEnsurePrefill(){
+  if(briefState.hook !== null) return;
+  const roteiroTyped = scriptGenText.trim() && scriptGenText.trim() !== SCRIPT_GEN_EXAMPLE.trim();
+  const blocks = roteiroTyped ? parseScriptBlocks(scriptGenText) : [];
+  if(blocks.length){
+    briefState.hook = briefPlainHeading(blocks[0].heading || "");
+    briefState.support = blocks[0].body || "";
+    briefState.count = clamp(blocks.length, 2, 12);
+  } else if(state.slides.length){
+    briefState.hook = briefPlainHeading(state.slides[0].heading || "");
+    briefState.support = state.slides[0].body || "";
+    briefState.count = clamp(state.slides.length, 2, 12);
+  } else {
+    briefState.hook = "";
+  }
+}
+function briefPanelHTML(){
+  briefEnsurePrefill();
+  const chip = (group, id, label, active)=>`<button type="button" class="brief-chip ${active?"active":""}" data-brief-${group}="${id}" aria-pressed="${active}">${label}</button>`;
+  return `
+    <div class="empty-hint" style="margin-top:-2px;margin-bottom:8px;">Descreva a capa e compare 6 sistemas com o seu texto real. Trave cor, tipo ou layout, fixe favoritos e aplique o melhor.</div>
+    <div class="field">
+      <label>Hook da capa</label>
+      <input type="text" id="briefHook" value="${escAttr(briefState.hook || "")}" placeholder="A frase que segura o swipe" maxlength="120">
+    </div>
+    <div class="field">
+      <label>Linha de apoio</label>
+      <input type="text" id="briefSupport" value="${escAttr(briefState.support)}" placeholder="Opcional, entra na capa" maxlength="180">
+    </div>
+    <div class="field">
+      <label>Objetivo</label>
+      <div class="brief-chips">${BRIEF_PURPOSES.map(p=>chip("purpose", p.id, p.label, briefState.purpose===p.id)).join("")}</div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label>Slides</label>
+        <div class="brief-count"><input type="number" id="briefCount" min="2" max="12" step="1" value="${briefState.count}"><span class="empty-hint" style="margin:0;">2 a 12</span></div>
+      </div>
+      <div class="field">
+        <label>Marca</label>
+        ${segmented("segBriefBrand", [
+          { k:"studiogh", label:"Studio GH", active:briefState.brand==="studiogh" },
+          { k:"boaha", label:"boah.a", active:briefState.brand==="boaha" },
+          { k:"atuais", label:"Atuais", active:briefState.brand==="atuais" },
+        ])}
+      </div>
+    </div>
+    <div class="field">
+      <label>Texto dos slides</label>
+      <div class="brief-chips">
+        ${chip("source", "auto", "Automático", briefState.source==="auto")}
+        ${chip("source", "roteiro", "Roteiro colado", briefState.source==="roteiro")}
+        ${chip("source", "deck", "Deck atual", briefState.source==="deck")}
+        ${chip("source", "brief", "Só o brief", briefState.source==="brief")}
+      </div>
+      <div class="empty-hint" style="margin-top:6px;">Automático usa o roteiro colado, ou o deck atual se o hook for a capa dele. Só o brief cria a estrutura interna pra você preencher.</div>
+    </div>
+    <button type="button" class="btn primary full" id="briefGenBtn">Gerar 6 candidatos</button>`;
+}
+function wireBriefPanel(){
+  const hookEl = document.getElementById("briefHook");
+  const closeBtn = document.getElementById("candCloseBtn");
+  if(closeBtn) closeBtn.onclick = briefCloseCandidates;
+  const backdrop = document.getElementById("candBackdrop");
+  if(backdrop) backdrop.onclick = briefCloseCandidates;
+  if(!hookEl) return;
+  hookEl.oninput = e=>{ briefState.hook = e.target.value; };
+  const supportEl = document.getElementById("briefSupport");
+  if(supportEl) supportEl.oninput = e=>{ briefState.support = e.target.value; };
+  const countEl = document.getElementById("briefCount");
+  if(countEl) countEl.onchange = e=>{
+    briefState.count = clamp(Math.round(+e.target.value) || 5, 2, 12);
+    e.target.value = briefState.count;
+  };
+  document.querySelectorAll("[data-brief-purpose]").forEach(b=>{
+    b.onclick = ()=>{ briefState.purpose = b.dataset.briefPurpose; renderSidebar(); };
+  });
+  document.querySelectorAll("[data-brief-source]").forEach(b=>{
+    b.onclick = ()=>{
+      briefState.source = b.dataset.briefSource;
+      if(briefState.source === "roteiro"){
+        const blocks = parseScriptBlocks(scriptGenText);
+        if(blocks.length) briefState.count = clamp(blocks.length, 2, 12);
+      } else if(briefState.source === "deck"){
+        briefState.count = clamp(state.slides.length, 2, 12);
+      }
+      renderSidebar();
+    };
+  });
+  document.querySelectorAll("#segBriefBrand button").forEach(b=>{
+    b.onclick = ()=>{ briefState.brand = b.dataset.k; renderSidebar(); };
+  });
+  const genBtn = document.getElementById("briefGenBtn");
+  if(genBtn) genBtn.onclick = briefOpenCandidates;
+}
 /* ====================== STORY MODE (auto-advancing preview) ======================
    Plays the deck like an Instagram Story: one segmented progress bar per slide across
    the top, each filling over `storyDuration`ms before auto-advancing. Tap the left ~30%
@@ -3322,7 +3935,7 @@ function overlayIcon(kind){
 // Single-open accordion: at most one section is open at a time (see wireSectionToggles),
 // so only one default is true — the generator, the usual entry point.
 const sidebarOpenState = {
-  templates:false, scriptgen:true, badge:false, safezones:false,
+  templates:false, brief:false, scriptgen:true, badge:false, safezones:false,
   layout:false, gridscore:false, content:false, extratext:false, image:false, overlay:false, texture:false, cutout:false, logo:false, signature:false, colors:false, layers:false,
 };
 // icon: small emoji shown before the title, purely for at-a-glance scanning (mirrors the
@@ -3570,6 +4183,7 @@ function renderSidebar(){
         </div>`).join("")}
     </div>
     `, "\u{1F9E9}", !!state.activeTemplate)}
+    ${sec("brief", "Brief: 6 candidatos", briefPanelHTML(), "🎯")}
     ${sec("scriptgen", "Gerar a partir de roteiro", `
     <div class="empty-hint" style="margin-top:-2px;margin-bottom:8px;">Cole o roteiro e gere os slides de uma vez — depois ajuste cada um no editor e exporte como sempre. Substitui os slides atuais (desfaça com Ctrl+Z).</div>
     <div class="field">
@@ -4041,6 +4655,7 @@ function renderSidebar(){
   if(scriptGenBtn) scriptGenBtn.onclick = ()=>generateSlidesFromScript();
   const scriptGenExampleBtn = document.getElementById("scriptGenExampleBtn");
   if(scriptGenExampleBtn) scriptGenExampleBtn.onclick = ()=>{ scriptGenText = SCRIPT_GEN_EXAMPLE; renderSidebar(); };
+  wireBriefPanel();
   // ---- Cores da marca (Gerar a partir de roteiro) ----
   wireColorField("brandBg", v=>{ brandColors.bg = v; saveBrandColors(); });
   wireColorField("brandText", v=>{ brandColors.text = v; saveBrandColors(); });
