@@ -225,6 +225,56 @@
     padding:4px 7px; border-radius:7px; white-space:normal; max-width:92%;
   }
   .sz-safe-outline{ position:absolute; border:2px dashed rgba(255,255,255,.9); border-radius:6px; box-shadow:0 0 0 1px rgba(0,0,0,.35); }
+  /* Grid guides (Avançado): edit-time only, same rule as safe zones. */
+  .grid-overlay{ position:absolute; inset:0; pointer-events:none; z-index:44; }
+  .grid-col{ position:absolute; top:0; bottom:0; background:rgba(255,173,42,.10); border-left:1px solid rgba(255,173,42,.45); border-right:1px solid rgba(255,173,42,.45); }
+  .grid-baseline{ position:absolute; height:1px; background:rgba(44,44,44,.14); }
+  .grid-margin{ position:absolute; border:1.5px dashed rgba(255,173,42,.95); box-shadow:0 0 0 1px rgba(0,0,0,.18); }
+  .grid-safe{ position:absolute; border:1.5px dashed rgba(14,124,134,.9); border-radius:4px; }
+  .grid-snap-v, .grid-snap-h{ position:absolute; background:#0E7C86; z-index:9; display:none; pointer-events:none; }
+  .grid-snap-v{ top:0; bottom:0; width:1.5px; }
+  .grid-snap-h{ left:0; right:0; height:1.5px; }
+  /* Grid + Score panel */
+  .grid-presets{ display:flex; gap:6px; margin-top:6px; align-items:center; }
+  .grid-preset{ flex:1; padding:6px 4px; font-size:12px; font-weight:600; font-family:"Inter",sans-serif; background:var(--surface); color:var(--muted); border:1px solid var(--line); border-radius:7px; cursor:pointer; }
+  .grid-preset.active{ background:var(--accent-ui-soft); color:var(--ink); border-color:var(--accent-ui); }
+  .grid-presets input[type=number]{ width:64px; font-family:"Inter",sans-serif; font-size:12.5px; padding:6px 8px; border:1px solid var(--line); border-radius:7px; background:var(--surface); color:var(--ink); }
+  .score-head{ display:flex; align-items:center; gap:12px; margin:14px 0 8px; }
+  .score-big{ font-family:"Space Grotesk",sans-serif; font-size:38px; font-weight:500; line-height:1; min-width:64px; }
+  .score-big.band-good{ color:#2E7D4F; } .score-big.band-ok{ color:#5B8C3E; }
+  .score-big.band-mid{ color:#B07D1E; } .score-big.band-low{ color:#C2452D; }
+  .score-slide-label{ font-size:13px; font-weight:600; color:var(--ink); }
+  .score-deck-label{ font-size:12px; color:var(--muted); margin-top:2px; }
+  .score-ruler-track{ position:relative; display:flex; height:8px; border-radius:99px; overflow:visible; background:var(--surface-hover); }
+  .score-seg{ height:100%; }
+  .score-seg.seg-low{ background:rgba(194,69,45,.35); border-radius:99px 0 0 99px; }
+  .score-seg.seg-mid{ background:rgba(255,173,42,.45); }
+  .score-seg.seg-ok{ background:rgba(91,140,62,.4); }
+  .score-seg.seg-good{ background:rgba(46,125,79,.55); border-radius:0 99px 99px 0; }
+  .score-marker{ position:absolute; top:-4px; width:2.5px; height:16px; background:var(--ink); border-radius:2px; transform:translateX(-50%); transition:left .25s ease; }
+  .score-ruler-labels{ position:relative; height:14px; font-size:10.5px; color:var(--muted); margin-top:4px; }
+  .score-ruler-labels span{ position:absolute; transform:translateX(-50%); }
+  .score-ruler-labels span:first-child{ transform:none; }
+  .score-ruler-labels span:last-child{ transform:translateX(-100%); }
+  .score-cats{ margin:10px 0 4px; }
+  .score-cat{ display:flex; align-items:center; gap:8px; padding:3px 0; font-size:12px; }
+  .score-cat-label{ width:138px; flex-shrink:0; color:var(--muted); }
+  .score-cat-bar{ flex:1; height:5px; border-radius:99px; background:var(--surface-hover); overflow:hidden; }
+  .score-cat-bar i{ display:block; height:100%; background:var(--accent-ui); border-radius:99px; transition:width .25s ease; }
+  .score-cat-pts{ width:38px; text-align:right; font-weight:600; color:var(--ink); flex-shrink:0; }
+  .score-issues{ margin-top:8px; display:flex; flex-direction:column; gap:6px; }
+  .score-issue{ display:flex; align-items:flex-start; gap:8px; padding:8px 9px; border:1px solid var(--line); border-left:3px solid var(--line-strong); border-radius:8px; background:var(--surface); cursor:pointer; font-size:12px; line-height:1.45; color:var(--ink); }
+  .score-issue:hover{ border-color:var(--line-strong); }
+  .score-issue.sev-alta{ border-left-color:#C2452D; }
+  .score-issue.sev-media{ border-left-color:var(--accent-ui); }
+  .score-issue.sev-baixa{ border-left-color:rgba(44,44,44,.3); }
+  .score-issue-slide{ flex-shrink:0; width:18px; height:18px; border-radius:50%; background:var(--surface-hover); color:var(--muted); font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .score-issue-text{ flex:1; }
+  .score-fix-btn{ flex-shrink:0; font-family:"Inter",sans-serif; font-size:11.5px; font-weight:600; padding:5px 8px; border-radius:7px; border:1px solid var(--accent-ui); background:var(--accent-ui-soft); color:var(--ink); cursor:pointer; }
+  .score-fix-btn:hover{ background:var(--accent-ui); }
+  .thumb-score-badge{ position:absolute; left:3px; bottom:3px; z-index:3; font-size:10.5px; font-weight:700; line-height:1; padding:3px 6px; border-radius:99px; background:rgba(255,252,244,.92); color:var(--ink); border:1px solid var(--line); pointer-events:none; }
+  .thumb-score-badge.band-good{ color:#2E7D4F; } .thumb-score-badge.band-ok{ color:#5B8C3E; }
+  .thumb-score-badge.band-mid{ color:#B07D1E; } .thumb-score-badge.band-low{ color:#C2452D; }
   .thumb-frame .slide{box-shadow:none; border-radius:0;}
   .frame-image{position:absolute; overflow:hidden;}
   .frame-image.cutout-layer{ pointer-events:none; }
@@ -574,6 +624,7 @@
         <div class="shortcut-row"><span>Refazer</span><kbd>Ctrl/Cmd + Shift + Z</kbd></div>
         <div class="shortcut-row"><span>Mover caixa de texto (1 px; Shift = 10 px)</span><kbd>← ↑ ↓ →</kbd></div>
         <div class="shortcut-row"><span>Colar imagem no slide</span><kbd>Ctrl/Cmd + V</kbd></div>
+        <div class="shortcut-row"><span>Mostrar grade (Avançado)</span><kbd>G</kbd></div>
         <div class="shortcut-row"><span>Desselecionar camada / fechar janela</span><kbd>Esc</kbd></div>
         <div class="shortcut-group">Na pré-visualização</div>
         <div class="shortcut-row"><span>Trocar de slide</span><kbd>← →</kbd></div>
@@ -967,6 +1018,8 @@ function setUIMode(m){
   try{ localStorage.setItem(UI_MODE_KEY, m); }catch(e){}
   document.querySelectorAll("#modeToggle button").forEach(b=>b.classList.toggle("active", b.dataset.mode===m));
   renderSidebar();
+  renderStage();
+  renderRail();
 }
 
 /* ============================= SIDEBAR TABS (Criar / Estilo / Efeitos) ============================= */
@@ -984,7 +1037,7 @@ const SIDEBAR_TABS = [
 ];
 const SECTION_TABS = {
   scriptgen:"criar", content:"criar", extratext:"criar", image:"criar",
-  templates:"estilo", colors:"estilo", layout:"estilo", badge:"estilo", layers:"estilo",
+  templates:"estilo", colors:"estilo", layout:"estilo", badge:"estilo", layers:"estilo", gridscore:"estilo",
   overlay:"efeitos", texture:"efeitos", cutout:"efeitos", logo:"efeitos", signature:"efeitos", safezones:"efeitos",
 };
 /* Sections that only make sense for certain slides are hidden entirely when they don't
@@ -1099,6 +1152,642 @@ function buildSafeZoneOverlayHTML(W,H){
   html += `<div class="sz-safe-outline" style="left:${safe.x.toFixed(1)}px;top:${safe.y.toFixed(1)}px;width:${safe.w.toFixed(1)}px;height:${safe.h.toFixed(1)}px;"></div>`;
   html += `</div>`;
   return html;
+}
+
+/* ============================= GRID + SCORE (Avançado) =============================
+   Margin/columns/baseline/safe-area guides plus a deterministic layout score.
+   Same "outside state" rule as safe zones: gridPrefs is a view preference kept in
+   localStorage, guides are only drawn by buildSlideDOM's editable pass in Avançado
+   mode, and the score is computed read-only from slide data. Nothing here enters
+   undo history, saved projects, thumbnails' slide content, or any export path.
+   The score measures guideline compliance (safe area, hierarchy, contrast, grid
+   alignment, density, deck consistency, slide function), not taste. */
+const GRID_PREFS_KEY = "carousel-studio-grid-v1";
+const gridPrefs = { show:false, margin:64, cols:4, gutter:24, baseline:false, snap:true };
+try{
+  const savedGrid = JSON.parse(localStorage.getItem(GRID_PREFS_KEY) || "null");
+  if(savedGrid && typeof savedGrid === "object"){
+    if(typeof savedGrid.show === "boolean") gridPrefs.show = savedGrid.show;
+    if(savedGrid.margin >= 24 && savedGrid.margin <= 140) gridPrefs.margin = savedGrid.margin;
+    if([2,3,4,6].includes(savedGrid.cols)) gridPrefs.cols = savedGrid.cols;
+    if(savedGrid.gutter >= 0 && savedGrid.gutter <= 64) gridPrefs.gutter = savedGrid.gutter;
+    if(typeof savedGrid.baseline === "boolean") gridPrefs.baseline = savedGrid.baseline;
+    if(typeof savedGrid.snap === "boolean") gridPrefs.snap = savedGrid.snap;
+  }
+}catch(e){}
+function saveGridPrefs(){ try{ localStorage.setItem(GRID_PREFS_KEY, JSON.stringify(gridPrefs)); }catch(e){} }
+const GRID_BASELINE_STEP = 24; // 8pt at the 1080px reference width (x3)
+function gridColumnEdges(W){
+  const m = gridPrefs.margin * (W/1080), g = gridPrefs.gutter * (W/1080), n = gridPrefs.cols;
+  const colW = (W - 2*m - (n-1)*g) / n;
+  const edges = [];
+  for(let i=0;i<n;i++){ const x = m + i*(colW+g); edges.push(x, x+colW); }
+  return { margin:m, gutter:g, colW, edges };
+}
+function combinedSafeRect(W, H){
+  const preset = SAFE_ZONE_PRESETS[activeSafeZonePreset()].safeRect(W, H);
+  const m = gridPrefs.margin * (W/1080);
+  const x = Math.max(preset.x, m), y = Math.max(preset.y, m);
+  const right = Math.min(preset.x + preset.w, W - m), bottom = Math.min(preset.y + preset.h, H - m);
+  return { x, y, w:Math.max(0, right-x), h:Math.max(0, bottom-y) };
+}
+function buildGridOverlayHTML(W, H){
+  const sc = W/1080, m = gridPrefs.margin*sc, g = gridPrefs.gutter*sc, n = gridPrefs.cols;
+  const colW = (W - 2*m - (n-1)*g) / n;
+  let html = `<div class="grid-overlay" aria-hidden="true">`;
+  for(let i=0;i<n;i++){
+    const x = m + i*(colW+g);
+    html += `<div class="grid-col" style="left:${x.toFixed(1)}px;width:${colW.toFixed(1)}px;"></div>`;
+  }
+  if(gridPrefs.baseline){
+    const step = GRID_BASELINE_STEP*sc;
+    for(let y=m; y<=H-m+0.5; y+=step){
+      html += `<div class="grid-baseline" style="top:${y.toFixed(1)}px;left:${m.toFixed(1)}px;right:${m.toFixed(1)}px;"></div>`;
+    }
+  }
+  html += `<div class="grid-margin" style="left:${m.toFixed(1)}px;top:${m.toFixed(1)}px;width:${(W-2*m).toFixed(1)}px;height:${(H-2*m).toFixed(1)}px;"></div>`;
+  const safe = combinedSafeRect(W, H);
+  html += `<div class="grid-safe" style="left:${safe.x.toFixed(1)}px;top:${safe.y.toFixed(1)}px;width:${safe.w.toFixed(1)}px;height:${safe.h.toFixed(1)}px;"></div>`;
+  html += `</div>`;
+  return html;
+}
+document.addEventListener("keydown", e=>{
+  if(e.metaKey || e.ctrlKey || e.altKey || e.key.toLowerCase() !== "g") return;
+  if(uiMode !== "slow") return;
+  const ae = document.activeElement, tag = ae ? ae.tagName : "";
+  if(ae && (ae.isContentEditable || tag==="INPUT" || tag==="TEXTAREA" || tag==="SELECT")) return;
+  e.preventDefault();
+  gridPrefs.show = !gridPrefs.show;
+  saveGridPrefs();
+  renderSidebar();
+  renderStage();
+});
+
+/* ---------- score: geometry + colour helpers ---------- */
+let _measureCtx = null;
+function measureCtx(){
+  if(!_measureCtx) _measureCtx = document.createElement("canvas").getContext("2d");
+  return _measureCtx;
+}
+function wrapLinesForScore(text, font, maxWidth){
+  const ctx = measureCtx();
+  if(ctx) ctx.font = font;
+  const measure = t=>{
+    if(ctx) return ctx.measureText(t).width;
+    const px = parseFloat((font.match(/(\d+(?:\.\d+)?)px/)||[])[1]) || 16;
+    return t.length * px * 0.54;
+  };
+  const lines = [];
+  String(text||"").split("\n").forEach(para=>{
+    const words = para.trim().split(/\s+/).filter(Boolean);
+    if(!words.length) return;
+    let line = words[0];
+    for(let i=1;i<words.length;i++){
+      const test = line + " " + words[i];
+      if(measure(test) > maxWidth && line){ lines.push(line); line = words[i]; }
+      else line = test;
+    }
+    lines.push(line);
+  });
+  const widths = lines.map(l=>Math.min(maxWidth, measure(l)));
+  return { lines, widths, maxWidth: widths.length ? Math.max.apply(null, widths) : 0 };
+}
+function scoreBoxRect(box, pad, ratioW, ratioH, offX, offY, W, H){
+  const w = Math.max(10, (ratioW||1)*box.w - 2*pad), h = Math.max(10, (ratioH||1)*box.h - 2*pad);
+  const x = clamp(box.x + pad + (offX||0), 0, Math.max(0, W-w));
+  const y = clamp(box.y + pad + (offY||0), 0, Math.max(0, H-h));
+  return { x, y, w, h };
+}
+function contentRectInBox(boxRect, contentW, contentH, align, position){
+  const w = Math.min(boxRect.w, Math.max(1, contentW));
+  const h = Math.min(boxRect.h, Math.max(1, contentH));
+  const x = align==="center" ? boxRect.x + (boxRect.w-w)/2 : boxRect.x;
+  const y = position==="center" ? boxRect.y + (boxRect.h-h)/2
+          : position==="bottom" ? boxRect.y + boxRect.h - h
+          : boxRect.y;
+  return { x, y, w, h };
+}
+function slideContentElements(s, idx){
+  const asp = ASPECTS[state.aspect], W = asp.w, H = asp.h;
+  const boxes = getBoxes(s.layout||"full", W, H);
+  const pad = basePad(W), ts = textSizes(W, s);
+  const headFont = `${state.headWeight} ${ts.headPx}px ${fontFamilyCSS(state.headFont)}`;
+  const bodyFont = `${state.bodyWeight} ${ts.bodyPx}px ${fontFamilyCSS(state.bodyFont)}`;
+  const els = [];
+  let headLines = 0, bodyLines = 0;
+  if(!isLayerHidden(s,"text")){
+    const boxRect = scoreBoxRect(boxes.text, pad, s.textBoxWRatio, s.textBoxHRatio, s.textOffsetX, s.textOffsetY, W, H);
+    const heading = headingPlainText(s.heading||"").trim();
+    const body = s.bodyDetached ? "" : (s.body||"").trim();
+    const kicker = (s.kicker||"").trim();
+    if(heading || body || kicker){
+      const hw = wrapLinesForScore(heading, headFont, boxRect.w);
+      const bw = wrapLinesForScore(body, bodyFont, boxRect.w);
+      headLines = hw.lines.length; if(!s.bodyDetached) bodyLines = bw.lines.length;
+      let contentH = 0, rows = 0;
+      if(kicker){ contentH += W*0.026*1.3; rows++; }
+      if(heading){ contentH += hw.lines.length * ts.headLH; rows++; }
+      if(body){ contentH += bw.lines.length * ts.bodyLH; rows++; }
+      contentH += ts.gap * Math.max(0, rows-1);
+      const contentW = Math.max(hw.maxWidth, bw.maxWidth, kicker ? boxRect.w*0.4 : 0);
+      els.push({
+        kind:"text", label:"Título", layerKey:"text", obj:s, offXKey:"textOffsetX", offYKey:"textOffsetY",
+        align:s.align, color:s.textColor, rect:contentRectInBox(boxRect, contentW, contentH, s.align, s.position),
+      });
+    }
+  }
+  if(s.bodyDetached && (s.body||"").trim() && !isLayerHidden(s,"body")){
+    const boxRect = scoreBoxRect(boxes.body, pad, s.bodyBoxWRatio, s.bodyBoxHRatio, s.bodyOffsetX, s.bodyOffsetY, W, H);
+    const bw = wrapLinesForScore(s.body, bodyFont, boxRect.w);
+    bodyLines = bw.lines.length;
+    const bAlign = s.bodyAlign || (s.layout==="editorial" ? "left" : s.align);
+    els.push({
+      kind:"text", label:"Texto de apoio", layerKey:"body", obj:s, offXKey:"bodyOffsetX", offYKey:"bodyOffsetY",
+      align:bAlign, color:s.textColor,
+      rect:contentRectInBox(boxRect, bw.maxWidth, bw.lines.length*ts.bodyLH, bAlign, s.bodyPosition||"top"),
+    });
+  }
+  (s.textLayers||[]).forEach(tl=>{
+    if(!(tl.text||"").trim() || isLayerHidden(s, "extra:"+tl.id)) return;
+    const boxRect = scoreBoxRect({x:0,y:0,w:W,h:H}, pad, tl.boxWRatio||0.72, tl.boxHRatio||0.16, tl.offsetX, tl.offsetY, W, H);
+    const px = (tl.fontSizePx!=null ? tl.fontSizePx : W*0.052) * (tl.tscale||1);
+    const tw = wrapLinesForScore(tl.text, `${state.headWeight} ${px}px ${fontFamilyCSS(state.headFont)}`, boxRect.w);
+    els.push({
+      kind:"text", label:"Texto extra", layerKey:"extra:"+tl.id, obj:tl, offXKey:"offsetX", offYKey:"offsetY",
+      align:tl.align||"left", color:tl.color || s.textColor,
+      rect:contentRectInBox(boxRect, tw.maxWidth, tw.lines.length*px*1.15, tl.align||"left", "center"),
+    });
+  });
+  if(s.logoImage && s.logoImageEl && !isLayerHidden(s,"logo")){
+    const lw = (s.logoSize||0.16)*W, lh = lw*(s.logoImageEl.naturalHeight/s.logoImageEl.naturalWidth);
+    const lp = logoPosition(s.logoPos||"tl", W, H, lw, lh);
+    els.push({ kind:"logo", label:"Logo", layerKey:"logo", obj:null, align:"left", color:null,
+               rect:{ x:lp.x, y:lp.y, w:lw, h:lh } });
+  }
+  const words = (headingPlainText(s.heading||"") + " " + (s.body||"") + " " +
+    (s.textLayers||[]).map(t=>t.text||"").join(" ")).trim().split(/\s+/).filter(Boolean).length;
+  return { els, headLines, bodyLines, words, ts, W, H, boxes };
+}
+function parseColorRGB(c){
+  if(!c) return null;
+  const m = String(c).trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  if(m){
+    let hex = m[1];
+    if(hex.length===3) hex = hex.split("").map(ch=>ch+ch).join("");
+    return { r:parseInt(hex.slice(0,2),16), g:parseInt(hex.slice(2,4),16), b:parseInt(hex.slice(4,6),16) };
+  }
+  const rgb = String(c).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+  return rgb ? { r:+rgb[1], g:+rgb[2], b:+rgb[3] } : null;
+}
+function relLuminance(c){
+  const f = v=>{ v/=255; return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); };
+  return 0.2126*f(c.r) + 0.7152*f(c.g) + 0.0722*f(c.b);
+}
+function contrastRatio(a, b){
+  const la = relLuminance(a), lb = relLuminance(b);
+  return (Math.max(la,lb)+0.05) / (Math.min(la,lb)+0.05);
+}
+const _photoSampleCache = new Map();
+function samplePhotoRGB(s, rect, boxes, W, H){
+  if(!s.image || !s.imageEl) return null;
+  const key = [s.image.length, Math.round(rect.x/40), Math.round(rect.y/40), Math.round(rect.w/40),
+               s.overlayDirection, s.overlayOpacity, s.overlayColor, s.imageScale,
+               Math.round((s.imageOffsetX||0.5)*20), Math.round((s.imageOffsetY||0.5)*20)].join("|");
+  if(_photoSampleCache.has(key)) return _photoSampleCache.get(key);
+  let result = null;
+  try{
+    const sc = 0.2, cv = document.createElement("canvas");
+    cv.width = Math.round(W*sc); cv.height = Math.round(H*sc);
+    const ctx = cv.getContext("2d");
+    ctx.fillStyle = s.bgColor || "#ffffff"; ctx.fillRect(0,0,cv.width,cv.height);
+    const cb = computeImageBox(s.imageEl.naturalWidth, s.imageEl.naturalHeight, boxes.image.w, boxes.image.h, s.imageScale||1, s.imageOffsetX, s.imageOffsetY);
+    ctx.drawImage(s.imageEl, (boxes.image.x+cb.left)*sc, (boxes.image.y+cb.top)*sc, cb.dw*sc, cb.dh*sc);
+    if(s.overlayDirection && s.overlayDirection!=="none"){
+      ctx.globalAlpha = ((s.overlayOpacity??55)/100) * 0.6;
+      ctx.fillStyle = s.overlayColor || "#000000";
+      ctx.fillRect(boxes.image.x*sc, boxes.image.y*sc, boxes.image.w*sc, boxes.image.h*sc);
+      ctx.globalAlpha = 1;
+    }
+    const x0 = clamp(Math.round(rect.x*sc), 0, cv.width-1), y0 = clamp(Math.round(rect.y*sc), 0, cv.height-1);
+    const w = clamp(Math.round(rect.w*sc), 1, cv.width-x0), h = clamp(Math.round(rect.h*sc), 1, cv.height-y0);
+    const data = ctx.getImageData(x0, y0, w, h).data;
+    let r=0, g=0, b=0, n=0;
+    for(let i=0;i<data.length;i+=16){ r+=data[i]; g+=data[i+1]; b+=data[i+2]; n++; }
+    if(n) result = { r:r/n, g:g/n, b:b/n };
+  }catch(e){ result = null; }
+  _photoSampleCache.set(key, result);
+  return result;
+}
+
+/* ---------- score: rubric ---------- */
+function scoreBand(score){
+  if(score >= 90) return { label:"pronto pra postar", cls:"band-good" };
+  if(score >= 80) return { label:"bom", cls:"band-ok" };
+  if(score >= 60) return { label:"ok", cls:"band-mid" };
+  return { label:"corrigir", cls:"band-low" };
+}
+function medianOf(arr){
+  if(!arr.length) return 0;
+  const sorted = arr.slice().sort((a,b)=>a-b);
+  return sorted[Math.floor(sorted.length/2)];
+}
+let _scoreFixes = [];
+let _scoreIssues = [];
+function computeDeckScore(){
+  const asp = ASPECTS[state.aspect], W = asp.w, H = asp.h;
+  const safe = combinedSafeRect(W, H);
+  const cols = gridColumnEdges(W);
+  const perSlide = state.slides.map((s, idx)=>slideContentElements(s, idx));
+  const mainLefts = perSlide.map((p,i)=>{ const t = p.els.find(e=>e.layerKey==="text"); return (t && state.slides[i].align!=="center") ? t.rect.x : null; }).filter(v=>v!=null);
+  const headSizes = perSlide.map(p=>p.ts.headPx);
+  const medianLeft = medianOf(mainLefts), medianHead = medianOf(headSizes);
+  const aligns = state.slides.map(s=>s.align);
+  const majorityAlign = aligns.filter(a=>a==="center").length > aligns.length/2 ? "center" : "left";
+  const hasIndicator = !!(state.showPageNum || state.showSwipeHint);
+
+  const results = state.slides.map((s, idx)=>{
+    const info = perSlide[idx], ts = info.ts;
+    const issues = [];
+    const cats = [];
+    let hardCap = false;
+    const addIssue = (severity, text, layerKey, fix)=>{
+      issues.push({ severity, text, layerKey:layerKey||"text", slideIdx:idx, fix:fix||null });
+    };
+
+    /* Safe area + margin (20) */
+    let safePts = 20;
+    info.els.forEach(el=>{
+      const r = el.rect;
+      const overL = safe.x - r.x, overR = (r.x+r.w) - (safe.x+safe.w);
+      const overT = safe.y - r.y, overB = (r.y+r.h) - (safe.y+safe.h);
+      const worst = Math.max(overL, overR, overT, overB);
+      if(worst > 4){
+        if(el.kind === "text") hardCap = true;
+        safePts -= el.kind==="text" ? Math.min(12, 4 + worst/12) : 2;
+        let detail;
+        if(worst === overL) detail = `${el.label} a ${Math.max(0,Math.round(r.x))} px da borda esquerda, margem é ${gridPrefs.margin}`;
+        else if(worst === overR) detail = `${el.label} a ${Math.max(0,Math.round(W-(r.x+r.w)))} px da borda direita, margem é ${gridPrefs.margin}`;
+        else if(worst === overT) detail = `${el.label} a ${Math.max(0,Math.round(r.y))} px do topo, área segura começa em ${Math.round(safe.y)} px`;
+        else detail = `${el.label} a ${Math.max(0,Math.round(H-(r.y+r.h)))} px da base, área segura termina em ${Math.round(safe.y+safe.h)} px`;
+        let fix = null;
+        if(el.obj){
+          let dx = 0, dy = 0;
+          if(overL > 0) dx = overL; else if(overR > 0) dx = -overR;
+          if(overT > 0) dy = overT; else if(overB > 0) dy = -overB;
+          if(r.w > safe.w) dx = safe.x - r.x;
+          if(r.h > safe.h) dy = safe.y - r.y;
+          fix = { type:"move", slideIdx:idx, layerKey:el.layerKey, dx:Math.round(dx), dy:Math.round(dy), label:"Mover pra área segura" };
+        }
+        addIssue(el.kind==="text" ? "alta" : "baixa", detail + ".", el.layerKey, fix);
+      }
+    });
+    cats.push({ key:"safe", label:"Área segura e margem", pts:Math.max(0, safePts), max:20 });
+
+    /* Typographic hierarchy (20) */
+    let hierPts = 0;
+    const ratio = ts.bodyPx > 0 ? ts.headPx/ts.bodyPx : 0;
+    hierPts += (ratio>=1.8 && ratio<=3.4) ? 6 : (ratio>=1.4 && ratio<=4) ? 4 : 2;
+    if(ratio < 1.4) addIssue("media", `Hierarquia fraca: título só ${ratio.toFixed(1)}x o texto de apoio, o ideal é 1.8x a 3.4x.`, "text");
+    hierPts += ts.bodyPx>=34 ? 5 : ts.bodyPx>=28 ? 3.5 : ts.bodyPx>=24 ? 2 : 0.5;
+    if(ts.bodyPx < 30) addIssue("media", `Texto de apoio com ${Math.round(ts.bodyPx)} px em 1080 de largura fica pequeno no celular, mínimo recomendado 30 px.`, "text");
+    hierPts += ts.headPx>=56 ? 3 : ts.headPx>=44 ? 2 : 1;
+    hierPts += info.headLines<=4 ? 3 : info.headLines===5 ? 2 : 0.5;
+    if(info.headLines > 5) addIssue("media", `Título com ${info.headLines} linhas ocupa o slide, tente até 5 linhas encurtando o texto.`, "text");
+    hierPts += info.bodyLines<=6 ? 3 : info.bodyLines<=8 ? 1.5 : 0.5;
+    if(info.bodyLines > 8) addIssue("media", `Texto de apoio com ${info.bodyLines} linhas, divida em dois slides.`, s.bodyDetached ? "body" : "text");
+    cats.push({ key:"hier", label:"Hierarquia tipográfica", pts:Math.min(20, hierPts), max:20 });
+
+    /* Contrast (15) */
+    let worstRatio = Infinity, worstEl = null, worstApprox = false;
+    info.els.filter(e=>e.kind==="text" && e.color).forEach(el=>{
+      const fg = parseColorRGB(el.color);
+      if(!fg) return;
+      let bg = parseColorRGB(s.bgColor) || {r:255,g:255,b:255};
+      let approx = false;
+      const cx = el.rect.x + el.rect.w/2, cy = el.rect.y + el.rect.h/2;
+      const overPhoto = s.image && s.imageEl && cx>=info.boxes.image.x && cx<=info.boxes.image.x+info.boxes.image.w
+                        && cy>=info.boxes.image.y && cy<=info.boxes.image.y+info.boxes.image.h;
+      if(overPhoto){
+        const sampled = samplePhotoRGB(s, el.rect, info.boxes, W, H);
+        if(sampled){ bg = sampled; approx = true; }
+      }
+      const r = contrastRatio(fg, bg);
+      if(r < worstRatio){ worstRatio = r; worstEl = el; worstApprox = approx; }
+    });
+    let contrastPts = 15;
+    if(worstEl){
+      const r = worstRatio;
+      contrastPts = r>=7 ? 15 : r>=4.5 ? 12 + (r-4.5)/2.5*3 : r>=3 ? 8 + (r-3)/1.5*4 : Math.max(1, r/3*8);
+      if(r < 3) hardCap = true;
+      if(r < 4.5){
+        let fix = null;
+        if(!worstApprox){
+          const bg = parseColorRGB(s.bgColor) || {r:255,g:255,b:255};
+          const dark = {r:20,g:22,b:26}, light = {r:250,g:250,b:249};
+          const pick = contrastRatio(dark,bg) >= contrastRatio(light,bg) ? "#14161A" : "#FAFAF9";
+          fix = { type:"contrast", slideIdx:idx, layerKey:worstEl.layerKey, color:pick, label:"Corrigir contraste" };
+        }
+        addIssue(r<3 ? "alta" : "media",
+          `Contraste de ${r.toFixed(1)}:1 no ${worstEl.label.toLowerCase()}${worstApprox ? " sobre a foto (aproximado)" : ""}, o mínimo legível é 4.5:1.`,
+          worstEl.layerKey, fix);
+      }
+    }
+    cats.push({ key:"contrast", label:"Contraste e cor", pts:contrastPts, max:15 });
+
+    /* Grid alignment (15) */
+    const textEls = info.els.filter(e=>e.kind==="text");
+    let alignPts = 15;
+    if(textEls.length){
+      const guides = cols.edges.concat([W/2]);
+      let distSum = 0, worstDist = 0, worstAlignEl = null, worstTarget = 0;
+      textEls.forEach(el=>{
+        let dist, target;
+        if(el.align === "center"){
+          const center = el.rect.x + el.rect.w/2;
+          target = guides.reduce((best,g)=>Math.abs(g-center)<Math.abs(best-center)?g:best, guides[0]);
+          dist = Math.abs(target-center);
+        } else {
+          target = guides.reduce((best,g)=>Math.abs(g-el.rect.x)<Math.abs(best-el.rect.x)?g:best, guides[0]);
+          dist = Math.abs(target-el.rect.x);
+        }
+        distSum += dist;
+        if(dist > worstDist){ worstDist = dist; worstAlignEl = el; worstTarget = target; }
+      });
+      const avgDist = distSum/textEls.length;
+      const leftPts = avgDist<=6 ? 12 : avgDist<=12 ? 9.5 : avgDist<=20 ? 7 : avgDist<=32 ? 4.5 : avgDist<=48 ? 2.5 : 1;
+      const baseDist = Math.abs(((textEls[0].rect.y - gridPrefs.margin) % GRID_BASELINE_STEP + GRID_BASELINE_STEP) % GRID_BASELINE_STEP);
+      const basePts = Math.min(baseDist, GRID_BASELINE_STEP-baseDist) <= 4 ? 3 : 1.5;
+      alignPts = leftPts + basePts;
+      if(worstDist > 14 && worstAlignEl && worstAlignEl.obj){
+        const dx = worstAlignEl.align==="center"
+          ? Math.round(worstTarget - (worstAlignEl.rect.x + worstAlignEl.rect.w/2))
+          : Math.round(worstTarget - worstAlignEl.rect.x);
+        addIssue("baixa", `${worstAlignEl.label} a ${Math.round(worstDist)} px da coluna mais próxima da grade.`,
+          worstAlignEl.layerKey,
+          { type:"move", slideIdx:idx, layerKey:worstAlignEl.layerKey, dx, dy:0, label:"Alinhar à grade" });
+      }
+    }
+    cats.push({ key:"align", label:"Alinhamento à grade", pts:alignPts, max:15 });
+
+    /* Breathing room / density (10) */
+    const isCover = idx===0, isLast = idx===state.slides.length-1;
+    const wordLimit = (isCover || isLast) ? 26 : 45;
+    let densityPts = info.words<=wordLimit ? 5 : info.words<=wordLimit*1.5 ? 3 : info.words<=wordLimit*2.2 ? 1.5 : 0.5;
+    if(info.words > wordLimit*1.5){
+      addIssue("media", `${info.words} palavras neste slide, o confortável aqui é até ${wordLimit}. Corte ou divida.`, "text");
+    }
+    const contentArea = textEls.reduce((sum,e)=>sum + e.rect.w*e.rect.h, 0);
+    const occupancy = contentArea/(W*H);
+    densityPts += (occupancy>=0.05 && occupancy<=0.45) ? 5 : (occupancy>=0.03 && occupancy<=0.58) ? 3 : 1.5;
+    if(occupancy > 0.58) addIssue("media", `Texto ocupa ${Math.round(occupancy*100)}% do slide, falta respiro.`, "text");
+    cats.push({ key:"density", label:"Respiro e densidade", pts:Math.min(10, densityPts), max:10 });
+
+    /* Deck consistency (10) */
+    let consPts = 10;
+    const mainEl = info.els.find(e=>e.layerKey==="text");
+    if(mainEl && s.align!=="center" && mainLefts.length > 1){
+      const dev = Math.abs(mainEl.rect.x - medianLeft);
+      if(dev > 48) consPts -= 3; else if(dev > 24) consPts -= 1.5;
+      if(dev > 48) addIssue("baixa", `Eixo do texto a ${Math.round(dev)} px do eixo dos outros slides.`, "text");
+    }
+    if(Math.abs(ts.headPx - medianHead) > medianHead*0.35) consPts -= 2;
+    if(s.align !== majorityAlign && state.slides.length > 2 && !isCover && !isLast) consPts -= 1.5;
+    if(!hasIndicator) consPts -= 2;
+    cats.push({ key:"consistency", label:"Consistência do deck", pts:Math.max(0, consPts), max:10 });
+
+    /* Slide function (10) */
+    let fnPts = 0;
+    const headingWords = headingPlainText(s.heading||"").trim().split(/\s+/).filter(Boolean).length;
+    const hasHeading = !!(s.heading||"").trim(), hasBody = !!(s.body||"").trim();
+    if(state.slides.length === 1){
+      fnPts = (hasHeading?4:0) + (hasBody?3:0) + (headingWords<=12?3:1);
+    } else if(isCover){
+      fnPts = (hasHeading?2:0) + (headingWords<=10?4:headingWords<=14?2:0.5) + (hasBody?2:0) + (hasIndicator?2:0);
+      if(headingWords > 14) addIssue("media", `Capa com título de ${headingWords} palavras, hook curto segura melhor o swipe.`, "text");
+    } else if(isLast){
+      const ctaText = (headingPlainText(s.heading||"") + " " + (s.body||"")).toLowerCase();
+      const hasCTA = /(save|follow|share|comment|link|bio|salve|siga|compartilhe|comente|arrasta|swipe)/.test(ctaText);
+      fnPts = (hasCTA?4:0) + (hasHeading?2:0) + (hasBody?2:0) + 2;
+      if(!hasCTA) addIssue("media", "Último slide sem chamada clara, peça pra salvar, seguir ou comentar.", "text");
+    } else {
+      fnPts = (hasHeading?3:0) + (hasBody?3:0) + (info.words<=45?2:0.5) + (hasIndicator?2:0);
+      if(!hasBody) addIssue("baixa", "Slide interno sem texto de apoio, uma ideia por slide pede um complemento curto.", "text");
+    }
+    cats.push({ key:"function", label:"Função do slide", pts:Math.min(10, fnPts), max:10 });
+
+    let score = cats.reduce((sum,c)=>sum + c.pts, 0);
+    if(hardCap) score = Math.min(score, 59);
+    score = Math.round(clamp(score, 0, 100));
+    const sevRank = { alta:0, media:1, baixa:2 };
+    issues.sort((a,b)=>sevRank[a.severity]-sevRank[b.severity]);
+    return { idx, score, band:scoreBand(score), cats, issues, hardCap };
+  });
+
+  const deckScore = results.length ? Math.round(results.reduce((sum,r)=>sum+r.score,0)/results.length) : 0;
+  const worst = results.reduce((w,r)=>!w || r.score<w.score ? r : w, null);
+  return { results, deckScore, deckBand:scoreBand(deckScore), worstIdx: worst ? worst.idx : 0 };
+}
+let _scoreCache = { key:"", deck:null };
+function deckScoreCached(){
+  const key = JSON.stringify([
+    state.aspect, state.size, state.headFont, state.headWeight, state.bodyFont, state.bodyWeight,
+    state.showPageNum, state.showSwipeHint, gridPrefs, safeZonePreset,
+    state.slides.map(s=>[
+      s.heading, s.body, s.kicker, s.layout, s.position, s.align, s.bgColor, s.textColor,
+      s.textOffsetX, s.textOffsetY, s.textBoxWRatio, s.textBoxHRatio, s.headSizePx, s.bodySizePx,
+      s.bodyDetached, s.bodyOffsetX, s.bodyOffsetY, s.bodyBoxWRatio, s.bodyBoxHRatio, s.bodyAlign, s.bodyPosition,
+      s.image ? s.image.length : 0, s.overlayDirection, s.overlayOpacity, s.overlayColor,
+      s.logoImage ? 1 : 0, s.logoPos, s.logoSize, s.layerHidden,
+      (s.textLayers||[]).map(t=>[t.id,t.text,t.offsetX,t.offsetY,t.boxWRatio,t.boxHRatio,t.fontSizePx,t.color,t.align]),
+    ]),
+  ]);
+  if(_scoreCache.key !== key) _scoreCache = { key, deck:computeDeckScore() };
+  return _scoreCache.deck;
+}
+
+/* ---------- score: panel UI ---------- */
+function scoreRulerHTML(score){
+  return `<div class="score-ruler" role="img" aria-label="Score ${score} de 100">
+    <div class="score-ruler-track">
+      <span class="score-seg seg-low" style="width:60%"></span><span class="score-seg seg-mid" style="width:20%"></span><span class="score-seg seg-ok" style="width:10%"></span><span class="score-seg seg-good" style="width:10%"></span>
+      <span class="score-marker" style="left:${score}%"></span>
+    </div>
+    <div class="score-ruler-labels"><span style="left:0">0</span><span style="left:60%">60</span><span style="left:80%">80</span><span style="left:90%">90</span><span style="left:100%">100</span></div>
+  </div>`;
+}
+function scoreBodyHTML(){
+  const deck = deckScoreCached();
+  const active = deck.results[state.active] || deck.results[0];
+  if(!active) return `<div class="empty-hint">Sem slides pra avaliar.</div>`;
+  const allIssues = deck.results.flatMap(r=>r.issues);
+  const sevRank = { alta:0, media:1, baixa:2 };
+  allIssues.sort((a,b)=>sevRank[a.severity]-sevRank[b.severity] || a.slideIdx-b.slideIdx);
+  _scoreIssues = allIssues;
+  _scoreFixes = allIssues.map(i=>i.fix);
+  const shown = allIssues.slice(0, 12);
+  return `
+  <div class="score-head">
+    <div class="score-big ${active.band.cls}">${active.score}</div>
+    <div class="score-head-meta">
+      <div class="score-slide-label">Slide ${state.active+1} · ${active.band.label}</div>
+      <div class="score-deck-label">Deck ${deck.deckScore} · ${deck.deckBand.label}${deck.results.length>1 ? ` · pior slide ${deck.worstIdx+1}` : ""}</div>
+    </div>
+  </div>
+  ${scoreRulerHTML(active.score)}
+  <div class="score-cats">
+    ${active.cats.map(c=>`<div class="score-cat">
+      <span class="score-cat-label">${c.label}</span>
+      <span class="score-cat-bar"><i style="width:${Math.round(c.pts/c.max*100)}%"></i></span>
+      <span class="score-cat-pts">${Math.round(c.pts)}/${c.max}</span>
+    </div>`).join("")}
+  </div>
+  ${shown.length ? `<div class="score-issues">
+    ${shown.map((issue,i)=>`<div class="score-issue sev-${issue.severity}" data-issue="${i}" role="button" tabindex="0" title="Ver no slide">
+      <span class="score-issue-slide">${issue.slideIdx+1}</span>
+      <span class="score-issue-text">${escapeXML(issue.text)}</span>
+      ${issue.fix ? `<button type="button" class="score-fix-btn" data-fix="${i}">${escapeXML(issue.fix.label)}</button>` : ""}
+    </div>`).join("")}
+    ${allIssues.length > shown.length ? `<div class="empty-hint">+ ${allIssues.length-shown.length} apontamentos menores.</div>` : ""}
+  </div>` : `<div class="empty-hint">Nenhum apontamento. O deck está dentro das guidelines.</div>`}
+  <div class="empty-hint" style="margin-top:6px;">O score mede conformidade com guidelines de layout, não gosto. A decisão estética continua sua.</div>`;
+}
+function gridScorePanelHTML(){
+  const p = gridPrefs;
+  const toggle = (id, label, on)=>`<div class="field toggle-row">
+      <label style="margin:0;">${label}</label>
+      <label class="switch"><input type="checkbox" id="${id}" ${on?"checked":""}><span class="slider-tg"></span></label>
+    </div>`;
+  return `
+    ${toggle("gridShowToggle", "Mostrar grade no canvas (G)", p.show)}
+    <div class="field">
+      <label>Margem <span class="rangeval" id="gridMarginLabel">${p.margin} px</span></label>
+      <input type="range" id="gridMarginRange" min="24" max="120" step="4" value="${p.margin}">
+      <div class="grid-presets">
+        ${[48,64,80].map(v=>`<button type="button" class="grid-preset ${p.margin===v?"active":""}" data-margin="${v}">${v} px</button>`).join("")}
+        <input type="number" id="gridMarginInput" min="24" max="140" step="1" value="${p.margin}" aria-label="Margem em px">
+      </div>
+    </div>
+    <div class="field">
+      <label>Colunas</label>
+      ${segmented("segGridCols", [2,3,4,6].map(n=>({k:String(n), label:String(n), active:p.cols===n})))}
+    </div>
+    <div class="field">
+      <label>Espaçamento entre colunas <span class="rangeval" id="gridGutterLabel">${p.gutter} px</span></label>
+      <input type="range" id="gridGutterRange" min="0" max="48" step="4" value="${p.gutter}">
+    </div>
+    ${toggle("gridBaselineToggle", "Baseline de 8 pt", p.baseline)}
+    ${toggle("gridSnapToggle", "Grudar na grade ao arrastar", p.snap)}
+    ${toggle("gridSafeToggle", "Área segura do Instagram", showSafeZones)}
+    ${showSafeZones ? `<div class="field">
+      <label>Guia de área segura</label>
+      <div class="segmented" id="segGridSafePreset">
+        ${availableSafeZonePresets().map(k=>`<button data-k="${k}" class="${activeSafeZonePreset()===k?"active":""}">${SAFE_ZONE_PRESETS[k].label}</button>`).join("")}
+      </div>
+    </div>` : ""}
+    <div class="empty-hint">Guias só de edição, nunca entram no export. A área segura do score combina a margem escolhida com a guia ativa.</div>
+    <div id="gridScoreBody">${scoreBodyHTML()}</div>`;
+}
+function refreshGridScore(){
+  const body = document.getElementById("gridScoreBody");
+  if(body){ body.innerHTML = scoreBodyHTML(); wireScoreIssues(body); }
+  if(uiMode === "slow"){
+    const deck = deckScoreCached();
+    document.querySelectorAll(".thumb-score-badge").forEach(badge=>{
+      const r = deck.results[+badge.dataset.idx];
+      if(r){ badge.textContent = r.score; badge.className = "thumb-score-badge " + r.band.cls; badge.dataset.idx = r.idx; }
+    });
+  }
+}
+function wireScoreIssues(container){
+  container.querySelectorAll("[data-issue]").forEach(row=>{
+    const go = ()=>{
+      const issue = _scoreIssues[+row.dataset.issue];
+      if(!issue) return;
+      sidebarTab = "estilo";
+      try{ localStorage.setItem(SIDEBAR_TAB_KEY, "estilo"); }catch(e){}
+      Object.keys(sidebarOpenState).forEach(k=>{ sidebarOpenState[k] = false; });
+      sidebarOpenState.gridscore = true;
+      if(state.active !== issue.slideIdx) setActiveSlide(issue.slideIdx);
+      selectLayerForEditing(issue.layerKey);
+    };
+    row.onclick = go;
+    row.onkeydown = e=>{ if(e.key==="Enter" || e.key===" "){ e.preventDefault(); go(); } };
+  });
+  container.querySelectorAll("[data-fix]").forEach(btn=>{
+    btn.onclick = e=>{
+      e.stopPropagation();
+      const fix = _scoreFixes[+btn.dataset.fix];
+      if(!fix) return;
+      applyScoreFix(fix);
+    };
+  });
+}
+function applyScoreFix(fix){
+  const s = state.slides[fix.slideIdx];
+  if(!s) return;
+  if(fix.type === "contrast"){
+    s.textColor = fix.color;
+  } else if(fix.type === "move"){
+    let obj = s, offXKey = "textOffsetX", offYKey = "textOffsetY";
+    if(fix.layerKey === "body"){ offXKey = "bodyOffsetX"; offYKey = "bodyOffsetY"; }
+    else if(fix.layerKey.indexOf("extra:") === 0){
+      obj = (s.textLayers||[]).find(t=>("extra:"+t.id)===fix.layerKey);
+      offXKey = "offsetX"; offYKey = "offsetY";
+      if(!obj) return;
+    }
+    obj[offXKey] = (obj[offXKey]||0) + (fix.dx||0);
+    obj[offYKey] = (obj[offYKey]||0) + (fix.dy||0);
+  }
+  state.active = fix.slideIdx;
+  Object.keys(sidebarOpenState).forEach(k=>{ sidebarOpenState[k] = false; });
+  sidebarOpenState.gridscore = true;
+  renderAll();
+  showToast("Correção aplicada. Desfaça com Ctrl+Z se não gostar.");
+}
+function wireGridScorePanel(){
+  const showToggle = document.getElementById("gridShowToggle");
+  if(!showToggle) return;
+  const afterGuideChange = ()=>{ saveGridPrefs(); renderStage(); refreshGridScore(); };
+  showToggle.onchange = e=>{ gridPrefs.show = e.target.checked; afterGuideChange(); };
+  const marginRange = document.getElementById("gridMarginRange");
+  const marginInput = document.getElementById("gridMarginInput");
+  const setMargin = v=>{
+    gridPrefs.margin = clamp(Math.round(v)||64, 24, 140);
+    const label = document.getElementById("gridMarginLabel");
+    if(label) label.textContent = gridPrefs.margin + " px";
+    if(marginRange) marginRange.value = Math.min(120, gridPrefs.margin);
+    if(marginInput) marginInput.value = gridPrefs.margin;
+    document.querySelectorAll(".grid-preset").forEach(b=>b.classList.toggle("active", +b.dataset.margin===gridPrefs.margin));
+    afterGuideChange();
+  };
+  if(marginRange) marginRange.oninput = e=>setMargin(+e.target.value);
+  if(marginInput) marginInput.onchange = e=>setMargin(+e.target.value);
+  document.querySelectorAll(".grid-preset").forEach(b=>{ b.onclick = ()=>setMargin(+b.dataset.margin); });
+  document.querySelectorAll("#segGridCols button").forEach(b=>{
+    b.onclick = ()=>{
+      gridPrefs.cols = +b.dataset.k;
+      document.querySelectorAll("#segGridCols button").forEach(x=>x.classList.toggle("active", x===b));
+      afterGuideChange();
+    };
+  });
+  const gutterRange = document.getElementById("gridGutterRange");
+  if(gutterRange) gutterRange.oninput = e=>{
+    gridPrefs.gutter = +e.target.value;
+    const label = document.getElementById("gridGutterLabel");
+    if(label) label.textContent = gridPrefs.gutter + " px";
+    afterGuideChange();
+  };
+  const baselineToggle = document.getElementById("gridBaselineToggle");
+  if(baselineToggle) baselineToggle.onchange = e=>{ gridPrefs.baseline = e.target.checked; afterGuideChange(); };
+  const snapToggle = document.getElementById("gridSnapToggle");
+  if(snapToggle) snapToggle.onchange = e=>{ gridPrefs.snap = e.target.checked; saveGridPrefs(); };
+  const safeToggle = document.getElementById("gridSafeToggle");
+  if(safeToggle) safeToggle.onchange = e=>{ setSafeZones(e.target.checked); renderSidebar(); };
+  document.querySelectorAll("#segGridSafePreset button").forEach(b=>{
+    b.onclick = ()=>{ setSafeZonePreset(b.dataset.k); renderSidebar(); refreshGridScore(); };
+  });
+  const body = document.getElementById("gridScoreBody");
+  if(body) wireScoreIssues(body);
 }
 
 let railThumbEls = [];
@@ -2634,7 +3323,7 @@ function overlayIcon(kind){
 // so only one default is true — the generator, the usual entry point.
 const sidebarOpenState = {
   templates:false, scriptgen:true, badge:false, safezones:false,
-  layout:false, content:false, extratext:false, image:false, overlay:false, texture:false, cutout:false, logo:false, signature:false, colors:false, layers:false,
+  layout:false, gridscore:false, content:false, extratext:false, image:false, overlay:false, texture:false, cutout:false, logo:false, signature:false, colors:false, layers:false,
 };
 // icon: small emoji shown before the title, purely for at-a-glance scanning (mirrors the
 // "pick your starting point" clarity from reference sites \u2014 no need to read every label).
@@ -2978,6 +3667,7 @@ function renderSidebar(){
         </div>`).join("")}
     </div>
     `, "\u{1F4D0}")}
+    ${sec("gridscore", "Grid + Score", gridScorePanelHTML(), "\u{1F4CF}", gridPrefs.show)}
     ${sec("content", "Text", `
     ${slowOnly(`<div class="empty-hint" style="margin-top:-2px;">Fonts apply to the whole deck. Everything else below is just for this slide.</div>
     <div class="field">
@@ -3363,7 +4053,8 @@ function renderSidebar(){
   if(brandUseToggle) brandUseToggle.onchange = e=>{ useBrandColors = e.target.checked; saveBrandColors(); };
   const toggleSafeZones = document.getElementById("toggleSafeZones");
   if(toggleSafeZones) toggleSafeZones.onchange = e=>{ setSafeZones(e.target.checked); renderSidebar(); };
-  document.querySelectorAll("#segSafeZonePreset button").forEach(b=>b.onclick=()=>{ setSafeZonePreset(b.dataset.k); renderSidebar(); });
+  document.querySelectorAll("#segSafeZonePreset button").forEach(b=>b.onclick=()=>{ setSafeZonePreset(b.dataset.k); renderSidebar(); refreshGridScore(); });
+  wireGridScorePanel();
   if(uiMode==="slow" && document.getElementById("selHeadCategory")){
   document.getElementById("selHeadCategory").onchange = e=>{
     state.headCategory=e.target.value;
@@ -4181,6 +4872,9 @@ function buildSlideDOM(s, idx, editable, W){
     (Array.isArray(els) ? els : [els]).forEach(el=>div.appendChild(el));
   });
 
+  if(editable && uiMode==="slow" && gridPrefs.show){
+    div.insertAdjacentHTML("beforeend", buildGridOverlayHTML(W, H));
+  }
   if(editable && showSafeZones){
     div.insertAdjacentHTML("beforeend", buildSafeZoneOverlayHTML(W, H));
   }
@@ -4337,17 +5031,60 @@ function ensureCenterGuides(slideEl){
   if(!h){ h = document.createElement("div"); h.className = "center-guide-h"; slideEl.appendChild(h); }
   return {v, h};
 }
+function ensureSnapGuides(slideEl){
+  if(!slideEl) return null;
+  let v = slideEl.querySelector(".grid-snap-v"), h = slideEl.querySelector(".grid-snap-h");
+  if(!v){ v = document.createElement("div"); v.className = "grid-snap-v"; slideEl.appendChild(v); }
+  if(!h){ h = document.createElement("div"); h.className = "grid-snap-h"; slideEl.appendChild(h); }
+  return {v, h};
+}
 function hideCenterGuides(slideEl){
   const g = ensureCenterGuides(slideEl);
-  if(!g) return;
-  g.v.style.display = "none"; g.h.style.display = "none";
+  if(g){ g.v.style.display = "none"; g.h.style.display = "none"; }
+  const sg = slideEl ? slideEl.querySelectorAll(".grid-snap-v, .grid-snap-h") : [];
+  sg.forEach(el=>{ el.style.display = "none"; });
 }
 function applyCenterSnap(slideEl, left, top, boxW, boxH, W, H){
   const centerX = left+boxW/2, centerY = top+boxH/2;
-  const snapX = Math.abs(centerX-W/2) < CENTER_SNAP_PX, snapY = Math.abs(centerY-H/2) < CENTER_SNAP_PX;
+  let snapX = Math.abs(centerX-W/2) < CENTER_SNAP_PX, snapY = Math.abs(centerY-H/2) < CENTER_SNAP_PX;
+  let outLeft = snapX ? W/2-boxW/2 : left, outTop = snapY ? H/2-boxH/2 : top;
   const g = ensureCenterGuides(slideEl);
   if(g){ g.v.style.display = snapX?"block":"none"; g.h.style.display = snapY?"block":"none"; }
-  return { left: snapX ? W/2-boxW/2 : left, top: snapY ? H/2-boxH/2 : top };
+  // Grid snap (Avançado): box edges/center stick to margin, column edges and
+  // baseline lines. Guides are in reference px, scaled to this render's W.
+  const sg = ensureSnapGuides(slideEl);
+  if(sg){ sg.v.style.display = "none"; sg.h.style.display = "none"; }
+  if(uiMode==="slow" && gridPrefs.snap){
+    const sc = W/1080, m = gridPrefs.margin*sc;
+    const vGuides = gridColumnEdges(W).edges.concat([W/2]);
+    let bestDx = null, bestGuide = null;
+    [outLeft, outLeft+boxW, outLeft+boxW/2].forEach(edge=>{
+      vGuides.forEach(guide=>{
+        const d = guide-edge;
+        if(Math.abs(d) < CENTER_SNAP_PX && (bestDx===null || Math.abs(d)<Math.abs(bestDx))){ bestDx = d; bestGuide = guide; }
+      });
+    });
+    if(bestDx !== null){
+      outLeft += bestDx;
+      if(sg){ sg.v.style.left = bestGuide+"px"; sg.v.style.display = "block"; }
+    }
+    const hGuides = [m, H-m, H/2];
+    for(let y=m; y<=H-m+0.5; y+=GRID_BASELINE_STEP*sc) hGuides.push(y);
+    let bestDy = null, bestHGuide = null;
+    [outTop, outTop+boxH, outTop+boxH/2].forEach(edge=>{
+      hGuides.forEach(guide=>{
+        const d = guide-edge;
+        if(Math.abs(d) < CENTER_SNAP_PX && (bestDy===null || Math.abs(d)<Math.abs(bestDy))){ bestDy = d; bestHGuide = guide; }
+      });
+    });
+    if(bestDy !== null){
+      outTop += bestDy;
+      if(sg){ sg.h.style.top = bestHGuide+"px"; sg.h.style.display = "block"; }
+    }
+    outLeft = clamp(outLeft, 0, Math.max(0, W-boxW));
+    outTop = clamp(outTop, 0, Math.max(0, H-boxH));
+  }
+  return { left: outLeft, top: outTop };
 }
 
 /* ---------- Keyboard nudge (arrow keys move the last-touched text box) ----------
@@ -4605,6 +5342,7 @@ function renderStage(){
   const slideDiv = buildSlideDOM(state.slides[state.active], state.active, true, widthPx);
   stage.appendChild(slideDiv);
   applySelectedLayerHighlight();
+  refreshGridScore();
 }
 
 function buildThumb(idx){
@@ -4623,6 +5361,17 @@ function buildThumb(idx){
   inner.appendChild(mini);
   frame.style.height = (thumbW*(asp.h/asp.w))+"px";
   frame.appendChild(inner);
+  if(uiMode==="slow"){
+    const r = deckScoreCached().results[idx];
+    if(r){
+      const badge = document.createElement("div");
+      badge.className = "thumb-score-badge " + r.band.cls;
+      badge.dataset.idx = idx;
+      badge.textContent = r.score;
+      badge.title = "Score do slide " + (idx+1) + ": " + r.band.label;
+      frame.appendChild(badge);
+    }
+  }
   wrap.appendChild(frame);
   const num = document.createElement("div");
   num.className = "thumb-num"; num.textContent = idx+1;
@@ -4713,6 +5462,7 @@ function commitThumb(idx){
   const fresh = buildThumb(idx);
   railThumbEls[idx].replaceWith(fresh);
   railThumbEls[idx] = fresh;
+  refreshGridScore();
 }
 function scheduleThumbCommit(idx){
   clearTimeout(thumbDebounceTimer);
