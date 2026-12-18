@@ -325,6 +325,50 @@
     .cand-grid{ grid-template-columns:1fr; }
     .cand-toolbar .btn{ flex:1; justify-content:center; }
   }
+  /* Looks de 1 toque (Estilo) */
+  .looks-active-chip{ font-size:11.5px; font-weight:600; color:var(--muted); border:1px solid var(--line); border-radius:99px; padding:4px 10px; display:inline-block; margin-bottom:10px; background:var(--surface); }
+  .looks-active-chip.is-on{ color:var(--accent-ui); border-color:var(--accent-ui); background:var(--accent-ui-soft); }
+  .looks-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .look-card{ border:1px solid var(--line); border-radius:12px; background:var(--surface); padding:8px; display:flex; flex-direction:column; gap:5px; cursor:pointer; text-align:left; }
+  .look-card:hover{ border-color:var(--line-strong); }
+  .look-card:focus-visible{ outline:2px solid var(--accent-ui); outline-offset:2px; }
+  .look-card.active{ border-color:var(--accent-ui); box-shadow:0 0 0 1px var(--accent-ui); }
+  .look-preview{ display:flex; justify-content:center; }
+  .look-preview .slide{ border-radius:6px; overflow:hidden; border:1px solid var(--line); flex-shrink:0; pointer-events:none; }
+  .look-name{ font-size:12px; font-weight:600; line-height:1.3; }
+  .look-meta{ font-size:10.5px; color:var(--muted); line-height:1.45; }
+  .look-foot{ display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:auto; }
+  .look-foot .cand-swatches i{ width:14px; height:14px; border-radius:4px; }
+  .look-actions{ display:flex; gap:5px; flex-wrap:wrap; }
+  .look-actions .btn{ flex:1; justify-content:center; padding:5px 6px; font-size:11px; }
+  .look-actions .look-danger{ color:#C2452D; border-color:#C2452D; font-weight:700; }
+  .looks-subhead{ font-size:12px; font-weight:700; color:var(--muted); margin:14px 0 8px; }
+  /* Ctrl-K: paleta de comandos */
+  .palette-backdrop{ display:none; position:fixed; inset:0; background:rgba(44,44,44,.45); z-index:240; }
+  .palette-backdrop.open{ display:block; }
+  .palette-modal{ display:none; position:fixed; inset:0; z-index:241; padding:9vh 16px 16px; font-family:"Inter",sans-serif; color:var(--ink); }
+  .palette-modal.open{ display:block; }
+  .palette-sheet{ max-width:560px; margin:0 auto; background:var(--panel); border:1px solid var(--line); border-radius:16px; box-shadow:0 18px 50px rgba(44,44,44,.25); overflow:hidden; display:flex; flex-direction:column; max-height:78vh; }
+  .palette-input-row{ display:flex; align-items:center; gap:10px; padding:14px 16px; border-bottom:1px solid var(--line); }
+  .palette-input-row svg{ width:18px; height:18px; color:var(--muted); flex-shrink:0; }
+  #paletteInput{ flex:1; border:none; outline:none; background:none; font-family:"Inter",sans-serif; font-size:16px; font-weight:400; color:var(--ink); min-width:0; }
+  #paletteInput::placeholder{ color:var(--muted); }
+  .palette-list{ overflow-y:auto; padding:8px; }
+  .palette-group{ font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); padding:10px 10px 4px; }
+  .palette-item{ display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; text-align:left; border:none; background:none; font-family:"Inter",sans-serif; font-size:14px; font-weight:400; color:var(--ink); padding:11px 10px; border-radius:9px; cursor:pointer; min-height:44px; }
+  .palette-item.selected{ background:var(--accent-ui-soft); }
+  .palette-item kbd{ font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--muted); border:1px solid var(--line); border-radius:5px; padding:2px 6px; background:var(--surface); flex-shrink:0; }
+  .palette-empty{ font-size:13px; color:var(--muted); line-height:1.55; padding:16px 12px; }
+  .palette-foot{ display:flex; gap:14px; flex-wrap:wrap; font-size:11px; color:var(--muted); padding:10px 16px; border-top:1px solid var(--line); }
+  .palette-open-btn{ display:inline-flex; align-items:center; gap:7px; }
+  .palette-open-btn svg{ width:15px; height:15px; }
+  .palette-open-btn kbd{ font-family:"IBM Plex Mono",monospace; font-size:10.5px; color:var(--muted); border:1px solid var(--line); border-radius:5px; padding:1px 5px; background:var(--surface); }
+  @media (max-width: 620px){
+    .palette-modal{ padding:10px 8px; }
+    .palette-sheet{ max-height:92vh; border-radius:14px; }
+    .palette-open-btn kbd{ display:none; }
+    .palette-foot{ display:none; }
+  }
   .thumb-frame .slide{box-shadow:none; border-radius:0;}
   .frame-image{position:absolute; overflow:hidden;}
   .frame-image.cutout-layer{ pointer-events:none; }
@@ -665,6 +709,7 @@
   <div class="topbar-actions">
     <button class="btn small" id="undoBtn" onclick="undo()" title="Undo (Ctrl/Cmd+Z)" aria-label="Undo" disabled>&#8630;</button>
     <button class="btn small" id="redoBtn" onclick="redo()" title="Redo (Ctrl/Cmd+Shift+Z)" aria-label="Redo" disabled>&#8631;</button>
+    <button class="btn small palette-open-btn" id="paletteOpenBtn" type="button" title="Buscar ação (Ctrl/Cmd+K)" aria-label="Buscar ação"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><span class="btn-full">Buscar</span><kbd>Ctrl K</kbd></button>
     <div class="dropdown" id="shortcutsDropdown">
       <button class="btn small" onclick="toggleDropdown('shortcutsDropdown')" title="Atalhos de teclado" aria-label="Atalhos de teclado">?</button>
       <div class="dropdown-menu shortcuts-menu">
@@ -674,6 +719,7 @@
         <div class="shortcut-row"><span>Refazer</span><kbd>Ctrl/Cmd + Shift + Z</kbd></div>
         <div class="shortcut-row"><span>Mover caixa de texto (1 px; Shift = 10 px)</span><kbd>← ↑ ↓ →</kbd></div>
         <div class="shortcut-row"><span>Colar imagem no slide</span><kbd>Ctrl/Cmd + V</kbd></div>
+        <div class="shortcut-row"><span>Buscar ação</span><kbd>Ctrl/Cmd + K</kbd></div>
         <div class="shortcut-row"><span>Mostrar grade (Avançado)</span><kbd>G</kbd></div>
         <div class="shortcut-row"><span>Aplicar candidato do brief</span><kbd>1 a 6</kbd></div>
         <div class="shortcut-row"><span>Desselecionar camada / fechar janela</span><kbd>Esc</kbd></div>
@@ -821,6 +867,18 @@
       <div class="cand-grid" id="candGrid"></div>
     </div>
   </div>
+  <div class="palette-backdrop" id="paletteBackdrop"></div>
+  <div class="palette-modal" id="paletteModal" role="dialog" aria-modal="true" aria-label="Buscar ação">
+    <div class="palette-sheet">
+      <div class="palette-input-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+        <input type="text" id="paletteInput" placeholder="Buscar ação, look, template, exportar..." autocomplete="off" spellcheck="false" aria-label="Buscar ação">
+        <kbd style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:2px 6px;background:var(--surface);">Esc</kbd>
+      </div>
+      <div class="palette-list" id="paletteList" role="listbox" aria-label="Ações"></div>
+      <div class="palette-foot"><span>Setas para navegar</span><span>Enter para executar</span><span>Esc para fechar</span></div>
+    </div>
+  </div>
   <button class="sidebar-close-btn sidebar-close-btn-left" id="sidebarCloseBtn" aria-label="Close editing panel">&#10005;</button>
   <button class="sidebar-close-btn sidebar-close-btn-right" id="sidebarCloseBtnRight" aria-label="Close style panel">&#10005;</button>
   <div class="sidebar sidebar-left" id="sidebarLeft"></div>
@@ -901,6 +959,7 @@ function applyTemplate(id){
   state.headFont = tpl.headFont; state.headCategory = findFont(tpl.headFont).category; state.headWeight = tpl.headWeight;
   state.bodyFont = tpl.bodyFont; state.bodyCategory = findFont(tpl.bodyFont).category; state.bodyWeight = tpl.bodyWeight;
   state.activeTemplate = id;
+  state.activeLook = null;
   state.slides.forEach((sl,i)=>{
     const c = tpl.palette[i % tpl.palette.length];
     sl.bgColor = c.bg; sl.textColor = c.text;
@@ -1058,6 +1117,7 @@ const state = {
   showPageNum: true, badgePos: "bottom",
   showSwipeHint: false, swipeHintText: "SWIPE FOR MORE", swipeHintColor: null, swipeHintHideLast: true,
   activeTemplate: null,
+  activeLook: null,
   slides: defaultSlides(), active: 0,
 };
 
@@ -1076,7 +1136,7 @@ const state = {
 const UI_MODE_KEY = "carousel-studio-uimode";
 let uiMode = "fast";
 try{ const saved = localStorage.getItem(UI_MODE_KEY); if(saved==="fast"||saved==="slow") uiMode = saved; }catch(e){}
-const FAST_MODE_SECTIONS = new Set(["templates","brief","scriptgen","layout","content","image","safezones","colors"]);
+const FAST_MODE_SECTIONS = new Set(["templates","looks","brief","scriptgen","layout","content","image","safezones","colors"]);
 function setUIMode(m){
   if(m!=="fast" && m!=="slow") return;
   uiMode = m;
@@ -1102,7 +1162,7 @@ const SIDEBAR_TABS = [
 ];
 const SECTION_TABS = {
   brief:"criar", scriptgen:"criar", content:"criar", extratext:"criar", image:"criar",
-  templates:"estilo", colors:"estilo", layout:"estilo", badge:"estilo", layers:"estilo", gridscore:"estilo",
+  templates:"estilo", looks:"estilo", colors:"estilo", layout:"estilo", badge:"estilo", layers:"estilo", gridscore:"estilo",
   overlay:"efeitos", texture:"efeitos", cutout:"efeitos", logo:"efeitos", signature:"efeitos", safezones:"efeitos",
 };
 /* Sections that only make sense for certain slides are hidden entirely when they don't
@@ -2752,6 +2812,7 @@ function briefApplyCandidate(idx){
   state.showSwipeHint = layout.swipe;
   state.badgePos = layout.badgePos;
   state.activeTemplate = null;
+  state.activeLook = null;
   briefCloseCandidates();
   renderAll();
   showToast("Candidato " + (idx+1) + " aplicado. Desfaça com Ctrl+Z se não gostar.");
@@ -3902,6 +3963,566 @@ function textSizes(W, s){
   return { headPx:headBase*ht, bodyPx:bodyBase*bt, headLH:headBase*ht*1.15, bodyLH:bodyBase*bt*1.35, gap:W*0.03 };
 }
 
+/* ============================= LOOKS DE 1 TOQUE =============================
+   Um Look e paleta (fundo/texto/destaque) + pareamento de tipo + acabamento,
+   aplicado ao deck inteiro em um toque. Nao muda layout, texto, fotos, numero
+   de slides nem formato: isso continua sendo papel de Templates e do Brief.
+   Os Looks curados reusam os sistemas de cor e tipo do Brief (BRIEF_COLOR_SYSTEMS
+   e BRIEF_TYPES) ancorados nas cores das marcas, sem duplicar dados. Preview e
+   score sao calculados com swap sincrono de estado e restauracao, igual aos
+   candidatos do Brief: nada muda no deck ate aplicar (um passo de undo). */
+const LOOK_FINISHES = {
+  limpo:   { label:"Limpo", overlayDirection:"none", overlayOpacity:0, overlayColor:"#000000" },
+  degrade: { label:"Degradê na base", overlayDirection:"bottom", overlayOpacity:55, overlayColor:"#000000" },
+  tint:    { label:"Tint da marca", overlayDirection:"flat", overlayOpacity:28, overlayColor:null },
+  escuro:  { label:"Escuro editorial", overlayDirection:"flat", overlayOpacity:45, overlayColor:"#000000" },
+};
+const LOOKS = [
+  { id:"studiogh-claro", name:"Studio GH claro", base:"studiogh", colorId:"clara", typeId:"suica", finishId:"limpo" },
+  { id:"studiogh-grafite", name:"Studio GH grafite", base:"studiogh", colorId:"invertida", typeId:"display-forte", finishId:"escuro" },
+  { id:"studiogh-laranja", name:"Studio GH laranja", base:"studiogh", colorId:"capa-destaque", typeId:"condensada", finishId:"limpo" },
+  { id:"studiogh-alternado", name:"Studio GH alternado", base:"studiogh", colorId:"alternada", typeId:"geometrica", finishId:"limpo" },
+  { id:"boaha-editorial", name:"boah.a editorial", base:"boaha", colorId:"clara", typeId:"editorial-serif", finishId:"limpo" },
+  { id:"boaha-bordo", name:"boah.a bordô", base:"boaha", colorId:"invertida", typeId:"classica", finishId:"escuro" },
+  { id:"boaha-dourado", name:"boah.a dourado", base:"boaha", colorId:"destaque-fecho", typeId:"serif-suave", finishId:"limpo" },
+  { id:"boaha-capa", name:"boah.a capa dourada", base:"boaha", colorId:"tint", typeId:"editorial-serif", finishId:"tint" },
+  { id:"editorial-papel", name:"Editorial papel", base:{ bg:"#EFE9E1", text:"#14161A", accent:"#9A4A14" }, colorId:"fecho", typeId:"editorial-serif", finishId:"limpo" },
+  { id:"minimal-cinza", name:"Minimal cinza", base:{ bg:"#FAFAF9", text:"#111111", accent:"#F99A16" }, colorId:"clara", typeId:"suica", finishId:"limpo" },
+  { id:"suave-pastel", name:"Suave pastel", base:{ bg:"#FBEFEF", text:"#3A2E2E", accent:"#A85B3F" }, colorId:"alternada", typeId:"serif-suave", finishId:"limpo" },
+  { id:"mono-tecnico", name:"Mono técnico", base:{ bg:"#F4F4F0", text:"#161616", accent:"#9A4A14" }, colorId:"tint", typeId:"mono", finishId:"limpo" },
+  { id:"noite-contraste", name:"Noite contraste", base:{ bg:"#0B0B0C", text:"#FFFFFF", accent:"#FFD23F" }, colorId:"invertida", typeId:"contraste", finishId:"escuro" },
+];
+const USER_LOOKS_KEY = "carousel-studio-user-looks-v1";
+let userLooks = [];
+try{
+  const rawLooks = JSON.parse(localStorage.getItem(USER_LOOKS_KEY) || "[]");
+  if(Array.isArray(rawLooks)) userLooks = rawLooks.filter(l=>l && l.id && l.name && Array.isArray(l.palette) && l.palette.length);
+}catch(e){}
+function saveUserLooks(){ try{ localStorage.setItem(USER_LOOKS_KEY, JSON.stringify(userLooks)); }catch(e){} }
+let looksFormOpen = false;
+let looksEditId = null;
+let looksDeleteId = null;
+const _lookScoreCache = new Map();
+
+function lookBaseColors(look){
+  if(look.base === "boaha") return { ...BRAND_PRESETS.boaha };
+  if(look.base === "studiogh") return { ...BRAND_PRESETS.studiogh };
+  return { ...look.base };
+}
+/* Normaliza curado e do usuario no mesmo formato aplicavel. */
+function resolveLook(look, n){
+  if(look.user){
+    return {
+      palette: Array.from({length:n}, (_,i)=>({ ...look.palette[i % look.palette.length] })),
+      accent: look.accent,
+      headFont: look.headFont, headWeight: look.headWeight,
+      bodyFont: look.bodyFont, bodyWeight: look.bodyWeight,
+      typeLabel: look.headFont + " + " + look.bodyFont,
+      finish: { ...look.finish },
+      finishLabel: "Acabamento salvo",
+    };
+  }
+  const base = lookBaseColors(look);
+  const type = briefTypeById(look.typeId);
+  const fin = LOOK_FINISHES[look.finishId] || LOOK_FINISHES.limpo;
+  return {
+    palette: briefPaletteFor(look.colorId, base, n),
+    accent: base.accent,
+    headFont: type.headFont, headWeight: type.headWeight,
+    bodyFont: type.bodyFont, bodyWeight: type.bodyWeight,
+    typeLabel: type.label + " · " + type.headFont + " + " + type.bodyFont,
+    finish: { overlayDirection:fin.overlayDirection, overlayOpacity:fin.overlayOpacity, overlayColor:fin.overlayColor || base.accent },
+    finishLabel: fin.label,
+  };
+}
+function allLooks(){ return LOOKS.concat(userLooks); }
+function findLook(id){ return allLooks().find(l=>l.id===id) || null; }
+function applyLookToSlide(slide, resolved, i){
+  const c = resolved.palette[i];
+  slide.bgColor = c.bg;
+  slide.textColor = c.text;
+  slide.headAccentColor = resolved.accent;
+  slide.kickerColor = null;
+  slide.signatureColor = null;
+  slide.overlayDirection = resolved.finish.overlayDirection;
+  slide.overlayOpacity = resolved.finish.overlayOpacity;
+  slide.overlayColor = resolved.finish.overlayColor;
+  return slide;
+}
+function applyLook(id){
+  const look = findLook(id);
+  if(!look) return;
+  const resolved = resolveLook(look, state.slides.length);
+  state.headFont = resolved.headFont; state.headWeight = resolved.headWeight;
+  state.headCategory = findFont(resolved.headFont).category;
+  state.bodyFont = resolved.bodyFont; state.bodyWeight = resolved.bodyWeight;
+  state.bodyCategory = findFont(resolved.bodyFont).category;
+  state.accent = resolved.accent;
+  state.slides.forEach((sl,i)=>applyLookToSlide(sl, resolved, i));
+  state.activeTemplate = null;
+  state.activeLook = look.id;
+  renderAll();
+  showToast("Look \"" + look.name + "\" aplicado. Desfaça com Ctrl+Z se não gostar.");
+}
+function hexEq(a,b){ return String(a||"").toLowerCase() === String(b||"").toLowerCase(); }
+function lookMatchesDeck(look){
+  const resolved = resolveLook(look, state.slides.length);
+  if(state.headFont !== resolved.headFont || state.headWeight !== resolved.headWeight) return false;
+  if(state.bodyFont !== resolved.bodyFont || state.bodyWeight !== resolved.bodyWeight) return false;
+  if(!hexEq(state.accent, resolved.accent)) return false;
+  return state.slides.every((sl,i)=>
+    hexEq(sl.bgColor, resolved.palette[i].bg) && hexEq(sl.textColor, resolved.palette[i].text) &&
+    (sl.overlayDirection||"none") === resolved.finish.overlayDirection &&
+    (sl.overlayOpacity||0) === resolved.finish.overlayOpacity &&
+    hexEq(sl.overlayColor || "#000000", resolved.finish.overlayColor));
+}
+function activeLookInfo(){
+  const match = allLooks().find(l=>lookMatchesDeck(l));
+  if(match) return { look:match, personalizado:false };
+  if(state.activeLook && findLook(state.activeLook)) return { look:findLook(state.activeLook), personalizado:true };
+  return { look:null, personalizado:false };
+}
+/* Score hipotetico do deck com o Look, sem mutar deck, autosave ou historico. */
+function lookScore(look){
+  const resolved = resolveLook(look, state.slides.length);
+  const key = JSON.stringify([look.id, resolved, state.aspect, state.size, state.showPageNum, state.showSwipeHint,
+    gridPrefs.margin, safeZonePreset,
+    state.slides.map(s=>[s.heading,s.body,s.kicker,s.position,s.align,s.image?1:0,s.layout])]);
+  if(_lookScoreCache.has(key)) return _lookScoreCache.get(key);
+  const slides = state.slides.map((s,i)=>applyLookToSlide(cloneSlide(s), resolved, i));
+  const saved = { slides:state.slides, headFont:state.headFont, headWeight:state.headWeight, headCategory:state.headCategory,
+    bodyFont:state.bodyFont, bodyWeight:state.bodyWeight, bodyCategory:state.bodyCategory, accent:state.accent };
+  state.slides = slides;
+  state.headFont = resolved.headFont; state.headWeight = resolved.headWeight;
+  state.headCategory = findFont(resolved.headFont).category;
+  state.bodyFont = resolved.bodyFont; state.bodyWeight = resolved.bodyWeight;
+  state.bodyCategory = findFont(resolved.bodyFont).category;
+  state.accent = resolved.accent;
+  let result;
+  try{ const deck = computeDeckScore(); result = { score:deck.deckScore, band:deck.deckBand }; }
+  finally{ Object.assign(state, saved); }
+  if(_lookScoreCache.size > 80) _lookScoreCache.clear();
+  _lookScoreCache.set(key, result);
+  return result;
+}
+function captureCurrentLook(name){
+  const s = state.slides[state.active] || state.slides[0];
+  return {
+    id: "meu-" + Date.now().toString(36),
+    name: name,
+    user: true,
+    palette: state.slides.map(sl=>({ bg:sl.bgColor, text:sl.textColor })),
+    accent: state.accent,
+    headFont: state.headFont, headWeight: state.headWeight,
+    bodyFont: state.bodyFont, bodyWeight: state.bodyWeight,
+    finish: { overlayDirection:(s && s.overlayDirection) || "none", overlayOpacity:(s && s.overlayOpacity) || 0, overlayColor:(s && s.overlayColor) || "#000000" },
+  };
+}
+function looksPanelHTML(){
+  const info = activeLookInfo();
+  const chip = info.look
+    ? (info.personalizado
+        ? `<div class="looks-active-chip" id="looksActiveChip">Look ativo: ${escapeXML(info.look.name)} · personalizado</div>`
+        : `<div class="looks-active-chip is-on" id="looksActiveChip">Look ativo: ${escapeXML(info.look.name)}</div>`)
+    : `<div class="looks-active-chip" id="looksActiveChip">Nenhum look ativo</div>`;
+  const editing = looksEditId ? findLook(looksEditId) : null;
+  return `
+    <div class="empty-hint" style="margin-top:-2px;margin-bottom:8px;">Paleta, tipo e acabamento do deck inteiro em um toque. Não muda layout, texto nem fotos.</div>
+    ${chip}
+    <div class="looks-grid" id="looksGrid"></div>
+    <div class="looks-subhead">Meus Looks</div>
+    ${userLooks.length ? `<div class="looks-grid" id="userLooksGrid"></div>` : `<div class="empty-hint">Nenhum look seu ainda. Monte um visual e salve aqui.</div>`}
+    ${looksFormOpen ? `
+    <div class="field" style="margin-top:10px;">
+      <label>${editing ? "Renomear look" : "Nome do look"}</label>
+      <input type="text" id="lookNameInput" maxlength="40" value="${escAttr(editing ? editing.name : "Meu look " + (userLooks.length+1))}" autocomplete="off">
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button type="button" class="btn small primary" id="lookSaveBtn" style="flex:1;justify-content:center;">${editing ? "Salvar nome" : "Salvar look"}</button>
+      <button type="button" class="btn small" id="lookCancelBtn" style="flex:1;justify-content:center;">Cancelar</button>
+    </div>` : `
+    <button type="button" class="btn small full" id="lookNewBtn" style="margin-top:10px;">Salvar atual como Look</button>`}`;
+}
+function lookCardHTML(look, info){
+  const resolved = resolveLook(look, state.slides.length);
+  const scored = lookScore(look);
+  const swatches = [...new Set(resolved.palette.map(p=>p.bg))].slice(0,4);
+  const isActive = info.look && info.look.id === look.id && !info.personalizado;
+  return `
+    <div class="look-preview" data-look-preview="${look.id}"></div>
+    <div class="look-name">${escapeXML(look.name)}${isActive ? " · ativo" : ""}</div>
+    <div class="look-meta">${escapeXML(resolved.typeLabel)}</div>
+    <div class="look-meta">Acabamento: ${escapeXML(resolved.finishLabel)}</div>
+    <div class="look-foot">
+      <span class="cand-swatches">${swatches.map(bg=>`<i style="background:${bg}" title="${bg}"></i>`).join("")}<i style="background:${resolved.accent}" title="Destaque ${resolved.accent}"></i></span>
+      <span class="cand-score ${scored.band.cls}" title="Score do deck com este look, na régua do Grid + Score">${scored.score}</span>
+    </div>
+    ${look.user ? `<div class="look-actions">
+      <button type="button" class="btn small" data-look-rename="${look.id}">Renomear</button>
+      <button type="button" class="btn small ${looksDeleteId===look.id ? "look-danger" : ""}" data-look-delete="${look.id}">${looksDeleteId===look.id ? "Confirmar exclusão?" : "Excluir"}</button>
+    </div>` : ""}`;
+}
+function renderLookCards(container, looks, info){
+  if(!container) return;
+  container.innerHTML = "";
+  looks.forEach(look=>{
+    const card = document.createElement("div");
+    const isActive = info.look && info.look.id === look.id && !info.personalizado;
+    card.className = "look-card" + (isActive ? " active" : "");
+    card.dataset.look = look.id;
+    card.setAttribute("role","button");
+    card.setAttribute("tabindex","0");
+    card.setAttribute("aria-pressed", String(!!isActive));
+    card.setAttribute("aria-label", "Aplicar look " + look.name);
+    card.innerHTML = lookCardHTML(look, info);
+    const resolved = resolveLook(look, state.slides.length);
+    const cover = applyLookToSlide(cloneSlide(state.slides[0]), resolved, 0);
+    const saved = { headFont:state.headFont, headWeight:state.headWeight, bodyFont:state.bodyFont, bodyWeight:state.bodyWeight, accent:state.accent };
+    state.headFont = resolved.headFont; state.headWeight = resolved.headWeight;
+    state.bodyFont = resolved.bodyFont; state.bodyWeight = resolved.bodyWeight;
+    state.accent = resolved.accent;
+    try{ card.querySelector(".look-preview").appendChild(buildSlideDOM(cover, 0, false, 108)); }
+    finally{ Object.assign(state, saved); }
+    card.onclick = e=>{
+      if(e.target.closest("[data-look-rename],[data-look-delete]")) return;
+      applyLook(look.id);
+    };
+    card.onkeydown = e=>{
+      if(e.target !== card) return;
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); applyLook(look.id); }
+    };
+    container.appendChild(card);
+  });
+  container.querySelectorAll("[data-look-rename]").forEach(btn=>{
+    btn.onclick = e=>{
+      e.stopPropagation();
+      looksEditId = btn.dataset.lookRename;
+      looksFormOpen = true;
+      looksDeleteId = null;
+      renderSidebar();
+      const input = document.getElementById("lookNameInput");
+      if(input){ input.focus(); input.select(); }
+    };
+  });
+  container.querySelectorAll("[data-look-delete]").forEach(btn=>{
+    btn.onclick = e=>{
+      e.stopPropagation();
+      const id = btn.dataset.lookDelete;
+      if(looksDeleteId !== id){ looksDeleteId = id; renderSidebar(); return; }
+      userLooks = userLooks.filter(l=>l.id !== id);
+      if(state.activeLook === id) state.activeLook = null;
+      looksDeleteId = null;
+      saveUserLooks();
+      renderAll();
+      showToast("Look excluído.");
+    };
+  });
+}
+function wireLooksPanel(){
+  const grid = document.getElementById("looksGrid");
+  if(!grid || !sidebarOpenState.looks) return;
+  const info = activeLookInfo();
+  renderLookCards(grid, LOOKS, info);
+  renderLookCards(document.getElementById("userLooksGrid"), userLooks, info);
+  const newBtn = document.getElementById("lookNewBtn");
+  if(newBtn) newBtn.onclick = ()=>{
+    looksFormOpen = true; looksEditId = null;
+    renderSidebar();
+    const input = document.getElementById("lookNameInput");
+    if(input){ input.focus(); input.select(); }
+  };
+  const cancelBtn = document.getElementById("lookCancelBtn");
+  if(cancelBtn) cancelBtn.onclick = ()=>{ looksFormOpen = false; looksEditId = null; renderSidebar(); };
+  const saveBtn = document.getElementById("lookSaveBtn");
+  if(saveBtn) saveBtn.onclick = ()=>{
+    const input = document.getElementById("lookNameInput");
+    const name = (input ? input.value : "").trim() || "Meu look";
+    if(looksEditId){
+      const look = findLook(looksEditId);
+      if(look) look.name = name;
+      saveUserLooks();
+      showToast("Look renomeado para \"" + name + "\".");
+    } else {
+      const look = captureCurrentLook(name);
+      userLooks.push(look);
+      state.activeLook = look.id;
+      saveUserLooks();
+      showToast("Look \"" + name + "\" salvo em Meus Looks.");
+    }
+    looksFormOpen = false; looksEditId = null;
+    renderAll();
+  };
+  const nameInput = document.getElementById("lookNameInput");
+  if(nameInput) nameInput.onkeydown = e=>{
+    if(e.key === "Enter"){ e.preventDefault(); if(saveBtn) saveBtn.click(); }
+    if(e.key === "Escape"){ e.preventDefault(); looksFormOpen = false; looksEditId = null; renderSidebar(); }
+  };
+}
+/* Atualiza chip e cards quando cor/fonte muda na mao, sem re-renderizar tudo. */
+function refreshLooksActive(){
+  const chip = document.getElementById("looksActiveChip");
+  if(!chip) return;
+  const info = activeLookInfo();
+  chip.className = "looks-active-chip" + (info.look && !info.personalizado ? " is-on" : "");
+  chip.textContent = info.look
+    ? "Look ativo: " + info.look.name + (info.personalizado ? " · personalizado" : "")
+    : "Nenhum look ativo";
+  document.querySelectorAll(".look-card").forEach(card=>{
+    const isActive = info.look && info.look.id === card.dataset.look && !info.personalizado;
+    card.classList.toggle("active", !!isActive);
+    card.setAttribute("aria-pressed", String(!!isActive));
+  });
+}
+
+/* ============================= CTRL-K: PALETA DE COMANDOS =============================
+   Busca fuzzy sem acento sobre acoes reais do app. Selecionar executa a acao ou
+   navega ate a secao certa (trocando de modo quando a secao e do Avancado). */
+const PALETTE_RECENT_KEY = "carousel-studio-palette-recent-v1";
+let paletteIsOpen = false;
+let paletteItems = [];
+let paletteFiltered = [];
+let paletteSel = 0;
+const RIGHT_SECTIONS = new Set(["image","overlay","texture","cutout","layers","logo","signature","colors"]);
+
+function paletteNormalize(s){
+  return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+}
+function paletteScore(query, item){
+  const q = paletteNormalize(query).trim();
+  if(!q) return 1;
+  const label = paletteNormalize(item.label);
+  const hay = label + " " + paletteNormalize(item.group) + " " + paletteNormalize(item.keywords||"");
+  if(label.startsWith(q)) return 100;
+  if(label.includes(q)) return 80;
+  if(hay.includes(q)) return 60;
+  const words = q.split(/\s+/);
+  if(words.every(w=>hay.includes(w))) return 50;
+  let qi = 0;
+  for(let i=0;i<hay.length && qi<q.length;i++){ if(hay[i] === q[qi]) qi++; }
+  return qi === q.length ? 20 : 0;
+}
+function paletteGoSection(sectionId){
+  const tab = SECTION_TABS[sectionId] || "criar";
+  if(uiMode === "fast" && !FAST_MODE_SECTIONS.has(sectionId)) setUIMode("slow");
+  sidebarTab = tab;
+  try{ localStorage.setItem(SIDEBAR_TAB_KEY, tab); }catch(e){}
+  Object.keys(sidebarOpenState).forEach(k=>{ sidebarOpenState[k] = false; });
+  sidebarOpenState[sectionId] = true;
+  renderSidebar();
+  if(window.innerWidth <= 900) openSidebarMobile(RIGHT_SECTIONS.has(sectionId) ? "right" : "left");
+  const body = document.getElementById("secbody-" + sectionId);
+  if(body) body.scrollIntoView({ block:"start", behavior:"smooth" });
+}
+function paletteGoEffect(sectionId, label){
+  const s = state.slides[state.active];
+  if(SECTION_REQUIRES[sectionId] && !SECTION_REQUIRES[sectionId](s)){
+    showToast(label + " precisa de foto neste slide. Abrindo a seção de foto.");
+    paletteGoSection("image");
+    return;
+  }
+  paletteGoSection(sectionId);
+}
+function paletteActions(){
+  const items = [];
+  const add = (id, group, label, hint, keywords, run)=>items.push({ id, group, label, hint:hint||"", keywords:keywords||"", run });
+  // Criar
+  add("criar-roteiro","Criar","Gerar a partir de roteiro","","roteiro texto gerar slides script",()=>paletteGoSection("scriptgen"));
+  add("criar-brief","Criar","Brief: 6 candidatos","","brief candidatos locks hook",()=>paletteGoSection("brief"));
+  add("criar-brief-gerar","Criar","Brief: gerar 6 candidatos agora","","brief gerar candidatos aplicar",()=>{ briefEnsurePrefill(); paletteGoSection("brief"); briefOpenCandidates(); });
+  add("criar-slide","Criar","Adicionar slide","","novo slide pagina",()=>{
+    if(state.slides.length >= 12){ showToast("Limite de 12 slides atingido."); return; }
+    const clone = cloneSlide(state.slides[state.active]);
+    clone.heading = "New headline"; clone.body = "Body text goes here.";
+    state.slides.splice(state.active+1, 0, clone);
+    state.active++;
+    renderAll();
+  });
+  add("criar-foto","Criar","Adicionar foto ao slide","","foto imagem upload",()=>{
+    paletteGoSection("image");
+    const btn = document.getElementById("uploadBtn");
+    if(btn) btn.click();
+  });
+  add("criar-fotos","Criar","Adicionar várias fotos","","fotos imagens lote upload multiplo",()=>openBulkPhotoModal());
+  add("criar-texto","Criar","Adicionar caixa de texto","","texto extra caixa titulo",()=>{
+    const s = state.slides[state.active];
+    if(!s.textLayers) s.textLayers = [];
+    const tl = blankTextLayer("Title");
+    tl.offsetY = s.textLayers.length * 30;
+    s.textLayers.push(tl);
+    renderAll();
+    paletteGoSection("extratext");
+  });
+  add("criar-editar-texto","Criar","Editar texto do slide","","headline titulo corpo kicker fonte",()=>paletteGoSection("content"));
+  // Estilo
+  add("estilo-looks","Estilo","Looks de 1 toque","","look visual paleta acabamento",()=>paletteGoSection("looks"));
+  LOOKS.forEach(l=>add("look-"+l.id,"Estilo","Look: " + l.name,"","look " + l.name,()=>applyLook(l.id)));
+  userLooks.forEach(l=>add("look-"+l.id,"Estilo","Meu look: " + l.name,"","look meu " + l.name,()=>applyLook(l.id)));
+  add("estilo-templates","Estilo","Templates","","template modelo estilo",()=>paletteGoSection("templates"));
+  TEMPLATES.forEach(t=>add("tpl-"+t.id,"Estilo","Template: " + t.label,"","template " + t.label,()=>applyTemplate(t.id)));
+  add("estilo-marca-studiogh","Estilo","Cores da marca: Studio GH","","marca studio gh cores paleta",()=>{
+    brandColors = { ...BRAND_PRESETS.studiogh }; saveBrandColors(); renderSidebar();
+    showToast("Cores da marca definidas para Studio GH.");
+  });
+  add("estilo-marca-boaha","Estilo","Cores da marca: boah.a","","marca boah boaha cores paleta joias",()=>{
+    brandColors = { ...BRAND_PRESETS.boaha }; saveBrandColors(); renderSidebar();
+    showToast("Cores da marca definidas para boah.a.");
+  });
+  add("estilo-cores","Estilo","Cores do slide","","cor fundo texto background",()=>paletteGoSection("colors"));
+  add("estilo-layout","Estilo","Layout do slide","","layout foto posicao editorial",()=>paletteGoSection("layout"));
+  Object.entries(ASPECTS).forEach(([k,v])=>add("fmt-"+k,"Estilo","Formato: " + v.label,"","formato tamanho " + v.label,()=>{
+    state.aspect = k;
+    if(!availableSafeZonePresets().includes(safeZonePreset)) setSafeZonePreset("universal");
+    renderAll();
+  }));
+  ["S","M","L"].forEach(k=>add("size-"+k,"Estilo","Tamanho do texto: " + k,"","tamanho texto fonte " + k,()=>{ state.size = k; renderAll(); }));
+  add("estilo-badge","Estilo","Numeração e badge","","pagina numero badge swipe",()=>paletteGoSection("badge"));
+  add("estilo-camadas","Estilo","Camadas do slide","","camadas layers ordem visibilidade",()=>paletteGoSection("layers"));
+  // Grid + Score
+  add("grid-painel","Grid + Score","Abrir painel Grid + Score","","grid score grade margem qualidade",()=>paletteGoSection("gridscore"));
+  add("grid-toggle","Grid + Score",(gridPrefs.show ? "Esconder grade" : "Mostrar grade"),"G","grade grid mostrar esconder colunas",()=>{
+    gridPrefs.show = !gridPrefs.show; saveGridPrefs();
+    if(uiMode === "fast") setUIMode("slow");
+    renderStage(); renderSidebar();
+  });
+  [48,64,80].forEach(v=>add("grid-margem-"+v,"Grid + Score","Margem da grade: " + v + " px","","margem grade " + v,()=>{
+    gridPrefs.margin = v; gridPrefs.show = true; saveGridPrefs(); paletteGoSection("gridscore"); renderStage();
+  }));
+  add("grid-snap","Grid + Score",(gridPrefs.snap ? "Desligar snap da grade" : "Ligar snap da grade"),"","snap grudar grade arrastar",()=>{
+    gridPrefs.snap = !gridPrefs.snap; saveGridPrefs(); renderSidebar();
+    showToast(gridPrefs.snap ? "Snap da grade ligado." : "Snap da grade desligado.");
+  });
+  add("grid-baseline","Grid + Score",(gridPrefs.baseline ? "Esconder baseline de 8 pt" : "Mostrar baseline de 8 pt"),"","baseline grade espacamento",()=>{
+    gridPrefs.baseline = !gridPrefs.baseline; gridPrefs.show = true; saveGridPrefs(); renderStage(); renderSidebar();
+  });
+  add("grid-safe-toggle","Grid + Score",(showSafeZones ? "Esconder área segura" : "Mostrar área segura"),"","area segura safe zones instagram crop",()=>{
+    setSafeZones(!showSafeZones); renderSidebar(); renderStage();
+  });
+  availableSafeZonePresets().forEach(k=>add("grid-safe-"+k,"Grid + Score","Área segura: " + SAFE_ZONE_PRESETS[k].label,"","area segura safe " + SAFE_ZONE_PRESETS[k].label,()=>{
+    setSafeZonePreset(k); setSafeZones(true); renderSidebar(); renderStage();
+  }));
+  // Efeitos
+  add("efeito-filtro","Efeitos","Filtro de foto","","filtro foto overlay degrade tint",()=>paletteGoEffect("overlay","Filtro de foto"));
+  add("efeito-textura","Efeitos","Textura sobre a foto","","textura layer grain camada",()=>paletteGoEffect("texture","Textura"));
+  add("efeito-recorte","Efeitos","Texto atrás do recorte","","recorte cutout texto atras sujeito",()=>paletteGoEffect("cutout","Texto atrás do recorte"));
+  add("efeito-logo","Efeitos","Logo no slide","","logo marca assinatura visual",()=>paletteGoSection("logo"));
+  add("efeito-assinatura","Efeitos","Assinatura do slide","","assinatura signature cantos",()=>paletteGoSection("signature"));
+  add("efeito-safe","Efeitos","Safe zones","","safe zones area segura guias",()=>paletteGoSection("safezones"));
+  // Exportar
+  add("exp-png-slide","Exportar","Baixar PNG deste slide","","exportar png slide baixar download",()=>exportCurrentPNG());
+  add("exp-png-zip","Exportar","Baixar PNG de todos os slides (.zip)","","exportar png todos zip baixar",()=>exportAllPNG());
+  add("exp-png-sep","Exportar","Baixar PNG de todos, um por um","","exportar png todos separados baixar",()=>exportAllPNGSeparate());
+  add("exp-reels-slide","Exportar","Baixar este slide como Reels 9:16","","reels story png vertical exportar",()=>exportCurrentReels());
+  add("exp-reels-zip","Exportar","Baixar todos como Reels (.zip)","","reels story todos zip exportar",()=>exportAllReels());
+  add("exp-svg-slide","Exportar","Exportar SVG deste slide","","svg figma vetor exportar",()=>exportCurrentSVG());
+  add("exp-svg-zip","Exportar","Exportar SVG de todos (.zip)","","svg figma todos zip exportar",()=>exportAllSVG());
+  add("exp-preview","Exportar","Pré-visualizar como Story","","preview story pre visualizacao",()=>{
+    const btn = document.getElementById("storyPreviewBtn");
+    if(btn) btn.click();
+  });
+  // Projeto e modos
+  add("proj-salvar","Projeto","Salvar projeto (.json)","","salvar projeto json arquivo",()=>saveProjectToFile());
+  add("proj-abrir","Projeto","Abrir projeto salvo","","abrir carregar projeto json",()=>document.getElementById("loadProjectInput").click());
+  add("proj-importar","Projeto","Importar texto","","importar texto ia bloco",()=>openImportModal());
+  add("modo-simples","Modos","Modo Simples","","simples rapido guiado",()=>setUIMode("fast"));
+  add("modo-avancado","Modos","Modo Avançado","","avancado completo manual",()=>setUIMode("slow"));
+  add("modo-atalhos","Modos","Atalhos de teclado","?","atalhos teclado shortcuts ajuda",()=>toggleDropdown("shortcutsDropdown"));
+  add("modo-desfazer","Modos","Desfazer","Ctrl+Z","desfazer undo voltar",()=>undo());
+  add("modo-refazer","Modos","Refazer","Ctrl+Shift+Z","refazer redo avancar",()=>redo());
+  return items;
+}
+function paletteRecentIds(){
+  try{ const raw = JSON.parse(localStorage.getItem(PALETTE_RECENT_KEY) || "[]"); return Array.isArray(raw) ? raw : []; }
+  catch(e){ return []; }
+}
+function palettePushRecent(id){
+  const ids = [id].concat(paletteRecentIds().filter(x=>x !== id)).slice(0, 6);
+  try{ localStorage.setItem(PALETTE_RECENT_KEY, JSON.stringify(ids)); }catch(e){}
+}
+function paletteRenderList(){
+  const list = document.getElementById("paletteList");
+  const input = document.getElementById("paletteInput");
+  if(!list || !input) return;
+  const q = input.value;
+  let flat;
+  if(!q.trim()){
+    const recent = paletteRecentIds().map(id=>paletteItems.find(i=>i.id===id)).filter(Boolean)
+      .map(i=>({ ...i, group:"Recentes" }));
+    flat = recent.concat(paletteItems);
+  } else {
+    flat = paletteItems.map(i=>({ item:i, score:paletteScore(q, i) }))
+      .filter(x=>x.score > 0)
+      .sort((a,b)=>b.score - a.score)
+      .map(x=>x.item);
+  }
+  paletteFiltered = flat;
+  paletteSel = clamp(paletteSel, 0, Math.max(0, flat.length - 1));
+  if(!flat.length){
+    list.innerHTML = `<div class="palette-empty">Nada encontrado para "${escapeXML(q)}". Tente "look", "grade" ou "exportar".</div>`;
+    return;
+  }
+  let html = "", lastGroup = null;
+  flat.forEach((item, idx)=>{
+    if(item.group !== lastGroup){ html += `<div class="palette-group">${escapeXML(item.group)}</div>`; lastGroup = item.group; }
+    html += `<button type="button" class="palette-item ${idx===paletteSel ? "selected" : ""}" data-palette-idx="${idx}" role="option" aria-selected="${idx===paletteSel}">
+      <span class="palette-label">${escapeXML(item.label)}</span>
+      ${item.hint ? `<kbd>${escapeXML(item.hint)}</kbd>` : ""}
+    </button>`;
+  });
+  list.innerHTML = html;
+  list.querySelectorAll("[data-palette-idx]").forEach(btn=>{
+    btn.onclick = ()=>paletteRun(+btn.dataset.paletteIdx);
+    btn.onmouseenter = ()=>{
+      paletteSel = +btn.dataset.paletteIdx;
+      list.querySelectorAll(".palette-item").forEach((el,i)=>el.classList.toggle("selected", i===paletteSel));
+    };
+  });
+  const selected = list.querySelector(".palette-item.selected");
+  if(selected) selected.scrollIntoView({ block:"nearest" });
+}
+function paletteRun(idx){
+  const item = paletteFiltered[idx];
+  if(!item) return;
+  palettePushRecent(item.id);
+  paletteClose();
+  item.run();
+}
+function paletteOpen(){
+  if(briefModalOpen) briefCloseCandidates();
+  paletteItems = paletteActions();
+  paletteSel = 0;
+  paletteIsOpen = true;
+  document.getElementById("paletteBackdrop").classList.add("open");
+  document.getElementById("paletteModal").classList.add("open");
+  const input = document.getElementById("paletteInput");
+  input.value = "";
+  paletteRenderList();
+  setTimeout(()=>input.focus(), 30);
+}
+function paletteClose(){
+  paletteIsOpen = false;
+  const backdrop = document.getElementById("paletteBackdrop");
+  const modal = document.getElementById("paletteModal");
+  if(backdrop) backdrop.classList.remove("open");
+  if(modal) modal.classList.remove("open");
+}
+document.addEventListener("keydown", e=>{
+  const mod = e.metaKey || e.ctrlKey;
+  if(mod && !e.altKey && e.key.toLowerCase() === "k"){
+    e.preventDefault();
+    if(paletteIsOpen) paletteClose(); else paletteOpen();
+    return;
+  }
+  if(!paletteIsOpen) return;
+  if(e.key === "Escape"){ e.preventDefault(); paletteClose(); }
+  else if(e.key === "ArrowDown"){ e.preventDefault(); paletteSel = Math.min(paletteFiltered.length-1, paletteSel+1); paletteRenderList(); }
+  else if(e.key === "ArrowUp"){ e.preventDefault(); paletteSel = Math.max(0, paletteSel-1); paletteRenderList(); }
+  else if(e.key === "Enter"){ e.preventDefault(); paletteRun(paletteSel); }
+});
+document.getElementById("paletteOpenBtn").onclick = ()=>paletteOpen();
+document.getElementById("paletteBackdrop").onclick = ()=>paletteClose();
+document.getElementById("paletteInput").addEventListener("input", ()=>{ paletteSel = 0; paletteRenderList(); });
+
+
 /* ============================= SIDEBAR ============================= */
 function layoutIcon(kind){
   const box=(l)=>`<svg viewBox="0 0 100 60" preserveAspectRatio="none">${l}</svg>`;
@@ -3935,7 +4556,7 @@ function overlayIcon(kind){
 // Single-open accordion: at most one section is open at a time (see wireSectionToggles),
 // so only one default is true — the generator, the usual entry point.
 const sidebarOpenState = {
-  templates:false, brief:false, scriptgen:true, badge:false, safezones:false,
+  templates:false, looks:false, brief:false, scriptgen:true, badge:false, safezones:false,
   layout:false, gridscore:false, content:false, extratext:false, image:false, overlay:false, texture:false, cutout:false, logo:false, signature:false, colors:false, layers:false,
 };
 // icon: small emoji shown before the title, purely for at-a-glance scanning (mirrors the
@@ -3969,6 +4590,7 @@ function wireSectionToggles(){
       const willOpen = !sidebarOpenState[id];
       Object.keys(sidebarOpenState).forEach(k=>{ sidebarOpenState[k] = false; });
       sidebarOpenState[id] = willOpen;
+      if(id === "looks" && willOpen){ renderSidebar(); return; }
       document.querySelectorAll(".section-toggle").forEach(b=>{
         const k = b.dataset.sec;
         const open = !!sidebarOpenState[k];
@@ -4183,6 +4805,7 @@ function renderSidebar(){
         </div>`).join("")}
     </div>
     `, "\u{1F9E9}", !!state.activeTemplate)}
+    ${sec("looks", "Looks de 1 toque", looksPanelHTML(), "\u{1F3A8}", !!activeLookInfo().look)}
     ${sec("brief", "Brief: 6 candidatos", briefPanelHTML(), "🎯")}
     ${sec("scriptgen", "Gerar a partir de roteiro", `
     <div class="empty-hint" style="margin-top:-2px;margin-bottom:8px;">Cole o roteiro e gere os slides de uma vez — depois ajuste cada um no editor e exporte como sempre. Substitui os slides atuais (desfaça com Ctrl+Z).</div>
@@ -4656,6 +5279,7 @@ function renderSidebar(){
   const scriptGenExampleBtn = document.getElementById("scriptGenExampleBtn");
   if(scriptGenExampleBtn) scriptGenExampleBtn.onclick = ()=>{ scriptGenText = SCRIPT_GEN_EXAMPLE; renderSidebar(); };
   wireBriefPanel();
+  wireLooksPanel();
   // ---- Cores da marca (Gerar a partir de roteiro) ----
   wireColorField("brandBg", v=>{ brandColors.bg = v; saveBrandColors(); });
   wireColorField("brandText", v=>{ brandColors.text = v; saveBrandColors(); });
@@ -4725,7 +5349,7 @@ function renderSidebar(){
   if(slideIncBtn) slideIncBtn.onclick = ()=>{ if(state.slides.length<12){ const clone=cloneSlide(state.slides[state.active]); clone.heading="New headline"; clone.body="Body text goes here."; state.slides.splice(state.active+1,0,clone); state.active++; renderAll(); } };
   document.querySelectorAll("#segSize button").forEach(b=>b.onclick=()=>{ state.size=b.dataset.k; renderAll(); });
 
-  wireColorField("accentColor", v=>{ state.accent=v; renderStage(); }, ()=>renderRail());
+  wireColorField("accentColor", v=>{ state.accent=v; renderStage(); refreshLooksActive(); }, ()=>renderRail());
 
   const togglePageNum = document.getElementById("togglePageNum");
   if(togglePageNum) togglePageNum.onchange = e=>{ state.showPageNum=e.target.checked; renderAll(); };
@@ -4893,8 +5517,8 @@ function renderSidebar(){
     showToast("Signature applied to all " + state.slides.length + " slides");
   };
 
-  wireColorField("bgColor", v=>{ s.bgColor=v; state.activeTemplate=null; renderStage(); }, ()=>commitThumb(state.active));
-  wireColorField("textColor", v=>{ s.textColor=v; state.activeTemplate=null; renderStage(); }, ()=>commitThumb(state.active));
+  wireColorField("bgColor", v=>{ s.bgColor=v; state.activeTemplate=null; renderStage(); refreshLooksActive(); }, ()=>commitThumb(state.active));
+  wireColorField("textColor", v=>{ s.textColor=v; state.activeTemplate=null; renderStage(); refreshLooksActive(); }, ()=>commitThumb(state.active));
 
   const bulkUploadBtn = document.getElementById("bulkUploadBtn");
   if(bulkUploadBtn) bulkUploadBtn.onclick = ()=>openBulkPhotoModal();
