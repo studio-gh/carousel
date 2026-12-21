@@ -822,6 +822,7 @@
         <div class="shortcut-row"><span>Fechar pré-visualização</span><kbd>Esc</kbd></div>
       </div>
     </div>
+    <button class="btn small" id="langToggleBtn" type="button" title="Idioma / Language">PT | EN</button>
     <button class="btn small" id="storyPreviewBtn" title="Pré-visualizar como Story" aria-label="Pré-visualizar como Story">&#9654; <span class="btn-full">Prévia</span></button>
     <div class="dropdown" id="projectDropdown">
       <button class="btn" onclick="toggleDropdown('projectDropdown')">&#128190; <span class="btn-full">Projeto</span><span class="btn-short">Proj</span> &#9662;</button>
@@ -850,12 +851,14 @@
         <div class="hint" style="margin-top:8px;">Formato Reels (9:16, fundo estendido)</div>
         <button onclick="exportCurrentReels()">Este slide como Reels</button>
         <button onclick="exportAllReels()">Todos como Reels (.zip)</button>
+        <div class="hint" style="margin-top:8px;">PDF com imagens em alta resolução, um slide por página</div>
+        <button onclick="exportAllPDF()">Todos os slides (.pdf)</button>
       </div>
     </div>
     <div class="dropdown" id="svgDropdown">
       <button class="btn" onclick="toggleDropdown('svgDropdown')"><span class="btn-full">Exportar SVG</span><span class="btn-short">SVG</span> &#9662;</button>
       <div class="dropdown-menu">
-        <div class="hint">Em camadas, editável no Figma</div>
+        <div class="hint">SVG com texto vetorial quando possível, em camadas, editável no Figma. Efeitos e filtros podem sair como imagem.</div>
         <button onclick="exportCurrentSVG()">Este slide</button>
         <button onclick="exportAllSVG()">Todos os slides (.zip)</button>
       </div>
@@ -901,9 +904,14 @@
       Copie o prompt abaixo e cole numa conversa nova com qualquer IA (Claude, ChatGPT, etc).
       Converse até aprovar o roteiro do carrossel. No final, a IA vai gerar um bloco
       <code>carousel-import</code> — copie esse bloco e volte aqui em
-      <strong>Project &rarr; Importar texto&hellip;</strong> pra preencher os 10 slides
-      automaticamente.
+      <strong>Projeto &rarr; Importar texto&hellip;</strong> pra preencher os slides
+      automaticamente. Esta ferramenta não gera texto sozinha: a geração acontece na IA
+      externa que você escolher, aqui é só copiar e colar o prompt.
     </p>
+    <div class="field" style="margin:8px 0;">
+      <label>Quantidade de slides <span style="font-weight:400;color:var(--muted)">(o prompt e esta janela usam o mesmo número)</span></label>
+      <input type="number" id="aiSlideCount" min="2" max="20" step="1" value="9" style="width:90px;">
+    </div>
     <textarea id="aiPromptText" rows="14" readonly></textarea>
     <div class="import-modal-actions">
       <button class="btn small" id="aiPromptCancel">Fechar</button>
@@ -923,6 +931,14 @@
     <div class="row2" style="grid-template-columns:1fr auto;">
       <input type="text" id="urlImportInput" placeholder="https://exemplo.com/artigo" autocomplete="off" spellcheck="false">
       <button class="btn small primary" id="urlImportFetchBtn">Buscar conteúdo</button>
+    </div>
+    <div id="urlImportPrivacy" style="display:none;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;">
+      <strong>Antes de buscar, privacidade:</strong>
+      <p class="import-modal-hint" style="margin:6px 0;">O link que você colou será enviado ao serviço de terceiros <code>r.jina.ai</code>, que busca a página e devolve o texto. Nada além do link sai daqui, mas o serviço vê qual página você pediu. Não cole links privados ou com token.</p>
+      <div style="display:flex;gap:8px;">
+        <button class="btn small" id="urlImportPrivacyCancel">Cancelar</button>
+        <button class="btn small primary" id="urlImportPrivacyConfirm">Entendi, buscar</button>
+      </div>
     </div>
     <p class="import-modal-hint" id="urlImportStatus" style="display:none;margin-top:8px;"></p>
     <div id="urlImportResults" style="display:none;">
@@ -1033,7 +1049,7 @@ const FONTS = [
   { name:"Barlow", category:"sans", weights:[400,500,600,700,800] },
   { name:"Barlow Condensed", category:"display", weights:[400,500,600,700] },
 ];
-const FONT_CATEGORIES = { all:"All styles", sans:"Sans-serif", serif:"Serif", display:"Display", mono:"Monospace", handwriting:"Handwriting" };
+const FONT_CATEGORIES = { all:"All styles", custom:"Fontes suas", sans:"Sans-serif", serif:"Serif", display:"Display", mono:"Monospace", handwriting:"Handwriting" };
 const FALLBACK_BY_CATEGORY = { sans:"sans-serif", serif:"serif", display:"sans-serif", mono:"monospace", handwriting:"cursive" };
 function findFont(name){ return FONTS.find(f=>f.name===name) || FONTS[0]; }
 function fontsInCategory(cat){ return cat==="all" ? FONTS : FONTS.filter(f=>f.category===cat); }
@@ -1847,6 +1863,15 @@ function computeDeckScore(){
     cats.push({ key:"function", label:"Função do slide", pts:Math.min(10, fnPts), max:10 });
 
     let score = cats.reduce((sum,c)=>sum + c.pts, 0);
+    /* Recalibration 21/12: raw rubric saturated at 91-100 for any decent deck.
+       Piecewise map keeps hard caps, plain-good lands ~78-88, excellent 90+. */
+    if(!hardCap){
+      const raw = score;
+      score = raw<=70 ? raw*0.92
+        : raw<=90 ? 64.4 + (raw-70)*0.9
+        : raw<=97 ? 82.4 + (raw-90)*1.1
+        : 90.1 + (raw-97)*2.5;
+    }
     if(hardCap) score = Math.min(score, 59);
     score = Math.round(clamp(score, 0, 100));
     const sevRank = { alta:0, media:1, baixa:2 };
@@ -1921,7 +1946,7 @@ function scoreBodyHTML(){
     </div>`).join("")}
     ${allIssues.length > shown.length ? `<div class="empty-hint">+ ${allIssues.length-shown.length} apontamentos menores.</div>` : ""}
   </div>` : `<div class="empty-hint">Nenhum apontamento. O deck está dentro das guidelines.</div>`}
-  <div class="empty-hint" style="margin-top:6px;">Critérios: área segura e margem 20, hierarquia 20, contraste 15, alinhamento à grade 15, respiro 10, consistência 10, função do slide 10. Texto invisível, camada oculta ou contraste abaixo de 3:1 trava o slide abaixo de 60. O score mede conformidade com guidelines, não gosto.</div>`;
+  <div class="empty-hint" style="margin-top:6px;">Critérios: área segura e margem 20, hierarquia 20, contraste 15, alinhamento à grade 15, respiro 10, consistência 10, função do slide 10. Texto invisível, camada oculta ou contraste abaixo de 3:1 trava o slide abaixo de 60. Recalibrado em 21/12: deck bom e simples fica entre 78 e 88, 90+ é excelente de verdade. O score mede conformidade com guidelines, não gosto.</div>`;
 }
 function gridScorePanelHTML(){
   const p = gridPrefs;
@@ -3714,7 +3739,14 @@ function openAIPromptModal(){
   document.getElementById("projectDropdown").classList.remove("open");
   document.getElementById("aiPromptModalBackdrop").classList.add("open");
   document.getElementById("aiPromptModal").classList.add("open");
-  document.getElementById("aiPromptText").value = AI_PROMPT_TEXT;
+  refreshAIPromptText();
+}
+function refreshAIPromptText(){
+  const input = document.getElementById("aiSlideCount");
+  const n = Math.max(2, Math.min(20, parseInt(input && input.value, 10) || 9));
+  if(input) input.value = n;
+  const header = `Quantidade de slides desta pauta: ${n}. Monte exatamente ${n} slides (a estrutura de exemplo abaixo usa 9 como padrão; adapte funções e numeração para ${n}).\n\n`;
+  document.getElementById("aiPromptText").value = header + AI_PROMPT_TEXT;
 }
 function closeAIPromptModal(){
   document.getElementById("aiPromptModalBackdrop").classList.remove("open");
@@ -4006,7 +4038,18 @@ function cleanExtractedReaderText(raw){
   if(t.length > LIMIT) t = t.slice(0, LIMIT) + "\n\n[\u2026 texto truncado \u2014 edite acima se quiser encurtar ou manter mais]";
   return t;
 }
-async function fetchUrlContentForImport(){
+let _urlPrivacyConfirmedFor = "";
+function fetchUrlContentForImport(){
+  const url = normalizeUrlForImport(document.getElementById("urlImportInput").value);
+  if(!url){ showToast("Cole um link primeiro"); return; }
+  if(_urlPrivacyConfirmedFor !== url){
+    document.getElementById("urlImportPrivacy").style.display = "";
+    return;
+  }
+  document.getElementById("urlImportPrivacy").style.display = "none";
+  return doFetchUrlContentForImport();
+}
+async function doFetchUrlContentForImport(){
   const input = document.getElementById("urlImportInput");
   const status = document.getElementById("urlImportStatus");
   const results = document.getElementById("urlImportResults");
@@ -4755,6 +4798,8 @@ function paletteActions(){
   add("exp-reels-zip","Exportar","Revisar e baixar todos como Reels (.zip)","","reels story todos zip exportar",()=>exportAllReels());
   add("exp-svg-slide","Exportar","Exportar SVG deste slide","","svg figma vetor exportar",()=>exportCurrentSVG());
   add("exp-svg-zip","Exportar","Exportar SVG de todos (.zip)","","svg figma todos zip exportar",()=>exportAllSVG());
+  add("exp-pdf","Exportar","Exportar PDF (um slide por página)","","pdf exportar baixar",()=>exportAllPDF());
+  add("ui-lang","Interface","Alternar idioma PT/EN","","idioma language english portugues",()=>setLang(uiLang==="en"?"pt":"en"));
   add("exp-preview","Exportar","Pré-visualizar como Story","","preview story pre visualizacao",()=>{
     const btn = document.getElementById("storyPreviewBtn");
     if(btn) btn.click();
@@ -5274,7 +5319,14 @@ function renderSidebar(){
       <label>Body font</label>
       <select id="selBodyFont">${fontsInCategory(state.bodyCategory).map(f=>`<option value="${f.name}" ${f.name===state.bodyFont?"selected":""}>${f.name}</option>`).join("")}</select>
     </div>
-    ${rangeField("bodyWeightRange", "Body weight", 0, findFont(state.bodyFont).weights.length-1, 1, findFont(state.bodyFont).weights.indexOf(state.bodyWeight), state.bodyWeight)}`)}
+    ${rangeField("bodyWeightRange", "Body weight", 0, findFont(state.bodyFont).weights.length-1, 1, findFont(state.bodyFont).weights.indexOf(state.bodyWeight), state.bodyWeight)}
+    <div class="field" style="margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;">
+      <label>Fonte sua (.woff2, .woff, .ttf, .otf)</label>
+      <input type="file" id="customFontInput" accept=".woff2,.woff,.ttf,.otf,font/woff2,font/woff,font/ttf,font/otf" style="display:none">
+      <button type="button" class="btn small" id="customFontUploadBtn">Enviar fonte&hellip;</button>
+      <div id="customFontList" style="margin-top:6px;">${customFontsHTML()}</div>
+      <div class="empty-hint">A fonte fica salva só neste aparelho e entra nos seletores de título e texto. Use apenas fontes que você tem licença para usar.</div>
+    </div>`)}
     ${uiMode==="fast"?`<div class="empty-hint" style="margin-top:-2px;">Pick a Template above for fonts \u2014 here you just write the words.</div>`:``}
     <div class="field" style="margin-top:10px;border-top:1px dashed var(--line);padding-top:12px;">
       <label>Kicker / label <span style="font-weight:400;color:var(--muted)">(optional, sits above the headline)</span></label>
@@ -5653,6 +5705,13 @@ function renderSidebar(){
     state.activeTemplate = null;
     renderAll();
   };
+  const cfBtn = document.getElementById("customFontUploadBtn");
+  if(cfBtn){
+    const cfInput = document.getElementById("customFontInput");
+    cfBtn.onclick = ()=>cfInput.click();
+    cfInput.onchange = ()=>{ if(cfInput.files[0]) uploadCustomFont(cfInput.files[0]); cfInput.value=""; };
+    document.querySelectorAll("[data-remove-font]").forEach(b=>{ b.onclick = ()=>removeCustomFont(b.dataset.removeFont); });
+  }
   document.getElementById("selHeadFont").onchange = e=>{
     state.headFont=e.target.value;
     const f=findFont(state.headFont);
@@ -7548,6 +7607,7 @@ async function exportCurrentReels(){ await openExportReview("reels-single", stat
 async function exportAllReels(){ await openExportReview("reels-zip"); }
 async function exportAllPNG(){ await openExportReview("zip"); }
 async function exportAllPNGSeparate(){ await openExportReview("separate"); }
+async function exportAllPDF(){ await openExportReview("pdf"); }
 
 
 /* ===================== CONFIANÇA DE PRODUÇÃO: REVISÃO PRÉ-EXPORT =====================
@@ -7838,8 +7898,11 @@ function renderExportReview(){
   const aspLabel = rv.reels ? "Reels 9:16" : ASPECTS[state.aspect].label;
   const totals = exportReviewTotals();
   const isSingle = rv.onlyIdx!=null;
+  const fmtLabel = rv.mode==="pdf" ? "PDF" : rv.mode==="svg" ? "SVG" : "PNG";
   const primaryLabel = rv.busy ? "Renderizando arquivos…"
     : totals.blocks ? "Corrija os bloqueios para baixar"
+    : rv.mode==="pdf" ? (totals.warns ? "Baixar mesmo assim (.pdf)" : "Baixar PDF")
+    : rv.mode==="svg" ? (isSingle ? (totals.warns ? "Baixar mesmo assim (SVG)" : "Baixar SVG") : (totals.warns ? "Baixar mesmo assim (.zip)" : "Baixar ZIP de SVG"))
     : isSingle ? (totals.warns ? "Baixar mesmo assim (PNG)" : "Baixar PNG")
     : rv.mode==="separate" ? (totals.warns ? "Baixar mesmo assim, um por um" : "Baixar um por um")
     : (totals.warns ? "Baixar mesmo assim (.zip)" : "Baixar ZIP");
@@ -7853,7 +7916,7 @@ function renderExportReview(){
   const fontIssuesHTML = (rv.fontIssues||[]).map(x=>
     `<button type="button" class="export-issue warn" data-goto-slide=""><span>Aviso</span>${escapeXML(x.text)}</button>`).join("");
   const thumbs = rv.items.map(it=>{
-    const name = slideFileName(it.idx, "png", rv.reels);
+    const name = slideFileName(it.idx, rv.mode==="svg"?"svg":"png", rv.reels);
     const badge = it.issues.some(x=>x.level==="block") ? `<span class="export-thumb-badge block">bloqueio</span>`
       : it.issues.length ? `<span class="export-thumb-badge warn">${it.issues.length} aviso(s)</span>`
       : `<span class="export-thumb-badge ok">ok</span>`;
@@ -7888,7 +7951,7 @@ function renderExportReview(){
           <button type="button" data-export-scale="2" class="${rv.scale===2?"active":""}">2x · ${exportDims(rv.reels,2).w}×${exportDims(rv.reels,2).h}</button>
         </div>
       </div>
-      <p class="export-review-meta">${escapeXML(aspLabel)} · ${dims.w}×${dims.h} px · escala ${rv.scale}x · ${rv.items.length||state.slides.length} slide(s)${isSingle?"":` · arquivo <strong>${escapeXML(zipFileName(rv.reels))}</strong>`}</p>
+      <p class="export-review-meta">${escapeXML(aspLabel)} · ${rv.mode==="pdf"?"PDF com imagens em alta resolução, um slide por página":rv.mode==="svg"?"SVG com texto vetorial quando possível":`${dims.w}×${dims.h} px · escala ${rv.scale}x`} · ${rv.items.length||state.slides.length} slide(s)${isSingle?"":` · arquivo <strong>${escapeXML(rv.mode==="pdf"?pautaSlug()+".pdf":rv.mode==="svg"?pautaSlug()+"-svg.zip":zipFileName(rv.reels))}</strong>`}</p>
     </div>
     ${scaleWarn}
     <p class="export-review-summary ${totals.blocks?"has-block":totals.warns?"has-warn":"is-ok"}">${escapeXML(summary)}</p>
@@ -7923,7 +7986,7 @@ function wireExportReview(){
       if(el) el.textContent = slideFileName(idx, "png", rv.reels);
     });
     const meta = document.querySelector(".export-review-meta strong");
-    if(meta) meta.textContent = zipFileName(rv.reels);
+    if(meta) meta.textContent = rv.mode==="pdf"?pautaSlug()+".pdf":rv.mode==="svg"?pautaSlug()+"-svg.zip":zipFileName(rv.reels);
   };
   document.querySelectorAll("[data-export-scale]").forEach(btn=>{
     btn.onclick = async ()=>{
@@ -7956,15 +8019,23 @@ function wireExportReview(){
     lb.onclick = e=>{ if(e.target===lb) lb.hidden = true; };
   }
   document.querySelectorAll("[data-download-slide]").forEach(btn=>{
-    btn.onclick = ()=>{
+    btn.onclick = async ()=>{
       const it = rv.items.find(x=>x.idx===+btn.dataset.downloadSlide);
-      if(it && it.blob) saveBlob(it.blob, slideFileName(it.idx, "png", rv.reels));
+      if(!it) return;
+      if(rv.mode==="svg"){
+        const svg = await buildSlideSVG(state.slides[it.idx], it.idx);
+        saveBlob(new Blob([svg],{type:"image/svg+xml"}), slideFileName(it.idx,"svg",false));
+      } else if(it.blob) saveBlob(it.blob, slideFileName(it.idx, "png", rv.reels));
     };
   });
   const sep = $("exportReviewSeparate");
   if(sep) sep.onclick = ()=>downloadExportSeparate();
   $("exportReviewDownload").onclick = async ()=>{
-    if(rv.onlyIdx!=null){
+    if(rv.mode==="pdf"){
+      await downloadExportPDF();
+    } else if(rv.mode==="svg"){
+      await downloadExportSVG();
+    } else if(rv.onlyIdx!=null){
       const it = rv.items[0];
       if(it && it.blob) saveBlob(it.blob, slideFileName(it.idx, "png", rv.reels));
     } else if(rv.mode==="separate"){
@@ -8270,24 +8341,205 @@ async function buildSlideSVG(s, idx){
     if(headDataUrl) fontFaceCSS += `@font-face{font-family:"${fp.headName}";font-weight:${state.headWeight};src:url(${headDataUrl}) format("woff2");}`;
     if(bodyDataUrl && fp.bodyName!==fp.headName) fontFaceCSS += `@font-face{font-family:"${fp.bodyName}";font-weight:${state.bodyWeight};src:url(${bodyDataUrl}) format("woff2");}`;
   }catch(e){}
+  [state.headFont, state.bodyFont].forEach(n=>{
+    const rec = (typeof customFonts!=="undefined") ? customFonts.get(n) : null;
+    if(rec && !fontFaceCSS.includes(`font-family:"${n}"`))
+      fontFaceCSS += `@font-face{font-family:"${n}";src:url(${rec.dataUrl}) format("${rec.format==="ttf"?"truetype":rec.format==="otf"?"opentype":rec.format}");}`;
+  });
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${fontFaceCSS?`<style>${fontFaceCSS}</style>`:""}${defs}</defs>${body}</svg>`;
 }
 
-async function exportCurrentSVG(){
-  const svg = await buildSlideSVG(state.slides[state.active], state.active);
-  saveBlob(new Blob([svg], {type:"image/svg+xml"}), slideFileName(state.active, "svg", false));
-}
-async function exportAllSVG(){
+async function exportCurrentSVG(){ await openExportReview("svg", state.active); }
+async function exportAllSVG(){ await openExportReview("svg"); }
+
+
+/* ================= EXPORT E ACABAMENTO (21/12) ================= */
+/* PDF: embedded writer, JPEG page images at chosen scale. Honestly raster. */
+async function downloadExportPDF(){
+  const rv = exportReview; if(!rv) return;
   try{
-    const files = [];
-    for(let i=0;i<state.slides.length;i++){
-      files.push({name:slideFileName(i,"svg",false), blob:new Blob([await buildSlideSVG(state.slides[i], i)], {type:"image/svg+xml"})});
+    const pages = [];
+    for(const it of rv.items){
+      if(!it.canvas) continue;
+      const dataUrl = it.canvas.toDataURL("image/jpeg", 0.92);
+      const bin = atob(dataUrl.split(",")[1]);
+      const bytes = new Uint8Array(bin.length);
+      for(let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+      pages.push({ bytes, w:it.canvas.width, h:it.canvas.height });
     }
-    saveBlob(await makeZipBlob(files), `${pautaSlug()}-svg.zip`);
-  }catch(e){
-    showToast("Não consegui gerar o ZIP de SVG. Tente exportar slide a slide.");
+    if(!pages.length) throw new Error("sem páginas");
+    saveBlob(buildPDFBlob(pages), pautaSlug()+".pdf");
+    showToast(`PDF gerado: ${pages.length} página(s), imagens em alta resolução.`);
+  }catch(e){ showToast("Não consegui gerar o PDF. Tente baixar o ZIP de PNG."); }
+}
+function buildPDFBlob(pages){
+  const enc = new TextEncoder();
+  const chunks = []; let offset = 0; const offsets = [];
+  const push = (data)=>{ const b = typeof data==="string" ? enc.encode(data) : data; chunks.push(b); offset += b.length; };
+  const obj = (n, body)=>{ offsets[n] = offset; push(`${n} 0 obj\n`); if(typeof body==="function") body(); else push(body); push("\nendobj\n"); };
+  push("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+  const pageObjNums = pages.map((_,i)=>4+i*3);
+  obj(1, "<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2, `<< /Type /Pages /Kids [${pageObjNums.map(n=>n+" 0 R").join(" ")}] /Count ${pages.length} >>`);
+  obj(3, "<< /Producer (Carousel Studio) >>");
+  pages.forEach((pg,i)=>{
+    const pageNum = 4+i*3, contentNum = pageNum+1, imgNum = pageNum+2;
+    const pw = 1080, ph = Math.round(1080*pg.h/pg.w);
+    obj(pageNum, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im${i} ${imgNum} 0 R >> >> /Contents ${contentNum} 0 R >>`);
+    const stream = `q ${pw} 0 0 ${ph} 0 0 cm /Im${i} Do Q`;
+    obj(contentNum, `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`);
+    obj(imgNum, ()=>{
+      push(`<< /Type /XObject /Subtype /Image /Width ${pg.w} /Height ${pg.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${pg.bytes.length} >>\nstream\n`);
+      push(pg.bytes); push("\nendstream");
+    });
+  });
+  const xrefPos = offset; const total = 4+pages.length*3;
+  push(`xref\n0 ${total}\n0000000000 65535 f \n`);
+  for(let n=1;n<total;n++) push(String(offsets[n]).padStart(10,"0")+" 00000 n \n");
+  push(`trailer\n<< /Size ${total} /Root 1 0 R /Info 3 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+  return new Blob(chunks, {type:"application/pdf"});
+}
+async function downloadExportSVG(){
+  const rv = exportReview; if(!rv) return;
+  try{
+    if(rv.onlyIdx!=null){
+      const svg = await buildSlideSVG(state.slides[rv.onlyIdx], rv.onlyIdx);
+      saveBlob(new Blob([svg],{type:"image/svg+xml"}), slideFileName(rv.onlyIdx,"svg",false));
+      return;
+    }
+    const files = [];
+    for(const it of rv.items)
+      files.push({name:slideFileName(it.idx,"svg",false), blob:new Blob([await buildSlideSVG(state.slides[it.idx], it.idx)],{type:"image/svg+xml"})});
+    saveBlob(await makeZipBlob(files), pautaSlug()+"-svg.zip");
+  }catch(e){ showToast("Não consegui gerar o SVG. Tente slide a slide."); }
+}
+
+/* ---------- custom fonts (IndexedDB, this device) ---------- */
+const customFonts = new Map(); /* name -> {name, dataUrl, format} */
+function customFontsHTML(){
+  if(!customFonts.size) return `<div class="empty-hint">Nenhuma fonte sua ainda.</div>`;
+  return [...customFonts.keys()].map(n=>
+    `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 0;">
+       <span style="font-family:'${n.replace(/'/g,"")}';">${escapeXML(n)}</span>
+       <button type="button" class="btn small" data-remove-font="${escAttr(n)}">Remover</button>
+     </div>`).join("");
+}
+function customFontDB(){
+  return new Promise((resolve,reject)=>{
+    if(!window.indexedDB){ reject(new Error("IndexedDB indisponível")); return; }
+    const req = indexedDB.open("carousel-custom-fonts", 1);
+    req.onupgradeneeded = ()=>{ if(!req.result.objectStoreNames.contains("fonts")) req.result.createObjectStore("fonts",{keyPath:"name"}); };
+    req.onsuccess = ()=>resolve(req.result);
+    req.onerror = ()=>reject(req.error);
+  });
+}
+async function customFontStore(mode){
+  const db = await customFontDB();
+  return db.transaction("fonts", mode).objectStore("fonts");
+}
+function registerCustomFont(rec){
+  customFonts.set(rec.name, rec);
+  if(!FONTS.some(f=>f.name===rec.name))
+    FONTS.push({ name:rec.name, category:"custom", weights:[400,500,600,700,800] });
+  const face = new FontFace(rec.name, `url(${rec.dataUrl})`);
+  return face.load().then(loaded=>{ document.fonts.add(loaded); });
+}
+async function loadCustomFonts(){
+  try{
+    const store = await customFontStore("readonly");
+    const all = await new Promise((res,rej)=>{ const r=store.getAll(); r.onsuccess=()=>res(r.result||[]); r.onerror=()=>rej(r.error); });
+    for(const rec of all){ try{ await registerCustomFont(rec); }catch(e){} }
+    if(all.length && typeof renderSidebar==="function") renderSidebar();
+  }catch(e){}
+}
+async function uploadCustomFont(file){
+  const ext = (file.name.split(".").pop()||"").toLowerCase();
+  if(!["woff2","woff","ttf","otf"].includes(ext)){
+    showToast("Arquivo inválido: envie .woff2, .woff, .ttf ou .otf."); return;
   }
+  if(file.size > 8*1024*1024){ showToast("Fonte muito grande (máx. 8 MB)."); return; }
+  const name = file.name.replace(/\.[^.]+$/,"").replace(/[-_]+/g," ").trim() || "Fonte sua";
+  try{
+    const dataUrl = await new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(file); });
+    const rec = { name, dataUrl, format:ext };
+    await registerCustomFont(rec); /* throws if the file is not a real font */
+    try{ const store = await customFontStore("readwrite"); store.put(rec); }catch(e){}
+    state.headFont = name; state.headCategory = "custom";
+    showToast(`Fonte "${name}" adicionada e aplicada ao título.`);
+    renderAll();
+  }catch(e){
+    customFonts.delete(name);
+    showToast("Não consegui ler essa fonte. Confira se o arquivo é uma fonte válida.");
+  }
+}
+async function removeCustomFont(name){
+  customFonts.delete(name);
+  const i = FONTS.findIndex(f=>f.name===name && f.category==="custom");
+  if(i>=0) FONTS.splice(i,1);
+  try{ const store = await customFontStore("readwrite"); store.delete(name); }catch(e){}
+  if(state.headFont===name){ state.headFont = "Inter"; state.headCategory = "sans"; }
+  if(state.bodyFont===name){ state.bodyFont = "Inter"; state.bodyCategory = "sans"; }
+  showToast(`Fonte "${name}" removida deste aparelho.`);
+  renderAll();
+}
+
+/* ---------- PT/EN chrome ---------- */
+const LANG_KEY = "carousel-lang";
+let uiLang = "pt";
+try{ uiLang = localStorage.getItem(LANG_KEY)==="en" ? "en" : "pt"; }catch(e){}
+const I18N_EN = {
+  "Simples":"Simple","Avançado":"Advanced","Buscar":"Search","Prévia":"Preview","Projeto":"Project",
+  "Biblioteca local neste aparelho, sem conta":"Local library on this device, no account",
+  "Biblioteca de projetos…":"Project library…","Salvar atual na biblioteca":"Save current to library",
+  "Duplicar pauta atual":"Duplicate current deck","Histórico de versões…":"Version history…",
+  "Arquivo .json é o backup fora do aparelho":".json file is the off-device backup",
+  "Salvar projeto (.json)":"Save project (.json)","Abrir projeto…":"Open project…",
+  "Importar texto…":"Import text…","Gerar texto com IA…":"Generate text with AI…","Importar de um link…":"Import from a link…",
+  "Baixar PNG":"Download PNG","Revisão com checklist antes de baixar · 1080 px de largura (1x) ou 2160 px (2x)":"Review with checklist before downloading · 1080 px wide (1x) or 2160 px (2x)",
+  "Este slide":"This slide","Todos os slides, um por um":"All slides, one by one","Todos os slides (.zip)":"All slides (.zip)",
+  "Formato Reels (9:16, fundo estendido)":"Reels format (9:16, extended background)",
+  "Este slide como Reels":"This slide as Reels","Todos como Reels (.zip)":"All as Reels (.zip)",
+  "PDF com imagens em alta resolução, um slide por página":"PDF with high-resolution images, one slide per page",
+  "Todos os slides (.pdf)":"All slides (.pdf)","Exportar SVG":"Export SVG",
+  "SVG com texto vetorial quando possível, em camadas, editável no Figma. Efeitos e filtros podem sair como imagem.":"SVG with vector text where possible, layered, editable in Figma. Effects and filters may come out as images.",
+  "Todos os slides (.zip)":"All slides (.zip)","Atalhos de teclado":"Keyboard shortcuts","No editor":"In the editor",
+  "Desfazer":"Undo","Refazer":"Redo","Buscar ação":"Find action","Criar":"Create","Estilo":"Style","Efeitos":"Effects",
+  "Importar texto":"Import text","Cancelar":"Cancel","Importar":"Import","Adicionar várias fotos":"Add multiple photos",
+  "Gerar texto com IA":"Generate text with AI","Fechar":"Close","Copiar prompt":"Copy prompt",
+  "Importar de um link":"Import from a link","Buscar conteúdo":"Fetch content",
+  "Usar imagens selecionadas":"Use selected images","Copiar prompt de IA com este texto":"Copy AI prompt with this text",
+  "Revisão antes de baixar":"Review before downloading","Nome da pauta":"Deck name","Escala":"Scale",
+  "Voltar e ajustar":"Back and adjust","Baixar ZIP":"Download ZIP","Baixar PDF":"Download PDF","Baixar slide":"Download slide","Ajustar":"Adjust",
+  "Biblioteca de projetos":"Project library","Histórico":"History","Biblioteca":"Library",
+  "Autosave local ativo":"Local autosave on","Layout":"Layout","Text":"Text","Templates":"Templates",
+  "Aplicar layout ao deck":"Apply layout to deck","Aplicar aos slides com foto":"Apply to slides with photo",
+  "Fonte sua (.woff2, .woff, .ttf, .otf)":"Your font (.woff2, .woff, .ttf, .otf)","Enviar fonte…":"Upload font…","Remover":"Remove"
+};
+const I18N_PT = Object.fromEntries(Object.entries(I18N_EN).map(([k,v])=>[v,k]));
+let _i18nApplying = false;
+function applyLang(){
+  _i18nApplying = true;
+  const dict = uiLang==="en" ? I18N_EN : I18N_PT;
+  const roots = [".topbar",".deckbar",".sidebar",".import-modal",".export-review-sheet","#libraryModal"].join(",");
+  document.querySelectorAll(roots).forEach(root=>{
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = []; while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(n=>{
+      const trimmed = n.nodeValue.trim();
+      if(dict[trimmed] && dict[trimmed]!==trimmed) n.nodeValue = n.nodeValue.replace(trimmed, dict[trimmed]);
+    });
+  });
+  const btn = document.getElementById("langToggleBtn");
+  const lbl = uiLang==="en" ? "EN | PT" : "PT | EN"; if(btn && btn.textContent!==lbl) btn.textContent = lbl;
+  document.documentElement.lang = uiLang==="en" ? "en" : "pt-BR";
+  _i18nApplying = false;
+}
+function setLang(lang){
+  uiLang = lang==="en" ? "en" : "pt";
+  try{ localStorage.setItem(LANG_KEY, uiLang); }catch(e){}
+  applyLang();
+  showToast(uiLang==="en" ? "Interface in English. Deck copy unchanged." : "Interface em português. O texto do deck não muda.");
 }
 
 /* ============================= INIT ============================= */
@@ -9169,9 +9421,27 @@ document.addEventListener("keydown", e=>{
   if(e.key === "Escape" && document.getElementById("libraryModal").classList.contains("open")) closeLibraryModal();
 });
 initLibrary();
-
+loadCustomFonts();
+document.getElementById("langToggleBtn").onclick = ()=>setLang(uiLang==="en" ? "pt" : "en");
+applyLang();
+let _i18nTimer = null;
+new MutationObserver(()=>{
+  if(_i18nApplying || uiLang!=="en" || _i18nTimer) return;
+  _i18nTimer = setTimeout(()=>{ _i18nTimer = null; applyLang(); }, 250);
+}).observe(document.body, {childList:true, subtree:true});
+const aiCountEl = document.getElementById("aiSlideCount");
+if(aiCountEl) aiCountEl.onchange = refreshAIPromptText;
+document.getElementById("urlImportPrivacyConfirm").onclick = ()=>{
+  _urlPrivacyConfirmedFor = normalizeUrlForImport(document.getElementById("urlImportInput").value) || "";
+  fetchUrlContentForImport();
+};
+document.getElementById("urlImportPrivacyCancel").onclick = ()=>{
+  document.getElementById("urlImportPrivacy").style.display = "none";
+  showToast("Busca cancelada. Nada foi enviado.");
+};
 
 renderAll();
+applyLang();
 // Resuming a genuinely saved session and the "this is just an example" first-visit notice
 // are mutually exclusive \u2014 a returning person with real autosaved work should never be
 // told they're looking at a demo.
