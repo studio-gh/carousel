@@ -698,6 +698,66 @@
   .story-tap-left, .story-tap-right{ position:absolute; top:0; bottom:0; z-index:1; cursor:pointer; }
   .story-tap-left{ left:0; width:30%; }
   .story-tap-right{ right:0; width:70%; }
+
+  /* Revisão pré-export (confiança de produção) */
+  .export-review-backdrop{display:none; position:fixed; inset:0; background:rgba(44,44,44,.5); z-index:250;}
+  .export-review-backdrop.open{display:block;}
+  .export-review-modal{display:none; position:fixed; inset:0; z-index:251; overflow-y:auto; padding:20px 16px 32px; font-family:"Inter",sans-serif; color:var(--ink);}
+  .export-review-modal.open{display:block;}
+  .export-review-sheet{max-width:1060px; margin:0 auto; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px; box-shadow:0 18px 50px rgba(44,44,44,.25);}
+  .export-review-head{display:flex; align-items:flex-start; justify-content:space-between; gap:14px;}
+  .export-review-head h3{margin:0; font-size:17px; font-weight:600;}
+  .export-review-sub{margin:4px 0 0; font-size:12.5px; color:var(--muted); line-height:1.5; max-width:640px;}
+  .export-review-controls{display:flex; align-items:flex-end; gap:16px; flex-wrap:wrap; margin:14px 0 6px; padding:12px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .export-review-field{display:flex; flex-direction:column; gap:5px; font-size:12px; font-weight:600; color:var(--muted);}
+  .export-review-field input{min-width:min(320px,72vw);}
+  .export-scale-seg button{padding:8px 12px; white-space:nowrap;}
+  .export-review-meta{margin:0; font-size:12.5px; color:var(--muted); line-height:1.5;}
+  .export-review-warn{font-size:12.5px; color:#8A5A00; background:rgba(255,173,42,.14); border:1px solid rgba(255,173,42,.5); border-radius:8px; padding:8px 10px; line-height:1.45;}
+  .export-review-summary{font-size:13px; font-weight:600; border-radius:9px; padding:10px 12px; line-height:1.5; background:var(--surface); border:1px solid var(--line);}
+  .export-review-summary.is-ok{border-left:4px solid #2E7D4F;}
+  .export-review-summary.has-warn{border-left:4px solid var(--accent-ui);}
+  .export-review-summary.has-block{border-left:4px solid #C2452D;}
+  .export-review-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:14px; margin-top:14px;}
+  .export-thumb{margin:0; display:flex; flex-direction:column; gap:7px;}
+  .export-thumb-img{border:1px solid var(--line); border-radius:10px; overflow:hidden; padding:0; background:var(--surface); cursor:zoom-in; display:block; width:100%;}
+  .export-thumb-img img{display:block; width:100%; height:auto;}
+  .export-thumb-broken{display:flex; align-items:center; justify-content:center; min-height:160px; color:#C2452D; font-weight:700; font-size:13px;}
+  .export-thumb figcaption{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:11.5px;}
+  .export-thumb-name{font-family:"IBM Plex Mono",monospace; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .export-thumb-badge{flex-shrink:0; font-weight:700; padding:2px 8px; border-radius:99px; border:1px solid var(--line); background:var(--surface);}
+  .export-thumb-badge.ok{color:#2E7D4F;} .export-thumb-badge.warn{color:#B07D1E;} .export-thumb-badge.block{color:#C2452D;}
+  .export-thumb-actions{display:flex; gap:6px;}
+  .export-thumb-actions .btn{flex:1; justify-content:center;}
+  .export-issues{display:flex; flex-direction:column; gap:6px; margin-top:16px;}
+  .export-issue{display:flex; align-items:flex-start; gap:10px; text-align:left; font-family:"Inter",sans-serif; font-size:12.5px; line-height:1.45; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--accent-ui); border-radius:8px; padding:9px 11px; cursor:pointer; width:100%;}
+  .export-issue.block{border-left-color:#C2452D;}
+  .export-issue span{flex-shrink:0; font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); margin-top:1px;}
+  .export-review-actions{display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap; margin-top:18px;}
+  .export-review-loading{color:var(--muted); font-size:13px;}
+  .export-lightbox{position:fixed; inset:0; z-index:260; background:rgba(20,18,14,.92); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:24px;}
+  .export-lightbox[hidden]{display:none;}
+  .export-lightbox img{max-width:min(94vw,720px); max-height:82vh; border-radius:8px; box-shadow:0 20px 60px rgba(0,0,0,.5);}
+  .export-lightbox p{color:#fff; font-family:"IBM Plex Mono",monospace; font-size:12px; margin:0;}
+  .export-lightbox-close{position:absolute; top:14px; right:18px; background:none; border:none; color:#fff; font-size:32px; line-height:1; cursor:pointer;}
+  /* Overflow horizontal mobile: topbar e deckbar quebram em vez de estourar */
+  html,body{max-width:100%; overflow-x:hidden;}
+  .topbar{flex-wrap:wrap; row-gap:8px;}
+  .topbar-actions{flex-wrap:wrap; justify-content:flex-end; min-width:0;}
+  .deckbar{max-width:100%;}
+  .deckbar-group{min-width:0; flex-wrap:wrap;}
+  @media (max-width: 820px){
+    .topbar{padding:9px 10px;}
+    .brand{font-size:14px;}
+    .topbar-actions{gap:6px; width:100%; justify-content:flex-start;}
+    .deckbar{gap:10px; padding:8px 10px;}
+    .deckbar select{min-width:118px;}
+    .export-review-modal{padding:10px 8px 24px;}
+    .export-review-sheet{padding:14px 12px; border-radius:14px;}
+    .export-review-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr)); gap:10px;}
+    .export-review-actions .btn{flex:1; justify-content:center; min-height:44px;}
+    .export-review-controls{gap:10px;}
+  }
 </style>
 </head>
 <body>
@@ -731,13 +791,13 @@
         <div class="shortcut-row"><span>Fechar pré-visualização</span><kbd>Esc</kbd></div>
       </div>
     </div>
-    <button class="btn small" id="storyPreviewBtn" title="Preview as a Story (auto-advancing)" aria-label="Story preview">&#9654; <span class="btn-full">Preview</span></button>
+    <button class="btn small" id="storyPreviewBtn" title="Pré-visualizar como Story" aria-label="Pré-visualizar como Story">&#9654; <span class="btn-full">Prévia</span></button>
     <div class="dropdown" id="projectDropdown">
-      <button class="btn" onclick="toggleDropdown('projectDropdown')">&#128190; <span class="btn-full">Project</span><span class="btn-short">Proj</span> &#9662;</button>
+      <button class="btn" onclick="toggleDropdown('projectDropdown')">&#128190; <span class="btn-full">Projeto</span><span class="btn-short">Proj</span> &#9662;</button>
       <div class="dropdown-menu">
-        <div class="hint">Save your work as a file, or pick up an old one</div>
-        <button onclick="saveProjectToFile()">Save project (.json)</button>
-        <button onclick="document.getElementById('loadProjectInput').click()">Load project&hellip;</button>
+        <div class="hint">Salve o trabalho num arquivo ou retome um antigo</div>
+        <button onclick="saveProjectToFile()">Salvar projeto (.json)</button>
+        <button onclick="document.getElementById('loadProjectInput').click()">Abrir projeto&hellip;</button>
         <button onclick="openImportModal()">Importar texto&hellip;</button>
         <button onclick="openAIPromptModal()">&#10024; Gerar texto com IA&hellip;</button>
         <button onclick="openUrlImportModal()">&#128279; Importar de um link&hellip;</button>
@@ -745,23 +805,23 @@
     </div>
     <input type="file" accept="application/json,.json" id="loadProjectInput" style="display:none">
     <div class="dropdown" id="pngDropdown">
-      <button class="btn primary" onclick="toggleDropdown('pngDropdown')">&#11015;&#65039; <span class="btn-full">Download PNG</span><span class="btn-short">PNG</span> &#9662;</button>
+      <button class="btn primary" onclick="toggleDropdown('pngDropdown')">&#11015;&#65039; <span class="btn-full">Baixar PNG</span><span class="btn-short">PNG</span> &#9662;</button>
       <div class="dropdown-menu">
-        <div class="hint">Flat images</div>
-        <button onclick="exportCurrentPNG()">This slide</button>
-        <button onclick="exportAllPNGSeparate()">All slides (one by one)</button>
-        <button onclick="exportAllPNG()">All slides (.zip)</button>
-        <div class="hint" style="margin-top:8px;">Reels format (9:16, extended background)</div>
-        <button onclick="exportCurrentReels()">This slide as Reels</button>
-        <button onclick="exportAllReels()">All slides as Reels (.zip)</button>
+        <div class="hint">Revisão com checklist antes de baixar · 1080 px de largura (1x) ou 2160 px (2x)</div>
+        <button onclick="exportCurrentPNG()">Este slide</button>
+        <button onclick="exportAllPNGSeparate()">Todos os slides, um por um</button>
+        <button onclick="exportAllPNG()">Todos os slides (.zip)</button>
+        <div class="hint" style="margin-top:8px;">Formato Reels (9:16, fundo estendido)</div>
+        <button onclick="exportCurrentReels()">Este slide como Reels</button>
+        <button onclick="exportAllReels()">Todos como Reels (.zip)</button>
       </div>
     </div>
     <div class="dropdown" id="svgDropdown">
-      <button class="btn" onclick="toggleDropdown('svgDropdown')"><span class="btn-full">Export SVG</span><span class="btn-short">SVG</span> &#9662;</button>
+      <button class="btn" onclick="toggleDropdown('svgDropdown')"><span class="btn-full">Exportar SVG</span><span class="btn-short">SVG</span> &#9662;</button>
       <div class="dropdown-menu">
-        <div class="hint">Layered, editable in Figma</div>
-        <button onclick="exportCurrentSVG()">This slide</button>
-        <button onclick="exportAllSVG()">All slides (.zip)</button>
+        <div class="hint">Em camadas, editável no Figma</div>
+        <button onclick="exportCurrentSVG()">Este slide</button>
+        <button onclick="exportAllSVG()">Todos os slides (.zip)</button>
       </div>
     </div>
   </div>
@@ -882,6 +942,8 @@
       <div class="palette-foot"><span>Setas para navegar</span><span>Enter para executar</span><span>Esc para fechar</span></div>
     </div>
   </div>
+  <div class="export-review-backdrop" id="exportReviewBackdrop"></div>
+  <div class="export-review-modal" id="exportReviewModal" role="dialog" aria-modal="true" aria-labelledby="exportReviewTitle"></div>
   <button class="sidebar-close-btn sidebar-close-btn-left" id="sidebarCloseBtn" aria-label="Close editing panel">&#10005;</button>
   <button class="sidebar-close-btn sidebar-close-btn-right" id="sidebarCloseBtnRight" aria-label="Close style panel">&#10005;</button>
   <div class="sidebar sidebar-left" id="sidebarLeft"></div>
@@ -1125,6 +1187,7 @@ const state = {
   activeTemplate: null,
   activeLook: null,
   slides: defaultSlides(), active: 0,
+  projectName: "",
 };
 
 /* ============================= EDITING MODE (Simples vs Avançado) ============================= */
@@ -2278,13 +2341,12 @@ function saveBlob(blob, filename){
   a.href = url; a.download = filename;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(url), 2000);
-  showToast("Downloaded " + filename);
+  showToast("Baixado: " + filename);
 }
 function saveProjectToFile(){
   const payload = { app:"carousel-studio", fileVersion:1, savedAt:new Date().toISOString(), state:snapshotState() };
   const blob = new Blob([JSON.stringify(payload)], {type:"application/json"});
-  const stamp = new Date().toISOString().slice(0,10);
-  saveBlob(blob, `carousel-project-${stamp}.json`);
+  saveBlob(blob, `${slugifyPauta(defaultPautaName())}.json`);
 }
 async function loadProjectFromFile(file){
   if(!file) return;
@@ -4192,8 +4254,8 @@ function textSizes(W, s){
   // headSizePx/bodySizePx are optional per-slide numeric overrides (in px, at the
   // canvas's base width). If unset, fall back to the deck-wide S/M/L multiplier, scaled
   // down automatically for longer headlines (see estimateHeadlineLengthFactor above).
-  const headBase = (s.headSizePx!=null && s.headSizePx>0) ? s.headSizePx : W*0.086*SIZE_MULT[state.size]*estimateHeadlineLengthFactor(s.heading);
-  const bodyBase = (s.bodySizePx!=null && s.bodySizePx>0) ? s.bodySizePx : W*0.036*SIZE_MULT[state.size];
+  const headBase = (s.headSizePx!=null && s.headSizePx>0) ? s.headSizePx*offScale(W) : W*0.086*SIZE_MULT[state.size]*estimateHeadlineLengthFactor(s.heading);
+  const bodyBase = (s.bodySizePx!=null && s.bodySizePx>0) ? s.bodySizePx*offScale(W) : W*0.036*SIZE_MULT[state.size];
   const ht = s.tscale||1;
   // When the body text is detached into its own box, it auto-shrinks independently
   // (its own box may be a different size than the headline's), so it needs its own scale.
@@ -4646,11 +4708,11 @@ function paletteActions(){
   add("efeito-assinatura","Efeitos","Assinatura do slide","","assinatura signature cantos",()=>paletteGoSection("signature"));
   add("efeito-safe","Efeitos","Safe zones","","safe zones area segura guias",()=>paletteGoSection("safezones"));
   // Exportar
-  add("exp-png-slide","Exportar","Baixar PNG deste slide","","exportar png slide baixar download",()=>exportCurrentPNG());
-  add("exp-png-zip","Exportar","Baixar PNG de todos os slides (.zip)","","exportar png todos zip baixar",()=>exportAllPNG());
-  add("exp-png-sep","Exportar","Baixar PNG de todos, um por um","","exportar png todos separados baixar",()=>exportAllPNGSeparate());
-  add("exp-reels-slide","Exportar","Baixar este slide como Reels 9:16","","reels story png vertical exportar",()=>exportCurrentReels());
-  add("exp-reels-zip","Exportar","Baixar todos como Reels (.zip)","","reels story todos zip exportar",()=>exportAllReels());
+  add("exp-png-slide","Exportar","Revisar e baixar PNG deste slide","","exportar png slide baixar download",()=>exportCurrentPNG());
+  add("exp-png-zip","Exportar","Revisar e baixar PNG de todos (.zip)","","exportar png todos zip baixar",()=>exportAllPNG());
+  add("exp-png-sep","Exportar","Revisar e baixar PNG de todos, um por um","","exportar png todos separados baixar",()=>exportAllPNGSeparate());
+  add("exp-reels-slide","Exportar","Revisar e baixar este slide como Reels 9:16","","reels story png vertical exportar",()=>exportCurrentReels());
+  add("exp-reels-zip","Exportar","Revisar e baixar todos como Reels (.zip)","","reels story todos zip exportar",()=>exportAllReels());
   add("exp-svg-slide","Exportar","Exportar SVG deste slide","","svg figma vetor exportar",()=>exportCurrentSVG());
   add("exp-svg-zip","Exportar","Exportar SVG de todos (.zip)","","svg figma todos zip exportar",()=>exportAllSVG());
   add("exp-preview","Exportar","Pré-visualizar como Story","","preview story pre visualizacao",()=>{
@@ -7082,13 +7144,14 @@ function paintOverlayCanvas(ctx, box, dir, opacity, radius, hex){
   if(grad){ ctx.save(); roundRectPath(ctx,x,y,w,h,radius||0); ctx.clip(); ctx.fillStyle = grad; ctx.fillRect(x,y,w,h); ctx.restore(); }
 }
 
-async function renderSlideCanvas(s, idx, animMs){
+async function renderSlideCanvas(s, idx, animMs, exportScaleFactor){
   const asp = ASPECTS[state.aspect];
   const fp = {
     headFont: fontFamilyCSS(state.headFont), headWeight: state.headWeight, headName: state.headFont,
     bodyFont: fontFamilyCSS(state.bodyFont), bodyWeight: state.bodyWeight, bodyName: state.bodyFont,
   };
-  const W = asp.w, H = asp.h;
+  const sc = exportScaleFactor||1;
+  const W = asp.w*sc, H = asp.h*sc;
   const boxes = getBoxes(s.layout||"full", W, H);
   applyImageInset(boxes, s, W);
   const canvas = document.createElement("canvas");
@@ -7400,9 +7463,10 @@ async function renderSlideCanvas(s, idx, animMs){
    with a soft dark scrim so the sharp inner slide reads clearly on top; with no photo, the
    slide's own background color already IS the "extension" \u2014 a solid fill in that color
    reads as intentional rather than a fallback letterbox.*/
-async function renderSlideCanvasReels(s, idx, animMs){
-  const REELS_W = 1080, REELS_H = 1920;
-  const inner = await renderSlideCanvas(s, idx, animMs);
+async function renderSlideCanvasReels(s, idx, animMs, exportScaleFactor){
+  const sc = exportScaleFactor||1;
+  const REELS_W = 1080*sc, REELS_H = 1920*sc;
+  const inner = await renderSlideCanvas(s, idx, animMs, sc);
   const canvas = document.createElement("canvas");
   canvas.width = REELS_W; canvas.height = REELS_H;
   const ctx = canvas.getContext("2d");
@@ -7411,7 +7475,7 @@ async function renderSlideCanvasReels(s, idx, animMs){
     let img = s.imageEl;
     if(!img || !img.complete) img = await loadImageEl(s.image);
     ctx.save();
-    ctx.filter = "blur(60px)";
+    ctx.filter = `blur(${60*sc}px)`;
     // 1.15x overscan so the blur radius never reveals a sharp canvas edge at the border
     const scale = Math.max(REELS_W/img.naturalWidth, REELS_H/img.naturalHeight) * 1.15;
     const dw = img.naturalWidth*scale, dh = img.naturalHeight*scale;
@@ -7433,47 +7497,456 @@ function roundRect(ctx,x,y,w,h,r){
   ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
 }
 
-async function exportCurrentPNG(){
-  await ensureFontsReady();
-  const canvas = await renderSlideCanvas(state.slides[state.active], state.active);
-  canvas.toBlob(blob=>saveBlob(blob, `slide-${state.active+1}.png`), "image/png");
+/* Nenhum PNG/Reels baixa direto: tudo passa pela revisão pré-export, que
+   renderiza os arquivos reais e roda o checklist (ver módulo acima). */
+async function exportCurrentPNG(){ await openExportReview("single", state.active); }
+async function exportCurrentReels(){ await openExportReview("reels-single", state.active); }
+async function exportAllReels(){ await openExportReview("reels-zip"); }
+async function exportAllPNG(){ await openExportReview("zip"); }
+async function exportAllPNGSeparate(){ await openExportReview("separate"); }
+
+
+/* ===================== CONFIANÇA DE PRODUÇÃO: REVISÃO PRÉ-EXPORT =====================
+   Lição do teste real Nostalgia FC (18/12/2026): o editor parecia certo, o PNG
+   exportado saiu sem o corpo e o score aprovou. A partir daqui, nenhum PNG/ZIP
+   baixa direto: a revisão renderiza os canvases REAIS do export (mesmo renderer,
+   mesma escala), mostra as miniaturas dos arquivos exatos que vão baixar e roda
+   um checklist automático por slide antes de liberar o download. Bloqueio duro
+   só para corpo invisível ou render quebrado; o resto é aviso explicável com
+   "baixar mesmo assim" explícito. Clicar num apontamento volta ao slide. */
+const EXPORT_SCALE_KEY = "carousel-studio-export-scale";
+let exportScale = 1;
+try{ if(localStorage.getItem(EXPORT_SCALE_KEY)==="2") exportScale = 2; }catch(e){}
+let exportReview = null; // {mode, items:[{idx,canvas,blob,url,issues}], name, scale, busy}
+
+function slugifyPauta(raw){
+  const slug = String(raw||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60).replace(/-+$/g,"");
+  return slug || "carrossel";
 }
-async function exportCurrentReels(){
-  await ensureFontsReady();
-  const canvas = await renderSlideCanvasReels(state.slides[state.active], state.active);
-  canvas.toBlob(blob=>saveBlob(blob, `slide-${state.active+1}-reels.png`), "image/png");
+function defaultPautaName(){
+  if(state.projectName && state.projectName.trim()) return state.projectName.trim();
+  const cover = state.slides[0] ? headingPlainText(state.slides[0].heading||"").split("\n")[0].trim() : "";
+  if(cover) return cover.slice(0,70);
+  const preset = (typeof findBrandPreset==="function") ? findBrandPreset(activeBrandPresetId) : null;
+  if(preset && preset.name) return preset.name;
+  return "carrossel";
 }
-async function exportAllReels(){
-  await ensureFontsReady();
-  const zip = new JSZip();
-  for(let i=0;i<state.slides.length;i++){
-    const canvas = await renderSlideCanvasReels(state.slides[i], i);
-    const blob = await new Promise(res=>canvas.toBlob(res,"image/png"));
-    zip.file(`slide-${i+1}-reels.png`, blob);
-  }
-  const content = await zip.generateAsync({type:"blob"});
-  saveBlob(content, "carousel-reels.zip");
+function pautaSlug(){ return slugifyPauta(exportReview && exportReview.name ? exportReview.name : defaultPautaName()); }
+function slideFileName(idx, ext, reels){
+  return `${pautaSlug()}-${String(idx+1).padStart(2,"0")}${reels?"-reels":""}.${ext}`;
+}
+function zipFileName(reels){ return `${pautaSlug()}${reels?"-reels":""}.zip`; }
+function exportDims(reels, scale){
+  const asp = ASPECTS[state.aspect];
+  return reels ? { w:1080*scale, h:1920*scale } : { w:asp.w*scale, h:asp.h*scale };
 }
 
-async function exportAllPNG(){
-  await ensureFontsReady();
-  const zip = new JSZip();
-  for(let i=0;i<state.slides.length;i++){
-    const canvas = await renderSlideCanvas(state.slides[i], i);
-    const blob = await new Promise(res=>canvas.toBlob(res,"image/png"));
-    zip.file(`slide-${i+1}.png`, blob);
+/* ZIP sem depender de CDN: JSZip quando presente; senão um escritor ZIP próprio
+   (STORE, sem compressão — PNG já é comprimido) para o download nunca falhar
+   em silêncio porque o CDN foi bloqueado. */
+const _crcTable = (()=>{ const t=[]; for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c = c&1 ? 0xEDB88320^(c>>>1) : c>>>1; t[n]=c>>>0; } return t; })();
+function crc32(bytes){ let c=0xFFFFFFFF; for(let i=0;i<bytes.length;i++) c=_crcTable[(c^bytes[i])&0xFF]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
+async function makeStoreZipBlob(files){
+  const enc = new TextEncoder();
+  const chunks = [], central = [];
+  let offset = 0;
+  const now = new Date();
+  const dosTime = ((now.getHours()&31)<<11)|((now.getMinutes()&63)<<5)|((Math.floor(now.getSeconds()/2))&31);
+  const dosDate = (((Math.max(0,now.getFullYear()-1980))&127)<<9)|(((now.getMonth()+1)&15)<<5)|(now.getDate()&31);
+  for(const f of files){
+    const nameBytes = enc.encode(f.name);
+    const data = new Uint8Array(await f.blob.arrayBuffer());
+    const crc = crc32(data);
+    const local = new DataView(new ArrayBuffer(30));
+    local.setUint32(0,0x04034b50,true); local.setUint16(4,20,true); local.setUint16(6,0x0800,true);
+    local.setUint16(8,0,true); local.setUint16(10,dosTime,true); local.setUint16(12,dosDate,true);
+    local.setUint32(14,crc,true); local.setUint32(18,data.length,true); local.setUint32(22,data.length,true);
+    local.setUint16(26,nameBytes.length,true); local.setUint16(28,0,true);
+    chunks.push(new Uint8Array(local.buffer), nameBytes, data);
+    const cen = new DataView(new ArrayBuffer(46));
+    cen.setUint32(0,0x02014b50,true); cen.setUint16(4,20,true); cen.setUint16(6,20,true);
+    cen.setUint16(8,0x0800,true); cen.setUint16(10,0,true); cen.setUint16(12,dosTime,true);
+    cen.setUint16(14,dosDate,true); cen.setUint32(16,crc,true); cen.setUint32(20,data.length,true);
+    cen.setUint32(24,data.length,true); cen.setUint16(28,nameBytes.length,true);
+    cen.setUint32(42,offset,true);
+    central.push(new Uint8Array(cen.buffer), nameBytes);
+    offset += 30 + nameBytes.length + data.length;
   }
-  const content = await zip.generateAsync({type:"blob"});
-  saveBlob(content, "carousel-png.zip");
+  const centralSize = central.reduce((a,c)=>a+c.length,0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true); end.setUint16(8,files.length,true); end.setUint16(10,files.length,true);
+  end.setUint32(12,centralSize,true); end.setUint32(16,offset,true);
+  return new Blob([...chunks, ...central, new Uint8Array(end.buffer)], {type:"application/zip"});
 }
-async function exportAllPNGSeparate(){
-  await ensureFontsReady();
-  showToast(`Preparing ${state.slides.length} files\u2026`);
-  for(let i=0;i<state.slides.length;i++){
-    const canvas = await renderSlideCanvas(state.slides[i], i);
-    const blob = await new Promise(res=>canvas.toBlob(res,"image/png"));
-    saveBlob(blob, `slide-${i+1}.png`);
-    if(i < state.slides.length-1) await new Promise(res=>setTimeout(res, 450));
+async function makeZipBlob(files){
+  if(typeof JSZip !== "undefined"){
+    const zip = new JSZip();
+    files.forEach(f=>zip.file(f.name, f.blob));
+    return await zip.generateAsync({type:"blob"});
+  }
+  return await makeStoreZipBlob(files);
+}
+
+/* Geometria do texto nas coordenadas-base (1080), replicando a matemática do
+   renderSlideCanvas para o checklist saber ONDE o corpo deveria estar no
+   arquivo renderizado — sem isso, "corpo presente" seria chute. */
+function exportTextGeometry(s){
+  const asp = ASPECTS[state.aspect], W = asp.w, H = asp.h;
+  const boxes = getBoxes(s.layout||"full", W, H);
+  applyImageInset(boxes, s, W);
+  const pad = basePad(W);
+  const fp = { headWeight:state.headWeight, headName:state.headFont, bodyWeight:state.bodyWeight, bodyName:state.bodyFont };
+  const ctx = measureCtx();
+  const sigRes = signatureReserve(s, W);
+  const ts0 = textSizes(W, s);
+  const detached = !!s.bodyDetached;
+  const hasBody = (s.body||"").trim()!=="";
+  const hasKicker = (s.kicker||"").trim()!=="";
+  const kickerPx = W*0.026, kickerLH = kickerPx*1.3, kickerGap = ts0.gap*0.6;
+  const textBoxW = (s.textBoxWRatio||1)*boxes.text.w, textBoxH = (s.textBoxHRatio||1)*boxes.text.h;
+  const availW = textBoxW - 2*pad;
+  const topRes = (sigRes.top && boxes.text.y < H*0.2) ? sigRes.top : 0;
+  const botRes = (sigRes.bottom && boxes.text.y + boxes.text.h > H*0.8) ? sigRes.bottom : 0;
+  const availH = Math.max(10, textBoxH - 2*pad - topRes - botRes);
+  const fit = fitCombinedToHeight(ctx, s.heading||"", (!detached && hasBody)?s.body:"", fp, ts0, availW, availH, hasKicker, kickerLH, kickerGap);
+  const headBlockH = fit.headLines.length*fit.headLH;
+  const bodyBlockH = fit.bodyLines.length*fit.bodyLH;
+  const totalH = (hasKicker?kickerLH+kickerGap:0) + headBlockH + (fit.bodyLines.length?fit.gap+bodyBlockH:0);
+  const textTop = boxes.text.y + pad + topRes, textBottom = boxes.text.y + textBoxH - pad - botRes;
+  let startY = s.position==="top" ? textTop : s.position==="bottom" ? textBottom-totalH : textTop+((textBottom-textTop)-totalH)/2;
+  startY += (s.textOffsetY||0)*offScale(W);
+  const xOff = (s.textOffsetX||0)*offScale(W);
+  const colX = boxes.text.x + pad + xOff;
+  let bodyRect = null, overflow = false;
+  if(!detached && hasBody && fit.bodyLines.length){
+    const by = startY + (hasKicker?kickerLH+kickerGap:0) + headBlockH + fit.gap;
+    bodyRect = { x:Math.max(0,colX-4), y:by, w:Math.min(W,availW+8), h:bodyBlockH };
+  }
+  if(totalH > availH+2 || startY < textTop-2 || startY+totalH > textBottom+2) overflow = true;
+  if(detached && hasBody){
+    const bBoxW = (s.bodyBoxWRatio||1)*boxes.body.w, bBoxH = (s.bodyBoxHRatio||1)*boxes.body.h;
+    const bAvailW = bBoxW-2*pad;
+    const bTopRes = (sigRes.top && boxes.body.y < H*0.2) ? sigRes.top : 0;
+    const bBotRes = (sigRes.bottom && boxes.body.y + boxes.body.h > H*0.8) ? sigRes.bottom : 0;
+    const bAvailH = Math.max(10, bBoxH-2*pad-bTopRes-bBotRes);
+    const dFit = fitSingleToHeight(ctx, s.body, fp.bodyWeight, fp.bodyName, ts0.bodyPx, ts0.bodyLH/ts0.bodyPx, bAvailW, bAvailH);
+    const dH = dFit.lines.length*dFit.lh;
+    const bTop = boxes.body.y+pad+bTopRes, bBottom = boxes.body.y+bBoxH-pad-bBotRes;
+    let bY = (s.bodyPosition||"top")==="top" ? bTop : s.bodyPosition==="bottom" ? bBottom-dH : bTop+((bBottom-bTop)-dH)/2;
+    bY += (s.bodyOffsetY||0)*offScale(W);
+    bodyRect = { x:Math.max(0,boxes.body.x+pad+(s.bodyOffsetX||0)*offScale(W)-4), y:bY, w:Math.min(W,bAvailW+8), h:dH };
+    if(dH > bAvailH+2 || bY < bTop-2 || bY+dH > bBottom+2) overflow = true;
+  }
+  const contentRect = { x:colX, y:startY, w:availW, h:totalH };
+  return { W, H, boxes, bodyRect, contentRect, overflow, sigRes };
+}
+function countColorPixels(canvas, rectBase, baseW, baseH, rgb, offsetX, offsetY){
+  try{
+    const sx = canvas.width/baseW, sy = canvas.height/baseH;
+    const x = clamp(Math.round(rectBase.x*sx+(offsetX||0)), 0, canvas.width-1);
+    const y = clamp(Math.round(rectBase.y*sy+(offsetY||0)), 0, canvas.height-1);
+    const w = clamp(Math.round(rectBase.w*sx), 1, canvas.width-x);
+    const h = clamp(Math.round(rectBase.h*sy), 1, canvas.height-y);
+    const data = canvas.getContext("2d").getImageData(x,y,w,h).data;
+    let match = 0, total = 0;
+    for(let i=0;i<data.length;i+=8){
+      total++;
+      const dr=data[i]-rgb.r, dg=data[i+1]-rgb.g, db=data[i+2]-rgb.b;
+      if(dr*dr+dg*dg+db*db < 70*70) match++;
+    }
+    return total ? match/total : 0;
+  }catch(e){ return -1; }
+}
+function fontLooksLoaded(name, weight){
+  try{
+    if(document.fonts && document.fonts.check && !document.fonts.check(`${weight} 40px "${name}"`)) return false;
+  }catch(e){}
+  try{
+    const ctx = measureCtx();
+    const samples = ["mmmmmmmmmmmm","WQiIlL123456","dobradinha inesperada"];
+    let identical = true;
+    samples.forEach(t=>{
+      ctx.font = `${weight} 60px "${name}", monospace`;
+      const a = ctx.measureText(t).width;
+      ctx.font = `60px monospace`;
+      const b = ctx.measureText(t).width;
+      if(Math.abs(a-b) > 0.5) identical = false;
+    });
+    if(identical) return false;
+  }catch(e){}
+  return true;
+}
+function checklistSlide(s, idx, canvas, reels){
+  const issues = [];
+  const add = (level, text)=>issues.push({level, text, slideIdx:idx});
+  const geo = exportTextGeometry(s);
+  const hasHeading = headingPlainText(s.heading||"").trim()!=="";
+  const hasBody = (s.body||"").trim()!=="";
+  const hasKicker = (s.kicker||"").trim()!=="";
+  const hasExtra = (s.textLayers||[]).some(t=>(t.text||"").trim());
+  if(!hasHeading && !hasBody && !hasKicker && !hasExtra && !s.image)
+    add("warn", "Slide vazio: sem título, texto ou foto.");
+  const textHidden = isLayerHidden(s,"text") || (s.bodyDetached && isLayerHidden(s,"body"));
+  if(hasBody && textHidden)
+    add("block", "Texto de apoio existe, mas a camada está oculta: ele não sai no arquivo.");
+  const textRGB = parseColorRGB(s.textColor), bgRGB = parseColorRGB(s.bgColor);
+  const overPhoto = !!(s.image && !isLayerHidden(s,"image"));
+  let bgForContrast = bgRGB, approx = false;
+  if(overPhoto && geo.contentRect){
+    const sampled = samplePhotoRGB(s, geo.contentRect, geo.boxes, geo.W, geo.H);
+    if(sampled){ bgForContrast = sampled; approx = true; }
+  }
+  let ratio = null;
+  if(textRGB && bgForContrast) ratio = contrastRatio(textRGB, bgForContrast);
+  if(hasBody && !textHidden && ratio!=null && ratio < 1.5)
+    add("block", `Texto de apoio invisível: contraste ${ratio.toFixed(1)}:1 contra o fundo${approx?" (amostrado sobre a foto, aproximado)":""}.`);
+  else if((hasHeading||hasBody) && ratio!=null && ratio < 3)
+    add("warn", `Contraste baixo do texto: ${ratio.toFixed(1)}:1 contra o fundo${approx?" (amostrado sobre a foto, aproximado)":""}. O ideal é 4.5:1 ou mais.`);
+  if(hasBody && !textHidden && geo.bodyRect && textRGB && canvas && (ratio==null || ratio>=1.5)){
+    const offX = reels ? (canvas.width - geo.W*(canvas.width/1080))/2 : 0;
+    const offY = reels ? (canvas.height - geo.H*(canvas.width/1080))/2 : 0;
+    const frac = countColorPixels(canvas, geo.bodyRect, geo.W, geo.H, textRGB, offX, offY);
+    if(frac>=0 && frac < 0.003)
+      add("block", "Texto de apoio não aparece nos pixels do arquivo renderizado. Não baixe assim.");
+  }
+  if(geo.overflow)
+    add("warn", "Texto passa da caixa ou da área segura do slide. Confira a miniatura ampliada.");
+  if(geo.bodyRect){
+    const sigBottomY = geo.H - geo.W*0.105, sigTopY = geo.W*0.105;
+    if(geo.sigRes.bottom && geo.bodyRect.y + geo.bodyRect.h > sigBottomY + 4)
+      add("warn", "Assinatura inferior pode sobrepor a última linha do texto de apoio.");
+    if(geo.sigRes.top && geo.bodyRect.y < sigTopY - 4)
+      add("warn", "Assinatura superior pode sobrepor o texto.");
+  }
+  const layoutExpectsPhoto = ["top","bottom","left","right","editorial"].includes(s.layout||"full");
+  if(layoutExpectsPhoto && !s.image)
+    add("warn", `Layout "${(LAYOUTS[s.layout]||{}).label||s.layout}" espera uma foto, mas o slide não tem foto.`);
+  if(s.image && (!s.imageEl || !s.imageEl.naturalWidth))
+    add("warn", "Foto do slide não carregou ou está quebrada.");
+  return issues;
+}
+function checklistDeckFonts(){
+  const issues = [];
+  if(!fontLooksLoaded(state.headFont, state.headWeight))
+    issues.push({level:"warn", slideIdx:null, text:`Fonte do título "${state.headFont}" não carregou: o arquivo sai com fonte substituta.`});
+  if(state.bodyFont!==state.headFont && !fontLooksLoaded(state.bodyFont, state.bodyWeight))
+    issues.push({level:"warn", slideIdx:null, text:`Fonte do texto "${state.bodyFont}" não carregou: o arquivo sai com fonte substituta.`});
+  return issues;
+}
+
+async function openExportReview(mode, onlyIdx){
+  const reels = mode.indexOf("reels")===0;
+  exportReview = { mode, reels, name:defaultPautaName(), scale:exportScale, items:[], busy:true, error:null, onlyIdx:(onlyIdx!=null?onlyIdx:null) };
+  renderExportReview();
+  document.getElementById("exportReviewBackdrop").classList.add("open");
+  document.getElementById("exportReviewModal").classList.add("open");
+  await buildExportReviewItems();
+}
+async function buildExportReviewItems(){
+  const rv = exportReview; if(!rv) return;
+  rv.busy = true; rv.error = null;
+  rv.items.forEach(it=>{ if(it.url) URL.revokeObjectURL(it.url); });
+  rv.items = [];
+  renderExportReview();
+  try{
+    await ensureFontsReady();
+    const idxs = rv.onlyIdx!=null ? [rv.onlyIdx] : state.slides.map((_,i)=>i);
+    for(const i of idxs){
+      const s = state.slides[i];
+      let canvas = null, blob = null, renderError = null;
+      try{
+        canvas = rv.reels ? await renderSlideCanvasReels(s, i, null, rv.scale)
+                          : await renderSlideCanvas(s, i, null, rv.scale);
+        blob = await new Promise(res=>canvas.toBlob(res,"image/png"));
+        if(!blob) throw new Error("canvas vazio");
+      }catch(e){ renderError = e; }
+      const issues = renderError
+        ? [{level:"block", slideIdx:i, text:"Falha ao renderizar este slide: o arquivo sairia quebrado."}]
+        : checklistSlide(s, i, canvas, rv.reels);
+      rv.items.push({ idx:i, canvas, blob, url:blob?URL.createObjectURL(blob):null, issues });
+    }
+    rv.fontIssues = checklistDeckFonts();
+  }catch(e){
+    rv.error = "Não consegui preparar a revisão. Tente de novo ou baixe um por um.";
+  }
+  rv.busy = false;
+  renderExportReview();
+}
+function closeExportReview(){
+  if(exportReview) exportReview.items.forEach(it=>{ if(it.url) URL.revokeObjectURL(it.url); });
+  exportReview = null;
+  document.getElementById("exportReviewBackdrop").classList.remove("open");
+  document.getElementById("exportReviewModal").classList.remove("open");
+}
+function exportReviewTotals(){
+  const rv = exportReview;
+  let blocks = 0, warns = 0;
+  rv.items.forEach(it=>it.issues.forEach(x=>{ if(x.level==="block") blocks++; else warns++; }));
+  (rv.fontIssues||[]).forEach(()=>warns++);
+  return { blocks, warns };
+}
+function renderExportReview(){
+  const modal = document.getElementById("exportReviewModal");
+  const rv = exportReview;
+  if(!modal || !rv) return;
+  const dims = exportDims(rv.reels, rv.scale);
+  const aspLabel = rv.reels ? "Reels 9:16" : ASPECTS[state.aspect].label;
+  const totals = exportReviewTotals();
+  const isSingle = rv.onlyIdx!=null;
+  const primaryLabel = rv.busy ? "Renderizando arquivos…"
+    : totals.blocks ? "Corrija os bloqueios para baixar"
+    : isSingle ? (totals.warns ? "Baixar mesmo assim (PNG)" : "Baixar PNG")
+    : rv.mode==="separate" ? (totals.warns ? "Baixar mesmo assim, um por um" : "Baixar um por um")
+    : (totals.warns ? "Baixar mesmo assim (.zip)" : "Baixar ZIP");
+  const summary = rv.busy ? "Renderizando os arquivos reais do export…"
+    : rv.error ? rv.error
+    : totals.blocks ? `${totals.blocks} bloqueio(s) e ${totals.warns} aviso(s). Download travado até corrigir o bloqueio.`
+    : totals.warns ? `Sem bloqueios. ${totals.warns} aviso(s) para conferir antes de baixar.`
+    : "Checklist limpo: corpo presente, contraste, foto, fonte e assinatura conferidos nos arquivos renderizados.";
+  const scaleWarn = rv.scale===2 && (state.slides.length>6 || window.innerWidth<820)
+    ? `<p class="export-review-warn">Escala 2x gera arquivos grandes (${dims.w}×${dims.h} px por slide) e pode pesar no celular. 1x já é a resolução cheia do Instagram.</p>` : "";
+  const fontIssuesHTML = (rv.fontIssues||[]).map(x=>
+    `<button type="button" class="export-issue warn" data-goto-slide=""><span>Aviso</span>${escapeXML(x.text)}</button>`).join("");
+  const thumbs = rv.items.map(it=>{
+    const name = slideFileName(it.idx, "png", rv.reels);
+    const badge = it.issues.some(x=>x.level==="block") ? `<span class="export-thumb-badge block">bloqueio</span>`
+      : it.issues.length ? `<span class="export-thumb-badge warn">${it.issues.length} aviso(s)</span>`
+      : `<span class="export-thumb-badge ok">ok</span>`;
+    return `<figure class="export-thumb" data-thumb="${it.idx}">
+      <button type="button" class="export-thumb-img" data-enlarge="${it.idx}" title="Ampliar slide ${it.idx+1}">
+        ${it.url?`<img src="${it.url}" alt="Slide ${it.idx+1} como vai baixar">`:`<span class="export-thumb-broken">sem render</span>`}
+      </button>
+      <figcaption><span class="export-thumb-name">${escapeXML(name)}</span>${badge}</figcaption>
+      <div class="export-thumb-actions">
+        <button type="button" class="btn small" data-download-slide="${it.idx}" ${(!it.blob||it.issues.some(x=>x.level==="block"))?"disabled":""}>Baixar slide</button>
+        <button type="button" class="btn small" data-goto-slide="${it.idx}">Ajustar</button>
+      </div>
+    </figure>`;
+  }).join("");
+  const issuesHTML = rv.items.flatMap(it=>it.issues.map(x=>
+    `<button type="button" class="export-issue ${x.level}" data-goto-slide="${it.idx}"><span>${x.level==="block"?"Bloqueio":"Aviso"} · slide ${it.idx+1}</span>${escapeXML(x.text)}</button>`)).join("");
+  modal.innerHTML = `<div class="export-review-sheet">
+    <div class="export-review-head">
+      <div>
+        <h3 id="exportReviewTitle">Revisão antes de baixar</h3>
+        <p class="export-review-sub">Estas miniaturas são os arquivos reais do export, na escala escolhida. Amplie para conferir antes de baixar.</p>
+      </div>
+      <button class="btn small" type="button" id="exportReviewClose">Fechar</button>
+    </div>
+    <div class="export-review-controls">
+      <label class="export-review-field">Nome da pauta
+        <input type="text" id="exportReviewName" value="${escAttr(rv.name)}" maxlength="80" autocomplete="off">
+      </label>
+      <div class="export-review-field">Escala
+        <div class="segmented export-scale-seg" role="group" aria-label="Escala do export">
+          <button type="button" data-export-scale="1" class="${rv.scale===1?"active":""}">1x · ${exportDims(rv.reels,1).w}×${exportDims(rv.reels,1).h}</button>
+          <button type="button" data-export-scale="2" class="${rv.scale===2?"active":""}">2x · ${exportDims(rv.reels,2).w}×${exportDims(rv.reels,2).h}</button>
+        </div>
+      </div>
+      <p class="export-review-meta">${escapeXML(aspLabel)} · ${dims.w}×${dims.h} px · escala ${rv.scale}x · ${rv.items.length||state.slides.length} slide(s)${isSingle?"":` · arquivo <strong>${escapeXML(zipFileName(rv.reels))}</strong>`}</p>
+    </div>
+    ${scaleWarn}
+    <p class="export-review-summary ${totals.blocks?"has-block":totals.warns?"has-warn":"is-ok"}">${escapeXML(summary)}</p>
+    <div class="export-review-grid">${rv.busy?`<p class="export-review-loading">Renderizando…</p>`:thumbs}</div>
+    ${(issuesHTML||fontIssuesHTML)?`<div class="export-issues">${fontIssuesHTML}${issuesHTML}</div>`:""}
+    <div class="export-review-actions">
+      <button class="btn" type="button" id="exportReviewBack">Voltar e ajustar</button>
+      ${!isSingle && rv.mode!=="separate" ? `<button class="btn" type="button" id="exportReviewSeparate" ${rv.busy||totals.blocks?"disabled":""}>Baixar um por um</button>`:""}
+      <button class="btn primary" type="button" id="exportReviewDownload" ${rv.busy||totals.blocks||rv.error?"disabled":""}>${primaryLabel}</button>
+    </div>
+    <div class="export-lightbox" id="exportLightbox" hidden>
+      <button type="button" class="export-lightbox-close" id="exportLightboxClose" aria-label="Fechar ampliação">×</button>
+      <img id="exportLightboxImg" alt="Slide ampliado como vai baixar">
+      <p id="exportLightboxName"></p>
+    </div>
+  </div>`;
+  wireExportReview();
+}
+function wireExportReview(){
+  const rv = exportReview; if(!rv) return;
+  const $ = id=>document.getElementById(id);
+  $("exportReviewClose").onclick = closeExportReview;
+  $("exportReviewBack").onclick = closeExportReview;
+  const nameEl = $("exportReviewName");
+  nameEl.oninput = ()=>{
+    rv.name = nameEl.value;
+    state.projectName = nameEl.value;
+    scheduleAutosave();
+    document.querySelectorAll(".export-thumb").forEach(fig=>{
+      const idx = +fig.dataset.thumb;
+      const el = fig.querySelector(".export-thumb-name");
+      if(el) el.textContent = slideFileName(idx, "png", rv.reels);
+    });
+    const meta = document.querySelector(".export-review-meta strong");
+    if(meta) meta.textContent = zipFileName(rv.reels);
+  };
+  document.querySelectorAll("[data-export-scale]").forEach(btn=>{
+    btn.onclick = async ()=>{
+      const sc = +btn.dataset.exportScale;
+      if(sc===rv.scale || rv.busy) return;
+      rv.scale = sc; exportScale = sc;
+      try{ localStorage.setItem(EXPORT_SCALE_KEY, String(sc)); }catch(e){}
+      await buildExportReviewItems();
+    };
+  });
+  document.querySelectorAll("[data-goto-slide]").forEach(btn=>{
+    btn.onclick = ()=>{
+      const idx = btn.dataset.gotoSlide;
+      closeExportReview();
+      if(idx!=="") setActiveSlide(+idx);
+    };
+  });
+  document.querySelectorAll("[data-enlarge]").forEach(btn=>{
+    btn.onclick = ()=>{
+      const it = rv.items.find(x=>x.idx===+btn.dataset.enlarge);
+      if(!it || !it.url) return;
+      $("exportLightboxImg").src = it.url;
+      $("exportLightboxName").textContent = slideFileName(it.idx, "png", rv.reels);
+      $("exportLightbox").hidden = false;
+    };
+  });
+  const lb = $("exportLightbox");
+  if(lb){
+    $("exportLightboxClose").onclick = ()=>{ lb.hidden = true; };
+    lb.onclick = e=>{ if(e.target===lb) lb.hidden = true; };
+  }
+  document.querySelectorAll("[data-download-slide]").forEach(btn=>{
+    btn.onclick = ()=>{
+      const it = rv.items.find(x=>x.idx===+btn.dataset.downloadSlide);
+      if(it && it.blob) saveBlob(it.blob, slideFileName(it.idx, "png", rv.reels));
+    };
+  });
+  const sep = $("exportReviewSeparate");
+  if(sep) sep.onclick = ()=>downloadExportSeparate();
+  $("exportReviewDownload").onclick = async ()=>{
+    if(rv.onlyIdx!=null){
+      const it = rv.items[0];
+      if(it && it.blob) saveBlob(it.blob, slideFileName(it.idx, "png", rv.reels));
+    } else if(rv.mode==="separate"){
+      await downloadExportSeparate();
+    } else {
+      await downloadExportZip();
+    }
+  };
+}
+async function downloadExportSeparate(){
+  const rv = exportReview; if(!rv) return;
+  showToast(`Preparando ${rv.items.length} arquivos…`);
+  for(let k=0;k<rv.items.length;k++){
+    const it = rv.items[k];
+    if(it.blob) saveBlob(it.blob, slideFileName(it.idx, "png", rv.reels));
+    if(k < rv.items.length-1) await new Promise(res=>setTimeout(res, 450));
+  }
+}
+async function downloadExportZip(){
+  const rv = exportReview; if(!rv) return;
+  try{
+    const files = rv.items.filter(it=>it.blob).map(it=>({name:slideFileName(it.idx,"png",rv.reels), blob:it.blob}));
+    const content = await makeZipBlob(files);
+    saveBlob(content, zipFileName(rv.reels));
+  }catch(e){
+    showToast("Não consegui gerar o ZIP. Use \"Baixar um por um\" aqui na revisão.");
   }
 }
 
@@ -7759,15 +8232,18 @@ async function buildSlideSVG(s, idx){
 
 async function exportCurrentSVG(){
   const svg = await buildSlideSVG(state.slides[state.active], state.active);
-  saveBlob(new Blob([svg], {type:"image/svg+xml"}), `slide-${state.active+1}.svg`);
+  saveBlob(new Blob([svg], {type:"image/svg+xml"}), slideFileName(state.active, "svg", false));
 }
 async function exportAllSVG(){
-  const zip = new JSZip();
-  for(let i=0;i<state.slides.length;i++){
-    zip.file(`slide-${i+1}.svg`, await buildSlideSVG(state.slides[i], i));
+  try{
+    const files = [];
+    for(let i=0;i<state.slides.length;i++){
+      files.push({name:slideFileName(i,"svg",false), blob:new Blob([await buildSlideSVG(state.slides[i], i)], {type:"image/svg+xml"})});
+    }
+    saveBlob(await makeZipBlob(files), `${pautaSlug()}-svg.zip`);
+  }catch(e){
+    showToast("Não consegui gerar o ZIP de SVG. Tente exportar slide a slide.");
   }
-  const content = await zip.generateAsync({type:"blob"});
-  saveBlob(content, "carousel-svg.zip");
 }
 
 /* ============================= INIT ============================= */
@@ -7826,6 +8302,14 @@ document.getElementById("urlImportUseTextBtn").onclick = useUrlImportTextInPromp
 document.getElementById("urlImportTextarea").addEventListener("input", updateUrlImportActionButtons);
 
 document.getElementById("bulkPhotoModalBackdrop").onclick = closeBulkPhotoModal;
+document.getElementById("exportReviewBackdrop").onclick = closeExportReview;
+document.addEventListener("keydown", e=>{
+  if(e.key==="Escape" && exportReview){
+    const lb = document.getElementById("exportLightbox");
+    if(lb && !lb.hidden){ lb.hidden = true; return; }
+    closeExportReview();
+  }
+});
 document.getElementById("bulkPhotoModalCancel").onclick = closeBulkPhotoModal;
 document.getElementById("bulkPhotoModalApply").onclick = applyBulkPhotoQueue;
 document.getElementById("bulkPhotoBrowseBtn").onclick = ()=>document.getElementById("bulkPhotoFileInput").click();
