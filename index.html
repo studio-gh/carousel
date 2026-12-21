@@ -740,6 +740,36 @@
   .export-lightbox img{max-width:min(94vw,720px); max-height:82vh; border-radius:8px; box-shadow:0 20px 60px rgba(0,0,0,.5);}
   .export-lightbox p{color:#fff; font-family:"IBM Plex Mono",monospace; font-size:12px; margin:0;}
   .export-lightbox-close{position:absolute; top:14px; right:18px; background:none; border:none; color:#fff; font-size:32px; line-height:1; cursor:pointer;}
+  /* Biblioteca de projetos + histórico */
+  .autosave-indicator{font-size:11.5px;color:var(--muted);white-space:nowrap;align-self:center;}
+  .autosave-indicator[data-kind="ok"]{color:#2E7D4F;}
+  .autosave-indicator[data-kind="erro"]{color:#C2452D;font-weight:600;}
+  .library-tabs{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap;}
+  .library-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:12px 0;}
+  .library-toolbar input[type="search"]{min-width:min(320px,80vw);}
+  .library-storage{margin:0;font-size:12.5px;color:var(--muted);}
+  .library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:8px;}
+  .library-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);display:flex;flex-direction:column;}
+  .library-thumb{display:block;width:100%;padding:0;border:0;background:var(--panel);cursor:pointer;}
+  .library-thumb img{display:block;width:100%;height:230px;object-fit:contain;background:#14161A;}
+  .library-thumb-fallback{display:flex;align-items:center;justify-content:center;height:230px;font-size:42px;font-weight:700;}
+  .library-card-body{padding:11px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1;}
+  .library-card-name{font-size:14px;line-height:1.35;overflow-wrap:anywhere;}
+  .library-current-badge{font-size:10.5px;font-weight:700;color:#2E7D4F;border:1px solid #2E7D4F;border-radius:99px;padding:1px 7px;white-space:nowrap;}
+  .library-card-meta{margin:0;font-size:12px;color:var(--muted);line-height:1.5;}
+  .library-card-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px;}
+  .library-rename{display:flex;gap:6px;flex-wrap:wrap;}
+  .library-rename input{flex:1;min-width:140px;}
+  .library-history-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;}
+  .library-version-list{display:flex;flex-direction:column;gap:8px;}
+  .library-version-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:var(--surface);font-size:13px;}
+  @media (max-width: 820px){
+    .autosave-indicator{order:5;width:100%;}
+    .library-grid{grid-template-columns:1fr;}
+    .library-thumb img,.library-thumb-fallback{height:260px;}
+    .library-card-actions .btn{flex:1;justify-content:center;min-height:40px;}
+    .library-version-row{align-items:flex-start;}
+  }
   /* Overflow horizontal mobile: topbar e deckbar quebram em vez de estourar */
   html,body{max-width:100%; overflow-x:hidden;}
   .topbar{flex-wrap:wrap; row-gap:8px;}
@@ -770,6 +800,7 @@
     <button type="button" data-mode="slow" role="tab" title="Controle manual completo: arrastar fotos, filtros, camadas de textura e mais">&#127859; <span class="mode-label-full">Avançado</span></button>
   </div>
   <div class="topbar-actions">
+    <span class="autosave-indicator" id="autosaveIndicator" role="status">Autosave local ativo</span>
     <button class="btn small" id="undoBtn" onclick="undo()" title="Undo (Ctrl/Cmd+Z)" aria-label="Undo" disabled>&#8630;</button>
     <button class="btn small" id="redoBtn" onclick="redo()" title="Redo (Ctrl/Cmd+Shift+Z)" aria-label="Redo" disabled>&#8631;</button>
     <button class="btn small palette-open-btn" id="paletteOpenBtn" type="button" title="Buscar ação (Ctrl/Cmd+K)" aria-label="Buscar ação"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><span class="btn-full">Buscar</span><kbd>Ctrl K</kbd></button>
@@ -795,7 +826,12 @@
     <div class="dropdown" id="projectDropdown">
       <button class="btn" onclick="toggleDropdown('projectDropdown')">&#128190; <span class="btn-full">Projeto</span><span class="btn-short">Proj</span> &#9662;</button>
       <div class="dropdown-menu">
-        <div class="hint">Salve o trabalho num arquivo ou retome um antigo</div>
+        <div class="hint">Biblioteca local neste aparelho, sem conta</div>
+        <button onclick="openLibraryModal('biblioteca')">Biblioteca de projetos&hellip;</button>
+        <button onclick="libSaveCurrentToLibrary(defaultPautaName(), false)">Salvar atual na biblioteca</button>
+        <button onclick="libDuplicateProject(libCurrentProjectId)">Duplicar pauta atual</button>
+        <button onclick="openLibraryModal('historico')">Histórico de versões&hellip;</button>
+        <div class="hint" style="margin-top:8px;">Arquivo .json é o backup fora do aparelho</div>
         <button onclick="saveProjectToFile()">Salvar projeto (.json)</button>
         <button onclick="document.getElementById('loadProjectInput').click()">Abrir projeto&hellip;</button>
         <button onclick="openImportModal()">Importar texto&hellip;</button>
@@ -944,6 +980,8 @@
   </div>
   <div class="export-review-backdrop" id="exportReviewBackdrop"></div>
   <div class="export-review-modal" id="exportReviewModal" role="dialog" aria-modal="true" aria-labelledby="exportReviewTitle"></div>
+  <div class="export-review-backdrop" id="libraryBackdrop" onclick="closeLibraryModal()"></div>
+  <div class="export-review-modal" id="libraryModal" role="dialog" aria-modal="true" aria-label="Biblioteca de projetos"></div>
   <button class="sidebar-close-btn sidebar-close-btn-left" id="sidebarCloseBtn" aria-label="Close editing panel">&#10005;</button>
   <button class="sidebar-close-btn sidebar-close-btn-right" id="sidebarCloseBtnRight" aria-label="Close style panel">&#10005;</button>
   <div class="sidebar sidebar-left" id="sidebarLeft"></div>
@@ -2056,6 +2094,7 @@ function scheduleAutosave(){
     try{
       localStorage.setItem(AUTOSAVE_KEY, JSON.stringify({app:"carousel-studio", fileVersion:1, savedAt:new Date().toISOString(), state:snapshotState()}));
       autosaveQuotaWarned = false; // a successful save re-arms the warning for next time
+      if(typeof libraryScheduleAutosave==="function") libraryScheduleAutosave();
     }catch(e){
       // Storage full/blocked (private mode, or \u2014 most likely for this app \u2014 a deck with
       // several large photos pushing the JSON past the browser's ~5-10MB localStorage quota).
@@ -2065,7 +2104,7 @@ function scheduleAutosave(){
       // such size limit.
       if(!autosaveQuotaWarned && e && (e.name==="QuotaExceededError" || e.code===22)){
         autosaveQuotaWarned = true;
-        showToast("This project is too large for autosave \u2014 use Project \u2192 Save project (.json) to keep your work");
+        showToast("Deck grande demais pro autosave antigo. Salve na biblioteca ou exporte o projeto (.json)."); if(typeof libraryScheduleAutosave==="function") libraryScheduleAutosave();
       }
     }
   }, 600);
@@ -2353,16 +2392,17 @@ async function loadProjectFromFile(file){
   let payload;
   try{
     payload = JSON.parse(await file.text());
-  }catch(e){ showToast("That file isn't valid JSON"); return; }
+  }catch(e){ showToast("Esse arquivo não é um JSON válido."); return; }
   const snap = (payload && payload.app==="carousel-studio" && payload.state) ? payload.state : payload;
   if(!snap || !Array.isArray(snap.slides) || snap.slides.length===0){
-    showToast("That doesn't look like a Carousel Studio project file");
+    showToast("Isso não parece um projeto do Carousel Studio.");
     return;
   }
   historyStack = []; redoStack = [];
   await restoreSnapshot(snap);
   pushHistory();
-  showToast(`Project loaded (${snap.slides.length} slide${snap.slides.length===1?"":"s"})`);
+  const added = (typeof libAddImported==="function") ? await libAddImported(snap) : null;
+  showToast(added ? `Projeto importado e salvo na biblioteca (${snap.slides.length} slides).` : `Projeto carregado (${snap.slides.length} slides).`);
 }
 
 /* ====================== IMPORT SCRIPT (AI carousel-import block) ======================
@@ -4720,6 +4760,10 @@ function paletteActions(){
     if(btn) btn.click();
   });
   // Projeto e modos
+  add("proj-biblioteca","Projeto","Biblioteca de projetos","","biblioteca projetos recentes pautas abrir",()=>openLibraryModal("biblioteca"));
+  add("proj-salvar-biblioteca","Projeto","Salvar atual na biblioteca","","salvar biblioteca pauta projeto",()=>libSaveCurrentToLibrary(defaultPautaName(), false));
+  add("proj-duplicar","Projeto","Duplicar pauta atual","","duplicar pauta copia base proxima",()=>libDuplicateProject(libCurrentProjectId));
+  add("proj-historico","Projeto","Histórico de versões","","historico versoes restaurar autosave",()=>openLibraryModal("historico"));
   add("proj-salvar","Projeto","Salvar projeto (.json)","","salvar projeto json arquivo",()=>saveProjectToFile());
   add("proj-abrir","Projeto","Abrir projeto salvo","","abrir carregar projeto json",()=>document.getElementById("loadProjectInput").click());
   add("proj-importar","Projeto","Importar texto","","importar texto ia bloco",()=>openImportModal());
@@ -8409,8 +8453,9 @@ function showResumeBanner(snap){
     historyStack = []; redoStack = [];
     await restoreSnapshot(snap);
     pushHistory();
+    if(typeof libAdoptMigrated==="function") libAdoptMigrated(snap);
     bar.remove();
-    showToast("Resumed your last session");
+    showToast("Sessão anterior retomada e guardada na biblioteca.");
   };
   document.getElementById("resumeDiscardBtn").onclick = ()=>{
     try{ localStorage.removeItem(AUTOSAVE_KEY); }catch(e){}
@@ -8464,6 +8509,667 @@ function showOnboardingBanner(){
   };
   document.getElementById("onboardCloseBtn").onclick = ()=>{ markOnboardingSeen(); bar.remove(); };
 }
+
+
+/* ===================== BIBLIOTECA DE PROJETOS + HISTÓRICO =====================
+   Lote biblioteca e histórico (21/12/2026): pautas semanais precisam ser
+   reutilizáveis. Antes: um slot de autosave em localStorage, sem biblioteca,
+   sem recentes, sem versões — e foto grande estourava a cota em silêncio.
+   Agora: IndexedDB guarda projetos e versões (fotos em data URL cabem),
+   autosave atualiza o projeto aberto e tira snapshots limitados, duplicar
+   pauta vira base da próxima, e o indicador diz a verdade (salvo às HH:MM,
+   salvando, erro). Tudo local, sem conta: limpar os dados do site apaga a
+   biblioteca, e a UI diz isso. Exportar .json continua sendo o backup. */
+const LIB_DB_NAME = "carousel-studio-library-v1";
+const LIB_CURRENT_KEY = "carousel-studio-current-project";
+const LIB_MIGRATED_KEY = "carousel-studio-autosave-migrated";
+const LIB_VERSION_LIMIT = 20;
+let libVersionMinIntervalMs = 30000;
+let libDBPromise = null;
+let libAvailable = true;
+let libCurrentProjectId = null;
+try{ libCurrentProjectId = localStorage.getItem(LIB_CURRENT_KEY) || null; }catch(e){}
+let libAutosaveTimer = null;
+let libLastVersionAt = 0;
+let libLastVersionHash = "";
+let libQuotaWarned = false;
+let libSearch = "";
+let libRenamingId = null;
+let libDeleteConfirmId = null;
+let libClearHistoryConfirm = false;
+let libMigratedProjectId = null;
+
+function libSetCurrent(id){
+  libCurrentProjectId = id || null;
+  try{
+    if(id) localStorage.setItem(LIB_CURRENT_KEY, id);
+    else localStorage.removeItem(LIB_CURRENT_KEY);
+  }catch(e){}
+}
+function libHash(str){
+  let h = 5381;
+  for(let i=0;i<str.length;i++) h = ((h<<5)+h+str.charCodeAt(i))>>>0;
+  return h.toString(36)+"/"+str.length;
+}
+function libFmtBytes(n){
+  if(!n && n!==0) return "?";
+  if(n < 1024) return n+" B";
+  if(n < 1024*1024) return (n/1024).toFixed(0)+" KB";
+  if(n < 1024*1024*1024) return (n/1024/1024).toFixed(1).replace(".",",")+" MB";
+  return (n/1024/1024/1024).toFixed(2).replace(".",",")+" GB";
+}
+function libFmtDate(ts){
+  const d = new Date(ts);
+  const hoje = new Date();
+  const hora = d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+  if(d.toDateString() === hoje.toDateString()) return "hoje às "+hora;
+  return d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"})+" às "+hora;
+}
+function libIndicator(text, kind){
+  const el = document.getElementById("autosaveIndicator");
+  if(!el) return;
+  el.textContent = text;
+  el.dataset.kind = kind || "";
+  el.title = "Autosave local neste aparelho. Salve na biblioteca e exporte o .json como backup.";
+}
+function libOpenDB(){
+  if(libDBPromise) return libDBPromise;
+  libDBPromise = new Promise((resolve,reject)=>{
+    if(!window.indexedDB){ libAvailable = false; reject(new Error("IndexedDB indisponível")); return; }
+    const req = indexedDB.open(LIB_DB_NAME, 1);
+    req.onupgradeneeded = ()=>{
+      const db = req.result;
+      if(!db.objectStoreNames.contains("projects")) db.createObjectStore("projects",{keyPath:"id"});
+      if(!db.objectStoreNames.contains("versions")){
+        const vs = db.createObjectStore("versions",{keyPath:"id"});
+        vs.createIndex("projectId","projectId",{unique:false});
+      }
+    };
+    req.onsuccess = ()=>resolve(req.result);
+    req.onerror = ()=>{ libAvailable = false; reject(req.error || new Error("IndexedDB falhou")); };
+  });
+  return libDBPromise;
+}
+function libReq(req){
+  return new Promise((resolve,reject)=>{
+    req.onsuccess = ()=>resolve(req.result);
+    req.onerror = ()=>reject(req.error);
+  });
+}
+async function libStore(name, mode){
+  const db = await libOpenDB();
+  return db.transaction(name, mode).objectStore(name);
+}
+async function libAllProjects(){
+  const store = await libStore("projects","readonly");
+  const all = await libReq(store.getAll());
+  return (all||[]).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+}
+async function libGetProject(id){
+  const store = await libStore("projects","readonly");
+  return libReq(store.get(id));
+}
+async function libPutProject(p){
+  const store = await libStore("projects","readwrite");
+  await libReq(store.put(p));
+  return p;
+}
+async function libDeleteProjectRecord(id){
+  const store = await libStore("projects","readwrite");
+  await libReq(store.delete(id));
+  const versions = await libVersions(id);
+  const vs = await libStore("versions","readwrite");
+  for(const v of versions) await libReq(vs.delete(v.id));
+}
+async function libVersions(projectId){
+  const store = await libStore("versions","readonly");
+  const all = await libReq(store.index("projectId").getAll(projectId));
+  return (all||[]).sort((a,b)=>(b.ts||0)-(a.ts||0));
+}
+async function libPutVersion(v){
+  const store = await libStore("versions","readwrite");
+  await libReq(store.put(v));
+  return v;
+}
+async function libPruneVersions(projectId){
+  const versions = await libVersions(projectId);
+  if(versions.length <= LIB_VERSION_LIMIT) return;
+  const vs = await libStore("versions","readwrite");
+  for(const v of versions.slice(LIB_VERSION_LIMIT)) await libReq(vs.delete(v.id));
+}
+async function libStorageInfo(){
+  let used = 0;
+  try{
+    const projects = await libAllProjects();
+    used = projects.reduce((sum,p)=>sum+(p.sizeBytes||0),0);
+  }catch(e){}
+  let quota = null, estimateUsage = null;
+  try{
+    if(navigator.storage && navigator.storage.estimate){
+      const est = await navigator.storage.estimate();
+      quota = est.quota || null;
+      estimateUsage = est.usage || null;
+    }
+  }catch(e){}
+  return { used, quota, estimateUsage };
+}
+function libPresetName(){
+  const preset = (typeof findBrandPreset==="function") ? findBrandPreset(activeBrandPresetId) : null;
+  return preset ? preset.name : "";
+}
+function libMetaFromState(snap, name){
+  const cover = snap.slides && snap.slides[0] ? snap.slides[0] : {};
+  return {
+    name: name || snap.projectName || (cover.heading ? headingPlainText(cover.heading).split("\n")[0].slice(0,70) : "") || "Carrossel sem nome",
+    slideCount: snap.slides ? snap.slides.length : 0,
+    aspect: snap.aspect || "portrait",
+    coverBg: cover.bgColor || "#EFE9E1",
+    coverText: cover.textColor || "#14161A",
+  };
+}
+async function libMakeThumb(){
+  try{
+    const cover = state.slides[0];
+    if(!cover) return null;
+    const canvas = await renderSlideCanvas(cover, 0, null, 0.25);
+    return canvas.toDataURL("image/jpeg", 0.72);
+  }catch(e){ return null; }
+}
+function libNewId(prefix){
+  return prefix+"-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);
+}
+async function libSnapshotVersion(projectId, snap, label, force){
+  const hash = libHash(JSON.stringify(snap));
+  const versions = await libVersions(projectId);
+  if(!force && versions.length && versions[0].hash === hash) return null;
+  if(force && versions.length && versions[0].hash === hash && !label) return null;
+  const v = {
+    id: libNewId("ver"), projectId, ts: Date.now(),
+    slideCount: snap.slides ? snap.slides.length : 0,
+    hash, label: label || "", state: snap,
+  };
+  await libPutVersion(v);
+  await libPruneVersions(projectId);
+  libLastVersionAt = v.ts;
+  libLastVersionHash = hash;
+  return v;
+}
+async function libSaveCurrentToLibrary(name, asNew){
+  if(!libAvailable){ showToast("Biblioteca indisponível neste navegador. Exporte o projeto (.json) para guardar."); return null; }
+  const snap = snapshotState();
+  const finalName = (name && name.trim()) || defaultPautaName();
+  snap.projectName = finalName;
+  const now = Date.now();
+  let project = null;
+  if(!asNew && libCurrentProjectId){
+    try{ project = await libGetProject(libCurrentProjectId); }catch(e){}
+  }
+  const thumb = await libMakeThumb();
+  const meta = libMetaFromState(snap, finalName);
+  const record = {
+    id: project ? project.id : libNewId("proj"),
+    name: finalName,
+    createdAt: project ? project.createdAt : now,
+    updatedAt: now,
+    state: snap,
+    thumb: thumb || (project ? project.thumb : null),
+    slideCount: meta.slideCount,
+    aspect: meta.aspect,
+    coverBg: meta.coverBg,
+    coverText: meta.coverText,
+    presetId: activeBrandPresetId || (project ? project.presetId : null),
+    presetName: libPresetName() || (project ? project.presetName : ""),
+    sizeBytes: JSON.stringify(snap).length,
+  };
+  try{
+    await libPutProject(record);
+    await libSnapshotVersion(record.id, snap, project ? "Salvo na biblioteca" : "Criado na biblioteca", true);
+  }catch(e){
+    libIndicator("Erro ao salvar na biblioteca", "erro");
+    showToast("Não consegui salvar na biblioteca (armazenamento cheio ou bloqueado). Exporte o projeto (.json) para não perder.");
+    return null;
+  }
+  state.projectName = finalName;
+  libSetCurrent(record.id);
+  libIndicator("Salvo às "+new Date(now).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}), "ok");
+  showToast(project ? `“${finalName}” atualizado na biblioteca.` : `“${finalName}” salvo na biblioteca.`);
+  return record;
+}
+async function libAutosaveNow(forceVersion){
+  if(!libAvailable){
+    libIndicator("Biblioteca indisponível neste navegador", "erro");
+    return false;
+  }
+  if(!libCurrentProjectId){
+    libIndicator("Autosave local ativo · ainda não está na biblioteca", "");
+    return false;
+  }
+  libIndicator("Salvando…", "");
+  try{
+    const project = await libGetProject(libCurrentProjectId);
+    if(!project){
+      libSetCurrent(null);
+      libIndicator("Autosave local ativo · ainda não está na biblioteca", "");
+      return false;
+    }
+    const snap = snapshotState();
+    const hash = libHash(JSON.stringify(snap));
+    const meta = libMetaFromState(snap, project.name);
+    project.state = snap;
+    project.updatedAt = Date.now();
+    project.slideCount = meta.slideCount;
+    project.aspect = meta.aspect;
+    project.coverBg = meta.coverBg;
+    project.coverText = meta.coverText;
+    project.sizeBytes = JSON.stringify(snap).length;
+    const thumb = await libMakeThumb();
+    if(thumb) project.thumb = thumb;
+    await libPutProject(project);
+    const due = forceVersion || (hash !== libLastVersionHash && Date.now()-libLastVersionAt >= libVersionMinIntervalMs);
+    if(due) await libSnapshotVersion(project.id, snap, forceVersion ? "Versão manual" : "Autosave", !!forceVersion);
+    libIndicator("Salvo às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}), "ok");
+    libCheckQuota();
+    return true;
+  }catch(e){
+    libIndicator("Erro no autosave — exporte o .json", "erro");
+    if(!libQuotaWarned){
+      libQuotaWarned = true;
+      showToast("Autosave na biblioteca falhou (armazenamento cheio ou bloqueado). Exporte o projeto (.json) para guardar com segurança.");
+    }
+    return false;
+  }
+}
+async function libCheckQuota(){
+  try{
+    const info = await libStorageInfo();
+    if(info.quota && info.estimateUsage && info.estimateUsage/info.quota > 0.8 && !libQuotaWarned){
+      libQuotaWarned = true;
+      showToast(`Armazenamento do site em ${Math.round(info.estimateUsage/info.quota*100)}% (${libFmtBytes(info.estimateUsage)} de ${libFmtBytes(info.quota)}). Exporte os .json importantes e apague pautas antigas.`);
+    }
+  }catch(e){}
+}
+function libraryScheduleAutosave(){
+  clearTimeout(libAutosaveTimer);
+  libAutosaveTimer = setTimeout(()=>{ libAutosaveNow(false); }, 900);
+}
+setInterval(()=>{ if(libCurrentProjectId) libAutosaveNow(false); }, 60000);
+
+async function libOpenProject(id){
+  let project;
+  try{ project = await libGetProject(id); }catch(e){}
+  if(!project){ showToast("Projeto não encontrado na biblioteca."); return; }
+  if(libCurrentProjectId && libCurrentProjectId !== id) await libAutosaveNow(true);
+  historyStack = []; redoStack = [];
+  await restoreSnapshot(project.state);
+  state.projectName = project.name;
+  if(project.presetId && typeof findBrandPreset==="function" && findBrandPreset(project.presetId)) activeBrandPresetId = project.presetId;
+  libSetCurrent(project.id);
+  pushHistory();
+  const versions = await libVersions(project.id);
+  libLastVersionAt = versions.length ? versions[0].ts : 0;
+  libLastVersionHash = versions.length ? versions[0].hash : "";
+  libIndicator("Salvo às "+new Date(project.updatedAt).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}), "ok");
+  closeLibraryModal();
+  showToast(`“${project.name}” aberto da biblioteca.`);
+}
+async function libDuplicateProject(id){
+  let source = null;
+  if(id){
+    try{ source = await libGetProject(id); }catch(e){}
+    if(!source){ showToast("Projeto não encontrado para duplicar."); return null; }
+  }
+  const snap = source ? JSON.parse(JSON.stringify(source.state)) : snapshotState();
+  const baseName = source ? source.name : defaultPautaName();
+  const name = baseName+" cópia";
+  snap.projectName = name;
+  const now = Date.now();
+  const meta = libMetaFromState(snap, name);
+  const record = {
+    id: libNewId("proj"), name, createdAt: now, updatedAt: now, state: snap,
+    thumb: source ? source.thumb : await libMakeThumb(),
+    slideCount: meta.slideCount, aspect: meta.aspect,
+    coverBg: meta.coverBg, coverText: meta.coverText,
+    presetId: source ? source.presetId : activeBrandPresetId,
+    presetName: source ? source.presetName : libPresetName(),
+    sizeBytes: JSON.stringify(snap).length,
+  };
+  try{
+    if(libCurrentProjectId && (!source || source.id !== libCurrentProjectId)) await libAutosaveNow(true);
+    await libPutProject(record);
+    await libSnapshotVersion(record.id, snap, "Duplicado de “"+baseName+"”", true);
+  }catch(e){
+    showToast("Não consegui duplicar (armazenamento cheio ou bloqueado).");
+    return null;
+  }
+  await libOpenProject(record.id);
+  showToast(`Pauta duplicada: “${name}” aberta como base. A original ficou intacta.`);
+  return record;
+}
+async function libRenameProject(id, name){
+  const clean = (name||"").trim();
+  if(!clean) return;
+  const project = await libGetProject(id);
+  if(!project) return;
+  project.name = clean;
+  project.state.projectName = clean;
+  project.updatedAt = Date.now();
+  await libPutProject(project);
+  if(libCurrentProjectId === id) state.projectName = clean;
+  libRenamingId = null;
+  renderLibraryModal();
+  showToast(`Renomeado para “${clean}”.`);
+}
+async function libDeleteProject(id){
+  const project = await libGetProject(id);
+  await libDeleteProjectRecord(id);
+  if(libCurrentProjectId === id){
+    libSetCurrent(null);
+    libIndicator("Autosave local ativo · ainda não está na biblioteca", "");
+  }
+  libDeleteConfirmId = null;
+  renderLibraryModal();
+  showToast(`“${project ? project.name : "Projeto"}” excluído da biblioteca.`);
+}
+function libExportProjectJSON(project){
+  const payload = { app:"carousel-studio", fileVersion:1, savedAt:new Date().toISOString(), state:project.state };
+  saveBlob(new Blob([JSON.stringify(payload)],{type:"application/json"}), `${slugifyPauta(project.name)}.json`);
+}
+async function libAddImported(snap){
+  if(!libAvailable) return null;
+  const meta = libMetaFromState(snap);
+  const now = Date.now();
+  const record = {
+    id: libNewId("proj"), name: meta.name, createdAt: now, updatedAt: now,
+    state: JSON.parse(JSON.stringify(snap)), thumb: await libMakeThumb(),
+    slideCount: meta.slideCount, aspect: meta.aspect,
+    coverBg: meta.coverBg, coverText: meta.coverText,
+    presetId: activeBrandPresetId, presetName: libPresetName(),
+    sizeBytes: JSON.stringify(snap).length,
+  };
+  try{
+    await libPutProject(record);
+    await libSnapshotVersion(record.id, record.state, "Importado de arquivo .json", true);
+    libSetCurrent(record.id);
+    return record;
+  }catch(e){ return null; }
+}
+async function libRestoreVersion(versionId){
+  if(!libCurrentProjectId) return;
+  const versions = await libVersions(libCurrentProjectId);
+  const version = versions.find(v=>v.id===versionId);
+  if(!version){ showToast("Versão não encontrada."); return; }
+  await libSnapshotVersion(libCurrentProjectId, snapshotState(), "Antes de restaurar versão de "+libFmtDate(version.ts), true);
+  historyStack.push(snapshotState());
+  await restoreSnapshot(version.state);
+  pushHistory();
+  await libAutosaveNow(true);
+  closeLibraryModal();
+  showToast("Versão de "+libFmtDate(version.ts)+" restaurada. Ctrl+Z desfaz.");
+}
+async function libClearHistory(){
+  if(!libCurrentProjectId) return;
+  const versions = await libVersions(libCurrentProjectId);
+  const vs = await libStore("versions","readwrite");
+  for(const v of versions) await libReq(vs.delete(v.id));
+  libClearHistoryConfirm = false;
+  libLastVersionAt = 0; libLastVersionHash = "";
+  renderLibraryModal("historico");
+  showToast("Histórico de versões limpo. O projeto atual continua salvo.");
+}
+function libAdoptMigrated(snap){
+  if(libMigratedProjectId) libSetCurrent(libMigratedProjectId);
+}
+async function libMigrateLegacyAutosave(){
+  let raw;
+  try{ raw = localStorage.getItem(AUTOSAVE_KEY); }catch(e){ return; }
+  if(!raw) return;
+  let payload;
+  try{ payload = JSON.parse(raw); }catch(e){ return; }
+  const snap = payload && payload.state;
+  if(!snap || !Array.isArray(snap.slides) || !snap.slides.length) return;
+  const hash = libHash(JSON.stringify(snap));
+  let migrated = null;
+  try{ migrated = localStorage.getItem(LIB_MIGRATED_KEY); }catch(e){}
+  if(migrated === hash){
+    const projects = await libAllProjects().catch(()=>[]);
+    const found = projects.find(p=>p.migratedHash === hash);
+    if(found) libMigratedProjectId = found.id;
+    return;
+  }
+  const meta = libMetaFromState(snap);
+  const existing = await libAllProjects().catch(()=>[]);
+  const coverHead = snap.slides[0] ? (snap.slides[0].heading||"") : "";
+  const dupe = existing.find(p=>p.name===meta.name && p.slideCount===meta.slideCount &&
+    p.state && p.state.slides && p.state.slides[0] && (p.state.slides[0].heading||"")===coverHead);
+  if(dupe){
+    libMigratedProjectId = dupe.id;
+    try{ localStorage.setItem(LIB_MIGRATED_KEY, hash); }catch(e){}
+    return;
+  }
+  const ts = payload.savedAt ? Date.parse(payload.savedAt) || Date.now() : Date.now();
+  const record = {
+    id: libNewId("proj"), name: meta.name, createdAt: ts, updatedAt: ts,
+    state: snap, thumb: null, slideCount: meta.slideCount, aspect: meta.aspect,
+    coverBg: meta.coverBg, coverText: meta.coverText,
+    presetId: null, presetName: "", sizeBytes: JSON.stringify(snap).length,
+    migratedHash: hash,
+  };
+  await libPutProject(record);
+  await libSnapshotVersion(record.id, snap, "Migrado do autosave antigo", true);
+  libMigratedProjectId = record.id;
+  try{ localStorage.setItem(LIB_MIGRATED_KEY, hash); }catch(e){}
+}
+async function initLibrary(){
+  try{
+    await libOpenDB();
+    await libMigrateLegacyAutosave();
+    if(libCurrentProjectId){
+      const project = await libGetProject(libCurrentProjectId);
+      if(project){
+        libIndicator("Salvo às "+new Date(project.updatedAt).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}), "ok");
+        const versions = await libVersions(project.id);
+        libLastVersionAt = versions.length ? versions[0].ts : 0;
+        libLastVersionHash = versions.length ? versions[0].hash : "";
+      }else{
+        libSetCurrent(null);
+        libIndicator("Autosave local ativo · ainda não está na biblioteca", "");
+      }
+    }else{
+      libIndicator("Autosave local ativo · ainda não está na biblioteca", "");
+    }
+  }catch(e){
+    libAvailable = false;
+    libIndicator("Biblioteca indisponível neste navegador", "erro");
+  }
+}
+
+/* ---------- UI da biblioteca / histórico ---------- */
+let libModalTab = "biblioteca";
+function openLibraryModal(tab){
+  libModalTab = tab || "biblioteca";
+  libDeleteConfirmId = null;
+  libClearHistoryConfirm = false;
+  document.getElementById("libraryBackdrop").classList.add("open");
+  document.getElementById("libraryModal").classList.add("open");
+  renderLibraryModal(libModalTab);
+}
+function closeLibraryModal(){
+  document.getElementById("libraryBackdrop").classList.remove("open");
+  document.getElementById("libraryModal").classList.remove("open");
+}
+function libAspectLabel(aspect){
+  return ASPECTS[aspect] ? ASPECTS[aspect].label : (aspect || "");
+}
+async function renderLibraryModal(tab){
+  if(tab) libModalTab = tab;
+  const modal = document.getElementById("libraryModal");
+  if(!modal) return;
+  if(!libAvailable){
+    modal.innerHTML = `<div class="export-review-sheet">
+      <div class="export-review-head"><div><h3>Biblioteca de projetos</h3>
+      <p class="export-review-sub">A biblioteca usa o armazenamento local do navegador (IndexedDB), que está indisponível ou bloqueado aqui, por exemplo em janela privativa. Nada foi perdido do deck atual: exporte o projeto (.json) em Projeto para guardar e reabrir depois.</p></div>
+      <button class="btn small" id="libraryCloseBtn">Fechar</button></div></div>`;
+    document.getElementById("libraryCloseBtn").onclick = closeLibraryModal;
+    return;
+  }
+  let projects = [];
+  let info = { used:0, quota:null, estimateUsage:null };
+  try{ projects = await libAllProjects(); info = await libStorageInfo(); }catch(e){}
+  const q = libSearch.trim().toLowerCase();
+  const filtered = q ? projects.filter(p=>p.name.toLowerCase().includes(q)) : projects;
+  const current = projects.find(p=>p.id===libCurrentProjectId);
+  const quotaPct = (info.quota && info.estimateUsage) ? Math.round(info.estimateUsage/info.quota*100) : null;
+  const cards = filtered.map(p=>{
+    const isCurrent = p.id === libCurrentProjectId;
+    const thumb = p.thumb
+      ? `<img src="${p.thumb}" alt="Capa de ${escapeXML(p.name)}">`
+      : `<span class="library-thumb-fallback" style="background:${escapeXML(p.coverBg||"#EFE9E1")};color:${escapeXML(p.coverText||"#14161A")}">${escapeXML((p.name||"?").slice(0,2).toUpperCase())}</span>`;
+    const nameBlock = libRenamingId === p.id
+      ? `<span class="library-rename"><input type="text" id="libraryRenameInput" value="${escapeXML(p.name)}" maxlength="80">
+         <button class="btn small primary" data-lib-rename-save="${p.id}">Salvar nome</button></span>`
+      : `<strong>${escapeXML(p.name)}</strong>${isCurrent ? ` <span class="library-current-badge">aberto agora</span>` : ""}`;
+    return `<article class="library-card" data-lib-card="${p.id}">
+      <button class="library-thumb" data-lib-open="${p.id}" title="Abrir ${escapeXML(p.name)}">${thumb}</button>
+      <div class="library-card-body">
+        <div class="library-card-name">${nameBlock}</div>
+        <p class="library-card-meta">${p.slideCount} slide${p.slideCount===1?"":"s"} · ${escapeXML(libAspectLabel(p.aspect))}${p.presetName ? " · "+escapeXML(p.presetName) : ""}<br>
+        Atualizado ${libFmtDate(p.updatedAt)} · ${libFmtBytes(p.sizeBytes)}</p>
+        <div class="library-card-actions">
+          <button class="btn small primary" data-lib-open="${p.id}">Abrir</button>
+          <button class="btn small" data-lib-duplicate="${p.id}">Duplicar pauta</button>
+          <button class="btn small" data-lib-rename="${p.id}">Renomear</button>
+          <button class="btn small" data-lib-export="${p.id}">Exportar .json</button>
+          <button class="btn small" data-lib-delete="${p.id}">${libDeleteConfirmId===p.id ? "Confirmar exclusão" : "Excluir"}</button>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+  let historyHTML = "";
+  if(libModalTab === "historico"){
+    if(!current){
+      historyHTML = `<p class="export-review-sub">O deck atual ainda não está na biblioteca, então não tem histórico de versões. Salve na biblioteca para o autosave começar a guardar versões.</p>
+        <div class="export-review-actions"><button class="btn primary" id="librarySaveFromHistory">Salvar atual na biblioteca</button></div>`;
+    }else{
+      const versions = await libVersions(current.id).catch(()=>[]);
+      const rows = versions.map(v=>`<div class="library-version-row">
+          <div><strong>${libFmtDate(v.ts)}</strong> · ${v.slideCount} slide${v.slideCount===1?"":"s"}${v.label ? `<br><span class="library-card-meta">${escapeXML(v.label)}</span>` : ""}</div>
+          <button class="btn small" data-lib-restore="${v.id}">Restaurar</button>
+        </div>`).join("");
+      historyHTML = `<p class="export-review-sub">Versões de <strong>${escapeXML(current.name)}</strong>. O autosave guarda até ${LIB_VERSION_LIMIT} versões, sem repetir conteúdo igual. Restaurar guarda a versão atual antes e pode ser desfeito com Ctrl+Z.</p>
+        <div class="library-history-actions">
+          <button class="btn small primary" id="librarySnapshotNow">Salvar versão agora</button>
+          <button class="btn small" id="libraryClearHistory">${libClearHistoryConfirm ? "Confirmar limpar histórico" : "Limpar histórico"}</button>
+        </div>
+        <div class="library-version-list">${rows || `<p class="export-review-sub">Nenhuma versão ainda. Edite o deck ou salve uma versão agora.</p>`}</div>`;
+    }
+  }
+  modal.innerHTML = `<div class="export-review-sheet">
+    <div class="export-review-head">
+      <div>
+        <h3>${libModalTab==="historico" ? "Histórico de versões" : "Biblioteca de projetos"}</h3>
+        <p class="export-review-sub">Projetos ficam salvos neste aparelho, sem conta. Limpar os dados do site apaga a biblioteca, então exporte o .json das pautas importantes como backup.</p>
+      </div>
+      <button class="btn small" id="libraryCloseBtn">Fechar</button>
+    </div>
+    <div class="library-tabs" role="tablist">
+      <button class="btn small ${libModalTab==="biblioteca"?"primary":""}" id="libraryTabProjects">Biblioteca</button>
+      <button class="btn small ${libModalTab==="historico"?"primary":""}" id="libraryTabHistory">Histórico de versões</button>
+    </div>
+    ${libModalTab==="biblioteca" ? `
+    <div class="export-review-controls">
+      <label class="export-review-field">Nome da pauta atual
+        <input type="text" id="librarySaveName" value="${escapeXML(current ? current.name : defaultPautaName())}" maxlength="80">
+      </label>
+      <button class="btn primary" id="librarySaveCurrent">${current ? "Atualizar na biblioteca" : "Salvar atual na biblioteca"}</button>
+      ${current ? `<button class="btn" id="librarySaveAsNew">Salvar como novo</button>` : ""}
+      <button class="btn" id="libraryDuplicateCurrent">Duplicar pauta atual</button>
+    </div>
+    <div class="library-toolbar">
+      <input type="search" id="librarySearch" placeholder="Buscar projeto pelo nome" value="${escapeXML(libSearch)}" aria-label="Buscar projeto pelo nome">
+      <p class="library-storage">Biblioteca: ${projects.length} projeto${projects.length===1?"":"s"} · aprox. ${libFmtBytes(info.used)}${info.quota ? ` · armazenamento do site ${libFmtBytes(info.estimateUsage||0)} de ${libFmtBytes(info.quota)}${quotaPct!==null ? " ("+quotaPct+"%)" : ""}` : ""}</p>
+    </div>
+    ${quotaPct!==null && quotaPct>=80 ? `<p class="export-review-warn">Armazenamento do site acima de 80%. Exporte os .json importantes e exclua pautas antigas para o autosave não falhar.</p>` : ""}
+    <div class="library-grid">${cards || `<p class="export-review-sub">${q ? "Nenhum projeto com esse nome." : "Nenhum projeto salvo ainda. Salve a pauta atual aqui e ela vira base reutilizável, com duplicar, recentes e histórico."}</p>`}</div>
+    ` : historyHTML}
+  </div>`;
+  document.getElementById("libraryCloseBtn").onclick = closeLibraryModal;
+  document.getElementById("libraryTabProjects").onclick = ()=>renderLibraryModal("biblioteca");
+  document.getElementById("libraryTabHistory").onclick = ()=>renderLibraryModal("historico");
+  if(libModalTab === "biblioteca"){
+    document.getElementById("librarySaveCurrent").onclick = async ()=>{
+      const name = document.getElementById("librarySaveName").value;
+      await libSaveCurrentToLibrary(name, false);
+      renderLibraryModal("biblioteca");
+    };
+    const asNew = document.getElementById("librarySaveAsNew");
+    if(asNew) asNew.onclick = async ()=>{
+      const name = document.getElementById("librarySaveName").value;
+      await libSaveCurrentToLibrary(name, true);
+      renderLibraryModal("biblioteca");
+    };
+    document.getElementById("libraryDuplicateCurrent").onclick = ()=>libDuplicateProject(libCurrentProjectId);
+    const search = document.getElementById("librarySearch");
+    search.oninput = ()=>{
+      libSearch = search.value;
+      const pos = search.selectionStart;
+      clearTimeout(window._libSearchTimer);
+      window._libSearchTimer = setTimeout(()=>{
+        renderLibraryModal("biblioteca").then(()=>{
+          const s2 = document.getElementById("librarySearch");
+          if(s2){ s2.focus(); try{ s2.setSelectionRange(pos,pos); }catch(e){} }
+        });
+      }, 280);
+    };
+    modal.querySelectorAll("[data-lib-open]").forEach(b=>b.onclick=()=>libOpenProject(b.dataset.libOpen));
+    modal.querySelectorAll("[data-lib-duplicate]").forEach(b=>b.onclick=()=>libDuplicateProject(b.dataset.libDuplicate));
+    modal.querySelectorAll("[data-lib-rename]").forEach(b=>b.onclick=()=>{
+      libRenamingId = b.dataset.libRename;
+      renderLibraryModal("biblioteca").then(()=>{
+        const inp = document.getElementById("libraryRenameInput");
+        if(inp){ inp.focus(); inp.select(); }
+      });
+    });
+    modal.querySelectorAll("[data-lib-rename-save]").forEach(b=>b.onclick=()=>{
+      const inp = document.getElementById("libraryRenameInput");
+      libRenameProject(b.dataset.libRenameSave, inp ? inp.value : "");
+    });
+    modal.querySelectorAll("[data-lib-export]").forEach(b=>b.onclick=async ()=>{
+      const p = await libGetProject(b.dataset.libExport);
+      if(p) libExportProjectJSON(p);
+    });
+    modal.querySelectorAll("[data-lib-delete]").forEach(b=>b.onclick=()=>{
+      if(libDeleteConfirmId !== b.dataset.libDelete){
+        libDeleteConfirmId = b.dataset.libDelete;
+        renderLibraryModal("biblioteca");
+        return;
+      }
+      libDeleteProject(b.dataset.libDelete);
+    });
+  }else{
+    const saveBtn = document.getElementById("librarySaveFromHistory");
+    if(saveBtn) saveBtn.onclick = async ()=>{
+      await libSaveCurrentToLibrary(defaultPautaName(), false);
+      renderLibraryModal("historico");
+    };
+    const snapBtn = document.getElementById("librarySnapshotNow");
+    if(snapBtn) snapBtn.onclick = async ()=>{
+      await libAutosaveNow(true);
+      renderLibraryModal("historico");
+      showToast("Versão salva no histórico.");
+    };
+    const clearBtn = document.getElementById("libraryClearHistory");
+    if(clearBtn) clearBtn.onclick = ()=>{
+      if(!libClearHistoryConfirm){ libClearHistoryConfirm = true; renderLibraryModal("historico"); return; }
+      libClearHistory();
+    };
+    modal.querySelectorAll("[data-lib-restore]").forEach(b=>b.onclick=()=>libRestoreVersion(b.dataset.libRestore));
+  }
+}
+document.addEventListener("keydown", e=>{
+  if(e.key === "Escape" && document.getElementById("libraryModal").classList.contains("open")) closeLibraryModal();
+});
+initLibrary();
+
 
 renderAll();
 // Resuming a genuinely saved session and the "this is just an example" first-visit notice
